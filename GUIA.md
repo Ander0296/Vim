@@ -9,9 +9,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 3 COMPLETO (la última tanda fue la 3.10 "Jump History" (historial de saltos) + la 3.11 "Summary" (resumen), que termina en "…navigating the filesystem." (…navegar el sistema de archivos)) → la próxima tanda arranca en el cap. 4 desde el principio: https://lazyvim-ambitious-devs.phillips.codes/course/chapter-4/
-- Última tanda: Sesión #20 (2026-11-09, en la sesión de Claude vim-s20)
-- PRÓXIMA SESIÓN: `/rename vim-s23` (sale SIEMPRE de esta línea, no se calcula: es otro contador que el de las tandas; Claude la actualiza al cerrar)
+- Último punto estudiado: cap. 4, 4.1 hasta la Figura 19 "Narrow picker to comp" (acotar el selector a "comp") INCLUIDA → la próxima tanda arranca justo después de esa figura: https://lazyvim-ambitious-devs.phillips.codes/course/chapter-4/
+- Última tanda: Sesión #22 (2026-11-19, en la sesión de Claude vim-s23)
+- PRÓXIMA SESIÓN: `/rename vim-s24` (sale SIEMPRE de esta línea, no se calcula: es otro contador que el de las tandas; Claude la actualiza al cerrar)
 - Otro PC: mudanza B hecha (vim-s10); sin `nvim-ia` hasta el cap. 10. PENDIENTE allá (desde vim-s13): antes del `git pull` de `~/.config`, apartar los `nvim/lazy-lock.json` y `nvim/lazyvim.json` locales (si no, el pull se niega); después `nvim` → `<leader>l` → `R`, y Ctrl+Shift+F5 en kitty si estaba abierta.
 - MODO "PRIMERO EL LIBRO" (desde 2026-11-19, vim-s23): solo tandas + Anki; katas al banco (solo si las pido); m02, m03, ciclo, repasos y examen CONGELADOS hasta terminar el libro — detalle en CLAUDE.md
 - Último triage (`/pendientes`): 2026-10-28 (vim-s11: sin bajas; ritmo ~90-130 tandas para terminar el libro)
@@ -157,6 +157,14 @@ Prácticas: ver EJERCICIOS.md.
 | older / newer | más vieja / más nueva | `Ctrl-o` = Older (a la posición más vieja); `Ctrl-i`, a la más nueva |
 | ShaDa (shared data) | datos compartidos | archivo donde nvim guarda entre sesiones el historial de saltos, las marcas y los registros |
 | scratch the surface | rascar la superficie | apenas empezar con un tema |
+| picker | selector | ventana flotante para elegir un ítem de una lista (archivos, buffers, resultados de búsqueda) |
+| fuzzy search | búsqueda difusa | encuentra con letras sueltas en orden, sin escribir el nombre exacto |
+| quality-of-life improvements | mejoras de calidad de vida | detalles que hacen más cómodo el uso diario |
+| working directory | directorio de trabajo | carpeta desde la que se resuelven las rutas relativas (`:pwd`) |
+| root dir | directorio raíz | la carpeta principal del proyecto (donde está el `.git` o el `pom.xml`) |
+| case insensitive / case sensitive | no distingue / distingue mayúsculas | si `a` y `A` cuentan como la misma letra o no |
+| smart case | mayúsculas inteligentes | todo en minúscula ignora mayúsculas; si escribís una mayúscula, pasa a distinguirlas |
+| narrow (the results) | acotar (los resultados) | filtrar más para que queden menos opciones |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -378,6 +386,23 @@ SESIÓN #20 — 2026-11-09 — Historial de saltos y resumen del cap. 3 (cap. 3,
 - 3.11 "Summary" (resumen): repaso del cap. 3, nada nuevo. Ejercicios del libro: ninguno. PRÁCTICAS CREADAS: lib02-historial-de-saltos. Sin kata: con el objetivo a la vista nunca hace falta volver, así que `Ctrl-o` no gana; gana explorando → primera jNN con `gd` + `Ctrl-o` (cap. 10, anotado en PENDIENTES.md).
 - Dudas: "migas" no entró → re-explicado como una libreta que anota DE DÓNDE saliste, con tabla paso a paso; por qué `5j` no es salto (se clasifica por tipo de comando, no por distancia: caminar vs ir a un lugar; semilla F4: `j`/`k` con conteo grande al jumplist). Cierre: libreta (20 → `80G` `3j` `gg` → `Ctrl-o` = 83) bien; Inserción en la 120 → `Esc 8G Ctrl-o` bien (esquivó `:8` y `Ctrl-o` en Inserción), faltó `a` para volver a escribir.
 - PRÓXIMO PASO: cap. 4 desde el principio; antes conviene `/examen` del cap. 3 (capítulo cerrado).
+
+SESIÓN #21 — 2026-11-19 — Pickers (intro) y directorio de trabajo (cap. 4, intro + 4.1 hasta "Use :pwd…") — tanda de TEXTO, la primera en modo "primero el libro"
+- Intro cap. 4: abrir con `:e archivo` o `nvim archivo` desde la terminal es el modo viejo; LazyVim trae formas modernas.
+- 4.1 picker (selector): ventana para elegir de una lista con fuzzy search (búsqueda difusa: letras sueltas en orden, ej. `usrsrv` → UserService.java) y preview (vista previa). Un mismo picker sirve para archivos, buffers, grep del proyecto... Lo da snacks.nvim (colección de mini-plugins de Folke, el autor de LazyVim).
+- Directorio de trabajo: la carpeta desde la que nvim resuelve rutas relativas. `:cd ruta` lo cambia (Tab autocompleta), `:pwd` lo muestra. El picker puede usar ese directorio o la raíz del proyecto del archivo actual (se ve en la tanda siguiente).
+- Verificado en LazyVim 16: el picker por defecto es snacks (`config/init.lua:429`); `<leader>qq` = `:qa` (`keymaps.lua:183`). Coincide con el libro.
+- Ejercicios del libro: ninguno. Banco: sin kata (el picker necesita varios archivos; la kata de pickers se arma en la fase de práctica).
+- PRÓXIMO PASO: seguir la 4.1 desde lo que viene después de "Use :pwd to see what the current directory is."
+
+SESIÓN #22 — 2026-11-19 — El picker de archivos por dentro (cap. 4, 4.1 desde "Ok, so you're in the root…" hasta la Figura 19 "Narrow picker to comp") — tanda MIXTA (texto + 4 pantallazos)
+- `<leader><space>` = "Find Files (Root Dir)" (buscar archivos desde la raíz): el atajo más cómodo del teclado, a propósito. Verificado: `snacks_picker.lua:62` (igual que `<leader>ff`).
+- Tres zonas: input (entrada, arriba a la izquierda, arranca en Inserción), lista de resultados (abajo a la izquierda) y preview (vista previa, derecha).
+- Fuzzy: las letras tienen que aparecer EN ORDEN, con lo que sea en el medio (`ch3` → chapter-3); el picker resalta las letras que matchearon.
+- Smart case (mayúsculas inteligentes): todo minúscula = ignora mayúsculas; con UNA mayúscula, ese término pasa a distinguir (`Ch` sí, `cH` y `chF` no). En snacks se decide POR TÉRMINO (`matcher.lua:302-305`).
+- Espacio = término nuevo: `outline comp` exige los dos, cada uno buscado en toda la ruta.
+- Nota del profe: (1) el libro dice que el término nuevo matchea "from the beginning" (desde el principio); en snacks los términos son independientes y el orden no importa (`outline comp` = `comp outline`, `matcher.lua:234`). (2) Las Figuras 18-19 son de fzf-lua (el picker viejo, "fzf" en el nombre de la imagen): sus atajos de la barra (`<c-g>` = sin .gitignore) NO valen en snacks, donde `<c-g>` cambia a grep en vivo; `<a-h>` (ocultos) y `<a-i>` (ignorados por git) sí coinciden (`defaults.lua:240-250`).
+- Banco: sin kata (el picker necesita un proyecto con muchos archivos).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

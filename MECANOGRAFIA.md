@@ -83,3 +83,9 @@ s19 — WORDS, destinos en la línea y saltos a una línea:
 
 s20 — historial de saltos (qué deja miga y qué no):
 `:jumps 70G 10j gg 5G :ju 240G 3G o 8G G`
+
+s21 — directorio de trabajo y salir de todo:
+`:pwd :cd :e :edit :qa :pwd :cd :e :pwd :qa`
+
+s22 — consultas del picker (fuzzy, smart case, varios términos):
+`ch3 Ch chF usrsrv outline comp Main mainT`
