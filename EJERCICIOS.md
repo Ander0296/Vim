@@ -46,7 +46,17 @@ REPASO — jNN/libNN [nombre] (rX) — programado: AAAA-MM-DD — [ ] pendiente
 Arranque: ejercicios/repasos/<nombre del original>-rX (desde cero, sin mirar el original)
 
 # ============================================================
-# PRÁCTICAS ABIERTAS
+# MODO "PRIMERO EL LIBRO" (desde 2026-11-19) — todo lo de abajo CONGELADO
+# ============================================================
+
+Mixtas, ciclo y repasos no vencen ni se avisan hasta terminar el libro
+(fase de práctica F1b). El único repaso mientras tanto es Anki.
+
+BANCO DE KATAS (máx. 1 por tanda, solo Pareto; se hacen SOLO si las pido):
+- (vacío)
+
+# ============================================================
+# PRÁCTICAS ABIERTAS (congeladas)
 # ============================================================
 
 Las tres mixtas cuentan como el r1 de los conceptos de las katas viejas

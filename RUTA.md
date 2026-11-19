@@ -26,6 +26,12 @@ Cómo: tandas por rango de secciones + katas de edición grabadas con
 `nvim -W` + preguntas de concepto. Desde el cap. 10, prácticas sobre
 `java-lab/` (LSP, navegación, debug y tests de Java).
 
+CAMBIO DEL 2026-11-19 (vim-s23): F1 se parte en dos. F1a = leer los
+20 capítulos de corrido, repasando solo con Anki (katas al BANCO, se
+hacen solo si las pido). F1b = fase de práctica: banco de katas,
+mixtas, ciclo de conceptos, config real y `java-lab/`. Detalle en
+CLAUDE.md, "MODO PRIMERO EL LIBRO".
+
 Termina cuando: los 20 capítulos están explicados, PENDIENTES.md en
 cero, los repasos individuales al día, y pasé la prueba de victoria
 EN VIVO, sin material al lado:

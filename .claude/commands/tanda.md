@@ -33,7 +33,10 @@ Read: ya lo tenés cargado), respetando el presupuesto de contexto:
 3. Mostrame el contenido clave en el chat, comentado solo donde enseña
    algo nuevo. Si un comando se entiende mejor probándolo, decime qué
    tipear en mi nvim para verlo en el momento.
-4. Si la tanda trae ejercicios del material, avisame cuáles son y
+4. MODO "PRIMERO EL LIBRO" (CLAUDE.md, desde 2026-11-19): este paso
+   queda reemplazado por esa regla — como máximo una kata al BANCO, sin
+   dármela; los ejercicios del material, solo anotados en el banco.
+   Fuera de ese modo: si la tanda trae ejercicios del material, avisame cuáles son y
    creales su archivo de arranque. Si el tema pide práctica, creala
    con el tipo que corresponda, con el formato de CLAUDE.md: por
    defecto una kata `kNN` (o una `jNN` sobre java-lab desde el cap. 10).

@@ -324,6 +324,34 @@ Registro DOBLE + archivo de arranque creado por Claude:
 4. Claude NO vuelve a editar un archivo de arranque una vez que el
    usuario empezó a resolverlo: correcciones al chat y a EJERCICIOS.md.
 
+### MODO "PRIMERO EL LIBRO" — REGLA VIGENTE desde el 2026-11-19
+
+Pedido del usuario (vim-s23): terminar de leer el libro rápido para no
+dejar en el olvido HeadFirst-Java; sentía que los ejercicios atrasaban
+mucho. Mientras dure este modo, MANDA SOBRE cualquier otra regla de
+este archivo o de `.claude/commands/` que hable de prácticas, repasos
+o exámenes:
+- `/tanda` sigue igual (explicación, GUIA.md, MECANOGRAFIA.md, ttyper),
+  pero el ÚNICO repaso es Anki: 3-6 tarjetas por tanda (no 2-5).
+- BANCO DE KATAS: Claude puede crear como MÁXIMO una kata `kNN` por
+  tanda, solo si el concepto está en la lista "A DOMINAR" del Pareto,
+  con el formato y el par verificado de siempre. Se registra en la
+  sección BANCO de EJERCICIOS.md, sin fecha. NO se le da al usuario en
+  el chat ni se le recuerda: se hace SOLO cuando el usuario la pide
+  explícitamente. Lo que necesite el LSP de Java o `java-lab/` no se
+  crea ahora: se arma en la fase de práctica.
+- CONGELADO (no se avisa, no vence, no se propone): katas mixtas m02 y
+  m03, CONCEPTOS EN CICLO, repasos programados y `/examen`.
+- DIFERIDO: los cambios en la config real (caps. 5, 10, 19...) se
+  explican y quedan anotados en GUIA.md como "pendiente de aplicar en
+  la config"; `java-lab/` también. Para Java se usa `nvim-ia`.
+- `/arranque`: no reporta repasos ni prácticas como pendientes; si hay
+  texto en `material/tanda.txt` toca TANDA, si no, pedir que lo pegue.
+  `/entrega` sigue funcionando si el usuario hace una kata del banco.
+- AL TERMINAR EL LIBRO: fase de práctica (antes de F2, ver RUTA.md):
+  banco de katas (re-verificando el par si LazyVim se actualizó),
+  mixtas y ciclo descongelados, config real y `java-lab/` con las `jNN`.
+
 ### Tipos de práctica de ESTE tema y formato del arranque
 
 Cuatro tipos, todos resueltos a mano por el usuario, cada uno con su
