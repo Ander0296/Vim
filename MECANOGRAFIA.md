@@ -21,3 +21,6 @@ Para salir sin guardar: Esc, :q! y Enter; la config vive en ~/.config/nvim.
 
 s06 — Lazy.nvim:
 Espacio y l abre Lazy; S sincroniza los plugins y q cierra la ventana.
+
+s07 — Dot files:
+Mi config vive en ~/.config/nvim, versionada con git junto a lazy-lock.json.

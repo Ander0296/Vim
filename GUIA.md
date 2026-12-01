@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 1, hasta la 1.10 "Lazy.nvim Plugin Manager" COMPLETA (la próxima tanda arranca en la 1.11 "A Note on Managing Dot Files")
-- Última tanda: Sesión #06 (2026-12-01, en la sesión de Claude vim-s02)
-- PRÓXIMA SESIÓN: `/rename vim-s03`
+- Último punto estudiado: CAP. 1 COMPLETO (la próxima tanda arranca al principio del cap. 2 "Modal Editing")
+- Última tanda: Sesión #07 (2026-12-01, en la sesión de Claude vim-s03)
+- PRÓXIMA SESIÓN: `/rename vim-s04`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -121,6 +121,15 @@ SESIÓN #06 — 2026-12-01 — Dashboard y Lazy.nvim (cap. 1: 1.9 y 1.10 complet
 - Ejercicios de la tanda: ninguno. Figuras 1-3 no copiadas: cubierto igual (se ven en vivo).
 - Dudas: borrar `share` vs `config` → bien; completado con `lazy-lock.json` y el respaldo en dotfiles. Tabla dentro de un callout necesita línea en blanco.
 - PRÓXIMO PASO: cap. 1, 1.11 "A Note on Managing Dot Files" (después: 1.12 Summary, cierre del cap. 1)
+
+SESIÓN #07 — 2026-12-01 — Dot files y resumen (cap. 1: 1.11 y 1.12 completas → CAP. 1 CERRADO; contexto)
+- Dot file = archivo oculto (empieza con `.`); la config de casi todo vive así.
+- LazyVim no trae "settings sync": la config se lleva entre PCs con un repo de git.
+- Bare repo = solo la historia de git, con `$HOME` como carpeta de trabajo: versiona archivos sueltos del home.
+- Nota del profe: tu `~/.config` entero ya es un repo (`Ander-Arch`); se versiona `nvim/` con `lazy-lock.json`, nunca `~/.local/share/nvim`.
+- Cap. 2 = edición modal: empieza el 80% del proyecto.
+- Ejercicios de la tanda: ninguno (contexto). Cap. 1 sin kata (todo contexto).
+- PRÓXIMO PASO: cap. 2 desde el principio (Modal Editing)
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
