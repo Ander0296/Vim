@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 1, hasta la 1.5 "Setting Up Your Terminal Font" INCLUIDA (la próxima tanda arranca en la 1.6 "Install Neovim")
-- Última tanda: Sesión #03 (2026-12-01, en la sesión de Claude vim-s01)
-- PRÓXIMA SESIÓN: `/rename vim-s02`
+- Último punto estudiado: cap. 1, hasta la 1.10 "Lazy.nvim Plugin Manager" COMPLETA (la próxima tanda arranca en la 1.11 "A Note on Managing Dot Files")
+- Última tanda: Sesión #06 (2026-12-01, en la sesión de Claude vim-s02)
+- PRÓXIMA SESIÓN: `/rename vim-s03`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -38,6 +38,19 @@ Prácticas: ver EJERCICIOS.md.
 | GPU accelerated | acelerada por GPU | Terminal que dibuja con la placa de video |
 | glyph | glifo | El dibujo de un carácter o ícono en una fuente |
 | patched font | fuente parcheada | Fuente normal con miles de íconos agregados (Nerd Font) |
+| stable release | versión estable | Versión numerada y probada |
+| nightly build | compilación nocturna | Lo último de `master`, sin garantía |
+| package manager | gestor de paquetes | Instala programas: pacman, apt, brew |
+| treesitter | (parser de código) | Arma el árbol del código para colores y navegación |
+| environment variable | variable de entorno | Valor que la shell le pasa a los programas (`NVIM_APPNAME`) |
+| clean slate | borrón y cuenta nueva | Empezar sin nada viejo |
+| starter template | plantilla de inicio | Molde de config que se copia una vez |
+| backup | respaldo | Copia de seguridad (`mv` a `.bak`) |
+| dashboard | panel de inicio | Pantalla que abre `nvim` sin archivo |
+| plugin manager | gestor de plugins | Instala, actualiza y carga plugins (Lazy.nvim) |
+| floating window | ventana flotante | Ventana encima del resto, con atajos propios |
+| leader key | tecla líder | Prefijo de atajos; en LazyVim es Espacio |
+| lockfile | archivo de bloqueo | Anota la versión exacta de cada plugin (`lazy-lock.json`) |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -76,6 +89,38 @@ SESIÓN #03 — 2026-12-01 — Terminal y fuente (cap. 1: 1.4 y 1.5 completas; c
 - Ejercicios de la tanda: ninguno (contexto)
 - Dudas: qué se pierde sin LazyVim → bien; faltaba nombrar que la edición sigue idéntica
 - PRÓXIMO PASO: cap. 1, sección 1.6 "Install Neovim"
+
+SESIÓN #04 — 2026-12-01 — Instalar Neovim (cap. 1: 1.6 completa, 1.6.1-1.6.4; contexto)
+- stable (estable, numerada y probada) vs nightly (nocturna, desde `master`): el libro sugiere empezar en stable.
+- Treesitter: parser que arma el árbol del código (clase, método...) para resaltado y navegación; sus parsers se compilan en C.
+- Por eso hace falta un compilador de C (`gcc` en Linux; en Windows sin WSL es lo difícil).
+- Windows → WSL; MacOS → Homebrew; Linux → el gestor de la distro (`pacman` en Arch).
+- Nota del profe: el libro dice 0.11.0; tenés NVIM 0.12.6 por pacman y gcc 16.2.1 → nada que instalar.
+- Ejercicios de la tanda: ninguno (contexto)
+- Dudas: ninguna
+- PRÓXIMO PASO: cap. 1, la sección que sigue a la 1.6.4 "Linux"
+
+SESIÓN #05 — 2026-12-01 — Probar nvim y la instalación de LazyVim (cap. 1: 1.7 completa, 1.8 hasta el Listing 4; contexto + 2º nivel)
+- `<Esc>:q!<Enter>`: modo normal → prompt de ex → salir descartando cambios; sin `!` se niega si hay cambios. Primos: `:w`, `:wq`/`:x`, `:q`.
+- `:Tutor` existe, pero el libro no lo asume (LazyVim cambia cosas del tutor). `nvim --clean` = nvim sin config, seguro.
+- 4 carpetas de nvim: config (`~/.config/nvim`, la tuya), datos (`~/.local/share`: plugins), estado (`~/.local/state`: historial) y caché (`~/.cache`).
+- `NVIM_APPNAME` cambia el nombre de esas carpetas: así conviven dos configuraciones.
+- lazygit, ripgrep (`rg`: texto) y fd (archivos) son el motor de git y de los pickers; las tres instaladas.
+- El starter es un molde (se borra su `.git`); LazyVim es un plugin que se actualiza solo.
+- Nota del profe: los `rm -rf` del Listing 1 borran tu config; tu `~/.config/nvim` la versiona el repo de dotfiles.
+- Dudas: nightly vs stable → bien; faltaba pesar el riesgo de romper la herramienta diaria
+- PRÓXIMO PASO: cap. 1, 1.9 "The Dashboard" (verificado: después del Listing 4 no hay nada)
+
+SESIÓN #06 — 2026-12-01 — Dashboard y Lazy.nvim (cap. 1: 1.9 y 1.10 completas; 2º nivel)
+- Dashboard: lo que abre `nvim` sin archivo (en LazyVim 16 lo dibuja snacks); `l` → Lazy, `q` → `:qa`.
+- `G` va a la última línea (`gg`, a la primera): movimiento real de Vim, sirve en todos lados.
+- Lazy.nvim = el gestor de plugins (carga perezosa → arranque rápido); LazyVim = colección de plugins + config, uno de ellos Lazy.nvim.
+- "Space mode" del libro = la tecla líder (`<leader>` = Espacio): un prefijo, no un modo. `<leader>l` abre Lazy.
+- Ventana flotante: con atajos propios, en mayúscula. `S` = Sync (install + clean + update); `q` cierra.
+- Nota del profe: `S` actualiza y reescribe `lazy-lock.json`; `R` (Restore) vuelve a lo que dice el lockfile. Tu config tiene `checker.notify = false`: la notificación no aparece.
+- Ejercicios de la tanda: ninguno. Figuras 1-3 no copiadas: cubierto igual (se ven en vivo).
+- Dudas: borrar `share` vs `config` → bien; completado con `lazy-lock.json` y el respaldo en dotfiles. Tabla dentro de un callout necesita línea en blanco.
+- PRÓXIMO PASO: cap. 1, 1.11 "A Note on Managing Dot Files" (después: 1.12 Summary, cierre del cap. 1)
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

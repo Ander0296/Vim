@@ -12,3 +12,12 @@ Neovim es un fork de Vim con Lua; LazyVim es Neovim más plugins ya configurados
 
 s03 — Terminal y fuente:
 LazyVim pide una terminal con GPU, como Kitty, y una Nerd Font para los íconos.
+
+s04 — Instalar Neovim:
+En Arch se instala con pacman -S neovim; treesitter necesita gcc.
+
+s05 — Salir y carpetas:
+Para salir sin guardar: Esc, :q! y Enter; la config vive en ~/.config/nvim.
+
+s06 — Lazy.nvim:
+Espacio y l abre Lazy; S sincroniza los plugins y q cierra la ventana.
