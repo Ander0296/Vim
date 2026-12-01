@@ -36,3 +36,7 @@ Thumbs.db
 
 # Traducción fiel del material (copyright — NUNCA subir)
 traducciones/
+
+# Respaldos de Vim y el historial de netrw
+*~
+.netrwhist
