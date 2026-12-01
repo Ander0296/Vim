@@ -43,9 +43,9 @@ Después, corregime así:
 4. En `EJERCICIOS.md`, corrección de **3 líneas como máximo** (qué
    estuvo bien, qué estuvo mal, por qué). El detalle largo va al chat.
 5. Si quedó completada: movela con su corrección a
-   `EJERCICIOS-ARCHIVO.md` y agendá. En una kata, sus conceptos entran
-   (o avanzan) en CONCEPTOS EN CICLO, con el veredicto por concepto; en
-   una `jNN`/`libNN`, su r1 (~3-4 días) en REPASOS PROGRAMADOS.
+   `EJERCICIOS-ARCHIVO.md` y NO se agenda nada si salió BIEN. Si salió MAL: en una kata, el
+   concepto que falló vuelve UNA vez en una mixta a ~3 días; en una
+   `jNN`/`libNN`, UN repaso a ~3 días en REPASOS PROGRAMADOS.
 6. Si el error que cometí ya lo había cometido antes, o si un
    checklist de `ToDo/` ya lo cubría, decímelo y actualizá el
    checklist según la regla de esa carpeta.

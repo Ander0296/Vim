@@ -208,7 +208,8 @@ Reglas que salen de eso:
    sesión: leerlo otra vez lo duplica y no aporta nada.
 5. Claude NO re-muestra material ya explicado ni código ya mostrado en
    la sesión: lo referencia ("el ejemplo de la página 70").
-6. COMPRIMIR, NO TRANSCRIBIR (ver flujo por tanda, paso 2).
+6. Material en otro idioma: TRADUCCIÓN FIEL, ESCRITA UNA SOLA VEZ en su
+   archivo privado; el chat NO la repite (ver flujo por tanda, pasos 2 y 3).
 
 ### El presupuesto NO recorta el aprendizaje — REGLA PERMANENTE
 
@@ -231,7 +232,8 @@ busca):
   lado de cada cita en otro idioma (esas no se negocian nunca).
 
 SÍ se recorta (es desperdicio puro, no enseña nada):
-- Transcribir el material en vez de explicarlo.
+- Escribir la traducción dos veces (archivo + chat), o copiar material
+  que ya está en español en vez de explicarlo.
 - Re-mostrar material o código ya mostrados en la sesión.
 - Reescribir archivos completos para agregar dos líneas.
 - Arrastrar material ya explicado en el contexto.
@@ -299,11 +301,17 @@ EN LOS TRES NIVELES:
 
 ### El material trae ejercicios propios — REGLA CLAVE (si aplica)
 
-- El usuario los intenta a mano ANTES de mirar la solución o pedirla.
-- Claude corrige dando primero pistas, no la solución completa de
-  entrada (salvo pedido explícito).
-- EJERCICIOS.md registra dos tipos: prácticas del material pendientes
-  y prácticas extra creadas por Claude cuando el tema lo amerite.
+Política desde 2026-11-30 (ver "Ritmo de sesión y tope de deuda"):
+- Los ejercicios CORTOS del material (preguntas, predicciones, completar)
+  se hacen EN EL CHAT, al momento: sin archivo, sin `/entrega`, sin
+  registro.
+- Solo lleva archivo de arranque la práctica de PRODUCIR algo completo
+  (un programa, una redacción, un problema largo), y cuenta contra el
+  tope de deuda.
+- Pasatiempos y puzzles de nicho: OPCIONALES. Claude los ofrece en una
+  línea; si no se hacen, no son deuda.
+- El usuario intenta ANTES de ver la solución; Claude corrige con pistas
+  primero, no con la solución completa (salvo pedido explícito).
 
 ### Al proponer o registrar CUALQUIER práctica — REGLA PERMANENTE
 
@@ -331,7 +339,8 @@ dejar en el olvido HeadFirst-Java; sentía que los ejercicios atrasaban
 mucho. Mientras dure este modo, MANDA SOBRE cualquier otra regla de
 este archivo o de `.claude/commands/` que hable de prácticas, repasos
 o exámenes:
-- `/tanda` sigue igual (explicación, GUIA.md, MECANOGRAFIA.md, ttyper),
+- `/tanda` sigue igual (desde 2026-11-30 con TRADUCCIÓN FIEL en
+  `traducciones/Tanda actual.md`; GUIA.md, MECANOGRAFIA.md, ttyper),
   pero el ÚNICO repaso es Anki: 3-6 tarjetas por tanda (no 2-5).
 - BANCO DE KATAS: Claude puede crear como MÁXIMO una kata `kNN` por
   tanda, solo si el concepto está en la lista "A DOMINAR" del Pareto,
@@ -613,36 +622,53 @@ práctica; protegida también: Claude CREA su código como material y
 después no lo toca; se crea en el cap. 10) y `material/` (con
 la bandeja `tanda.txt`; local, fuera de git).
 
-### Sistema de repasos (repetición espaciada) — REGLA PERMANENTE
+### Sistema de repasos — REGLA PERMANENTE (reformado 2026-11-30)
 
-- Intervalos: r1 ~3-4 días después, r2 ~2 semanas después del r1, r3
-  ~1 mes después del r2. Máximo 1 repaso por día; si hay varios,
-  primero el más antiguo. Al arrancar cada sesión, Claude avisa qué
-  está vencido.
-- KATAS — el ciclo va POR CONCEPTO, no por kata (desde el 2026-11-09).
-  EJERCICIOS.md tiene la tabla CONCEPTOS EN CICLO (concepto, etapa,
-  próxima fecha). Al completarse una kata, sus conceptos entran al
-  ciclo (r1). Cuando vence un concepto, Claude arma una kata MIXTA
-  `mNN` con él y los otros vencidos o por vencer (3-4 por kata), con
-  un texto Java nuevo. Un concepto sale BIEN si el usuario lo usó por
-  su cuenta donde era la mejor herramienta (lo dice el log); MAL si
-  eligió otra más larga o no lo usó.
-- `jNN` y `libNN` — el ciclo va por práctica: el repaso es DESDE CERO en
-  ejercicios/repasos/ (archivo de arranque nuevo, sin nada de la
-  solución original ni pistas extra). Claude NUNCA muestra ni resume la
-  versión original antes del repaso.
-- Al corregir, Claude compara contra lo anterior (EJERCICIOS-ARCHIVO.md):
-  qué mejoró, qué se repitió mal. Bien → siguiente etapa del ciclo;
-  mal → acortar el intervalo (~3 días). Mal DOS veces seguidas →
-  RE-ESTUDIO (releer la sesión de la guía — en GUIA.md o
-  GUIA-ARCHIVO.md según dónde viva esa sesión — + práctica nueva del
-  tema).
-- GRADUACIÓN: r3 bien → el concepto (o la práctica `jNN`/`libNN`) se
-  gradúa y va a la lista "CONCEPTOS DOMINADOS" (su propia sección al
-  final de EJERCICIOS.md: una línea por concepto, sin historia).
-- REPASOS INTEGRADORES: con 3+ conceptos dominados, Claude puede
-  proponer (máx. 1/semana) una práctica NUEVA que combine 2-3 de
-  ellos. Contexto nuevo fija más que repetición idéntica.
+Antes, cada práctica completada generaba 3 repasos (r1/r2/r3) y esa
+deuda crecía más rápido de lo que se podía pagar. Ahora:
+- Práctica que sale BIEN → se CIERRA, sin repasos agendados: la sostienen
+  Anki (diario), y el `/examen` cada ~2 semanas, que
+  repasa muchos conceptos de una vez.
+- Práctica que sale MAL → UN repaso a ~3 días en REPASOS PROGRAMADOS.
+  Si sale bien, se cierra. Si sale mal → RE-ESTUDIO: releer la sesión de
+  la guía (donde viva: guía activa o GUIA-ARCHIVO.md) + práctica nueva
+  del profe sobre ese tema + checklist de ToDo/.
+- Un concepto que se cae en un `/examen` → también UN repaso a ~3 días.
+- El repaso se hace DESDE CERO en ejercicios/repasos/ (`/repaso` crea el
+  arranque solo con el enunciado: nunca la solución original ni pistas
+  nuevas). Al corregir, Claude compara con la versión original: qué
+  mejoró, qué error se repitió y por qué.
+- CONCEPTOS DOMINADOS (sección al final de EJERCICIOS.md, una línea por
+  concepto): entra un concepto cuando sale SÓLIDO en dos `/examen`
+  distintos; sale si después se cae en uno.
+- Máximo 1 repaso por sesión, y DESPUÉS de la tanda (ver "Ritmo de
+  sesión y tope de deuda").
+- KATAS (Vim): el ciclo por concepto (r1/r2/r3 y la tabla CONCEPTOS EN
+  CICLO) queda reemplazado por la misma regla: un concepto que sale MAL
+  en una kata vuelve UNA vez en una kata mixta `mNN` a ~3 días; el que
+  sale BIEN se cierra (lo sostienen el uso diario del editor y Anki). La
+  tabla CONCEPTOS EN CICLO se vacía en el `/pendientes` de la fase de
+  práctica.
+- Mientras rija el MODO "PRIMERO EL LIBRO", todo esto sigue CONGELADO:
+  ese modo manda.
+
+### Ritmo de sesión y tope de deuda — REGLA PERMANENTE (2026-11-30)
+
+Reforma "práctica liviana", pedida por el usuario: se pasaba más tiempo
+en ejercicios y repasos que leyendo, y al llegar a la tanda ya estaba
+harto. Practicar no se recorta: se hace menos veces, mejor y con menos
+papeleo.
+- LA TANDA VA PRIMERO, con la cabeza fresca. La práctica viene después:
+  UNA sola cosa por sesión (entrega, repaso o ejercicio), ~20-30 min.
+  Si no queda energía, no se hace y no pasa nada.
+- UN PROGRAMA POR UNIDAD: al cerrar cada unidad o capítulo, Claude propone UNA
+  práctica de producir algo completo (con archivo de arranque en ejercicios/) que use lo de la
+  unidad o capítulo, priorizando los conceptos 80%. Es la práctica principal.
+  Fuera de eso, prácticas del profe solo como RE-ESTUDIO.
+- TOPE DE DEUDA: máximo 3 cosas abiertas en EJERCICIOS.md (prácticas
+  [ ]/[~] + repasos programados). Si ya hay 3, no se crea nada nuevo:
+  lo que surja se hace en el chat.
+- Repaso de fondo: Anki diario (~5 min) + `/examen` cada ~2 semanas.
 
 ### EJERCICIOS.md solo guarda lo VIVO — REGLA PERMANENTE
 
@@ -806,24 +832,36 @@ puntero "Si te trabás" (ej: "Checklist: ToDo/nombre-del-tema.md").
    PROHIBIDO acumular referencias sueltas sin decir QUÉ falta: una
    referencia sin contenido no se puede triagear nunca, y termina
    siendo deuda falsa que se relee en cada sesión.
-2. "Traducción explicada" PIEZA POR PIEZA: anunciar SIEMPRE qué parte
-   se está explicando ("PÁGINA 70:", "PANTALLAZO 2:", "MINUTO 12:"),
-   para que el usuario siga el material con la vista. Transmitir en
-   español TODO el contenido con palabras propias, reordenado para su
-   nivel, sin saltarse conceptos.
-   COMPRIMIR, NO TRANSCRIBIR: es explicación, no traducción ni copia.
-   Si el material repite la misma idea con distintos ejemplos o
-   chistes, Claude la explica UNA vez y bien, y lo dice ("esta página
-   repite lo de la anterior con otro ejemplo"). El material sigue
-   estando ahí para leerlo; el valor que agrega Claude es entenderlo,
-   no reescribirlo.
-3. Mostrar el contenido clave EN EL CHAT (ejemplos resueltos, código
-   comentado, etc. según el tema). El comentario línea por línea va
-   SOLO en las líneas que enseñan algo nuevo, no en las obvias ni en
-   las ya explicadas antes. Si aparece algo sin base previa, FRENAR y
-   explicarlo primero.
-4. Si la tanda trae ejercicios del material: avisar cuáles son y
-   aplicar la regla de prácticas (archivo de arranque + registro).
+2. Material en un idioma que el usuario NO domina → TRADUCCIÓN FIEL
+   (decisión del usuario, 2026-11-30, nacida en HeadFirst-Java: el
+   resumen "con palabras propias" perdía demasiado). Va a un archivo
+   PRIVADO, nunca al repo público (copyright): por defecto
+   `traducciones/` (ignorada por git, como material/); si el usuario
+   tiene un vault de Obsidian del tema, mejor ahí, en una carpeta propia
+   (viaja entre PCs con Obsidian Sync). UN SOLO archivo
+   (`Tanda actual.md`) que cada tanda REESCRIBE entero: una sola
+   traducción viva, no una pila. Por cada pieza, en orden:
+   - `## Página X` / `## Pantallazo N` / `## Minuto 12`, para que el
+     usuario siga el material con la vista.
+   - Traducción LITERAL y COMPLETA al español: títulos, texto,
+     anotaciones, epígrafes, chistes... nada se saltea ni se resume.
+     Términos técnicos clave también en el idioma original entre
+     paréntesis. Sin el texto original.
+   - Código, fórmulas o ejemplos IDÉNTICOS al material.
+   - Lo de Claude va SEPARADO, marcado como "🧑‍🏫 Del profe" (callout
+     `> [!tip]` en Obsidian): imprecisiones, la base que falta,
+     analogías, referencias culturales, uso real, si es 80% o 20%.
+   - Páginas de SOLUCIONES de ejercicios sin entregar: NO se traducen
+     (spoiler) hasta corregir la entrega.
+   Material ya en español → no se copia: explicación PIEZA POR PIEZA,
+   anunciando la parte ("PÁGINA 70:"), con TODO el contenido y sin
+   saltarse conceptos.
+3. En el CHAT no se repite la traducción (se pagaría dos veces): qué
+   piezas quedaron en el archivo, los puntos clave (una línea cada uno),
+   el ejemplo o código solo si hace falta para un punto, y las dudas.
+   Si aparece algo sin base previa, FRENAR y explicarlo primero.
+4. Si la tanda trae ejercicios del material: los cortos se hacen EN EL
+   CHAT; archivo de arranque solo para producir algo completo.
 5. Verificar comprensión con 1-2 preguntas cortas antes de cerrar.
 6. Mover el material ya explicado a material/visto/ (acá no aplica:
    `tanda.txt` ya quedó vacío en el paso 1; se anota el punto exacto).
@@ -837,7 +875,8 @@ puntero "Si te trabás" (ej: "Checklist: ToDo/nombre-del-tema.md").
    ttyper (append-only; ver Mecanografía).
 9. Agregar las tarjetas 80/20 de la sesión a ANKI.txt (autocontenidas,
    tab, 2-5 por tanda).
-10. Crear prácticas del profe cuando el tema lo amerite (misma regla).
+10. Si la tanda CIERRA una unidad: proponer su práctica completa (regla
+    "Ritmo de sesión y tope de deuda"), respetando el tope de deuda.
 11. Revisar si la tanda o la corrección de una práctica dispara un
     checklist de ToDo/ (crear uno nuevo, o agregarle un punto porque
     apareció un error que no cubría).
@@ -877,6 +916,7 @@ Es lo primero de CADA sesión. Claude:
 
    | # | Si encuentra... | La sesión de hoy es |
    | --- | --- | --- |
+   | 0 | (reforma 2026-11-30) material sin explicar | **TANDA primero**; después, si sobra energía, UNA práctica de las filas siguientes |
    | 1 | un repaso VENCIDO en REPASOS PROGRAMADOS o un concepto vencido en CONCEPTOS EN CICLO | **REPASO** (el más antiguo primero) |
    | 2 | una práctica [~] en curso que el usuario ya entregó | **ENTREGA** |
    | 3 | texto en `material/tanda.txt` (no vacío) | **TANDA** |
@@ -956,10 +996,7 @@ En los dos casos **lo dice Claude**, no lo adivina el usuario.
 El usuario tampoco tiene que acordarse de evaluarse. Claude lo PROPONE
 en UNA línea dentro del bloque `▶ SIGUE` cuando pasa cualquiera de esto:
 
-- CONCEPTOS DOMINADOS sumó 3 entradas desde el último examen.
 - Se cerró una unidad o un bloque grande del material.
-- Se graduó una práctica (r3 bien): el examen confirma que el concepto
-  se sostiene FUERA de la práctica donde se aprendió.
 - Un concepto lleva 3+ semanas sin aparecer en ninguna práctica.
 - Pasaron ~2 semanas desde el último examen (línea "Último examen" del
   INICIO RÁPIDO, que Claude actualiza al terminar cada uno).
@@ -1025,7 +1062,7 @@ grande):
 **Chequeo de seguridad — ANTES de todo commit, sin excepción:**
 
 ```bash
-git status --short | rg 'material/'
+git status --short | rg 'material/|traducciones/'
 ```
 
 Si eso devuelve CUALQUIER cosa, Claude no commitea: avisa, arregla el

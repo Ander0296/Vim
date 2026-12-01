@@ -9,6 +9,7 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
+- ⚠ AVISAR EN EL PRÓXIMO ARRANQUE (avisar UNA vez, explicarlo y borrar esta línea): el 2026-11-30 cambió el método en TODOS los proyectos de estudio (se decidió en HeadFirst-Java). (1) PRÁCTICA LIVIANA: ejercicios cortos del material en el chat; repasos solo de lo que sale MAL (uno a ~3 días: se terminan r1/r2/r3, graduación e integradores); CONCEPTOS DOMINADOS = sólido en 2 `/examen`; tope de 3 cosas abiertas; UNA práctica por sesión; Anki diario + `/examen` cada ~2 semanas. (2) Material en otro idioma: TRADUCCIÓN FIEL en `traducciones/Tanda actual.md` (fuera de git; una sola, se reescribe en cada tanda); el chat trae solo puntos clave. EN VIM: el MODO "PRIMERO EL LIBRO" sigue mandando (todo lo de práctica sigue congelado). Lo que cambia YA es que cada `/tanda` trae la TRADUCCIÓN FIEL del libro (está en inglés). La práctica liviana rige al terminar el libro: ahí `/pendientes` vacía CONCEPTOS EN CICLO. QUÉ HACER hoy: nada extra, solo saberlo.
 - Último punto estudiado: cap. 4, 4.1 hasta la Figura 19 "Narrow picker to comp" (acotar el selector a "comp") INCLUIDA → la próxima tanda arranca justo después de esa figura: https://lazyvim-ambitious-devs.phillips.codes/course/chapter-4/
 - Última tanda: Sesión #22 (2026-11-19, en la sesión de Claude vim-s23)
 - PRÓXIMA SESIÓN: `/rename vim-s24` (sale SIEMPRE de esta línea, no se calcula: es otro contador que el de las tandas; Claude la actualiza al cerrar)

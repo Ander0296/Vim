@@ -33,12 +33,11 @@ Cuando lo entregue (con `/entrega`), comparalo contra lo anterior
 (`EJERCICIOS-ARCHIVO.md`): qué mejoré, qué error repetí y POR QUÉ. En
 una mixta el veredicto es POR CONCEPTO: bien si lo usé por mi cuenta
 donde era la mejor herramienta; mal si elegí otra más larga o no lo
-usé. Después actualizá `EJERCICIOS.md`: bien → siguiente etapa (r1 → r2
-~2 semanas → r3 ~1 mes); mal → ~3 días; mal DOS veces seguidas =
-RE-ESTUDIO. r3 bien → pasa a CONCEPTOS DOMINADOS.
-
-Si algo se graduó, proponeme `/examen`: la graduación dice que la
-práctica salió, el examen dice si el concepto se sostiene FUERA de esa
-práctica.
+usé. Después actualizá `EJERCICIOS.md` (regla de repasos de CLAUDE.md): si
+salió bien, el repaso se CIERRA (sin agendar otro); si salió mal, es
+RE-ESTUDIO: releer la sesión de la guía + práctica nueva del profe +
+checklist de ToDo/.
+En una kata mixta el veredicto es por concepto: el que salió mal vuelve
+UNA vez en otra mixta a ~3 días.
 
 Cerrá con el bloque `▶ SIGUE`.

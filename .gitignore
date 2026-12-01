@@ -33,3 +33,6 @@ java-lab/target/
 # Basura del sistema
 .DS_Store
 Thumbs.db
+
+# Traducción fiel del material (copyright — NUNCA subir)
+traducciones/

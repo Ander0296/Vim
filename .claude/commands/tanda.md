@@ -26,18 +26,20 @@ Aplicá el **flujo por tanda** completo de CLAUDE.md (no lo leas con
 Read: ya lo tenés cargado), respetando el presupuesto de contexto:
 
 1. Leé `material/tanda.txt` y dejalo vacío (ver arriba).
-2. Explicámelo PIEZA POR PIEZA, anunciando siempre cuál ("SECCIÓN 2.3:",
-   "PANTALLAZO 2:") para que lo pueda seguir con la vista. En español,
-   con palabras propias, COMPRIMIENDO — no transcribiendo. Si algo no
-   tiene base previa, frená y explicá la base primero.
-3. Mostrame el contenido clave en el chat, comentado solo donde enseña
-   algo nuevo. Si un comando se entiende mejor probándolo, decime qué
-   tipear en mi nvim para verlo en el momento.
+2. Si el material está en un idioma que no domino: TRADUCÍ FIEL Y
+   COMPLETO cada pieza REESCRIBIENDO entero el único archivo privado
+   `traducciones/Tanda actual.md` (flujo, paso 2), con `## Página X`, sin
+   saltear nada, el código idéntico y tus aportes aparte como
+   "🧑‍🏫 Del profe". Si ya está en español, explicámelo pieza por pieza
+   sin saltear conceptos.
+3. En el chat NO repitas la traducción: qué piezas quedaron, los puntos
+   clave en una línea cada uno y lo que haga falta para entender. Si
+   algo no tiene base previa, frená y explicá la base primero.
 4. MODO "PRIMERO EL LIBRO" (CLAUDE.md, desde 2026-11-19): este paso
    queda reemplazado por esa regla — como máximo una kata al BANCO, sin
    dármela; los ejercicios del material, solo anotados en el banco.
-   Fuera de ese modo: si la tanda trae ejercicios del material, avisame cuáles son y
-   creales su archivo de arranque. Si el tema pide práctica, creala
+   Fuera de ese modo: los ejercicios cortos del material hacémelos EN EL CHAT;
+   archivo de arranque solo para producir algo completo. Si el tema pide práctica, creala
    con el tipo que corresponda, con el formato de CLAUDE.md: por
    defecto una kata `kNN` (o una `jNN` sobre java-lab desde el cap. 10).
    Preguntas `libNN` solo si no hay forma de practicarlo con teclas, y

@@ -364,9 +364,7 @@ El profe siempre tiene que poder contestarla con un bloque `▶ SIGUE`.
 No tengo que acordarme: me lo propone él, en una línea, cuando pasa alguna de
 estas. Si digo que no, no insiste.
 
-- Sumé 3 conceptos nuevos a la lista de dominados.
 - Cerré una unidad del material.
-- Se graduó una práctica (pasó su tercer repaso).
 - Pasaron ~2 semanas sin ningún examen.
 - Contesté algo con la palabra correcta pero sonó recitado.
 
