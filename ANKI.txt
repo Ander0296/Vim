@@ -1,0 +1,10 @@
+#separator:tab
+#html:false
+#deck:Vim
+#tags:vim
+¿Qué es la edición modal (modal editing) en Vim?	El editor tiene modos: en modo insert las teclas escriben texto; en modo normal las mismas teclas son órdenes (`w` salta a la palabra siguiente, no escribe una w).
+¿De dónde vienen los comandos que se escriben después de los dos puntos en Vim, como `:w` o `:q`?	Del viejo editor de líneas ex (descendiente de ed): Vim lo conserva como modo línea de comandos, por eso esos comandos trabajan con líneas y rangos (`%` = todas).
+¿Qué diferencia hay entre Neovim y LazyVim?	Neovim es el editor (un fork de Vim); LazyVim es una configuración lista que se instala sobre Neovim, no un editor aparte.
+¿Cuál es la función decisiva que Neovim agregó frente a Vim?	Lua como lenguaje para escribir plugins y configuración, además del VimScript de siempre. Por eso hay plugins modernos que solo corren en Neovim.
+¿Qué es una distribución de Neovim como LazyVim?	Neovim más un conjunto de plugins elegidos y una configuración que los hace funcionar juntos sin choques de atajos. La edición sigue siendo Vim puro.
+¿Qué significa ver cuadraditos o signos de pregunta en lugar de íconos en LazyVim?	Que la terminal no usa una Nerd Font (fuente con miles de íconos agregados). Se arregla instalando una, como JetBrains Mono Nerd Font, y configurándola en la terminal.

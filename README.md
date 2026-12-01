@@ -144,8 +144,10 @@ misma página en texto, y encima Claude lo lee con menos precisión.
 | MIXTA (aunque sea 1 imagen)    | como imágenes| 1                 |
 
 Cómo paso una tanda de TEXTO (lo más barato y lo preferido):
-- Copio el texto del libro/curso y lo pego en un archivo nuevo:
-  `material/tanda.md` (o `tanda-01.md`, `tanda-02.md`...).
+- Copio el texto del libro y lo pego DESDE OBSIDIAN en
+  `50 Libro - LazyVim for Ambitious Developers/Tanda actual.md` (vault
+  "Vim"), reemplazando lo que tenía. Claude lo lee y lo reescribe con la
+  traducción.
 - Los títulos de sección del libro (`1.2 ...`) ya sirven de marca: si
   al pegar se pierden, pongo `## 1.2` antes de cada sección. Con eso
   Claude anuncia cada pieza y la sigo con la vista.
@@ -180,8 +182,8 @@ me lo dice el profe (ver "quién decide qué", más abajo).
 cd ~/Proyectos/Vim
 ```
 
-Y dejo la tanda en `material/`: el texto copiado en un `.md`, o los
-pantallazos si no se puede copiar. (Cómo armarla: la sección "Cómo traer una
+Y dejo la tanda: el texto pegado en `Tanda actual.md` del vault (desde
+Obsidian), o los pantallazos en `material/` si no se puede copiar. (Cómo armarla: la sección "Cómo traer una
 tanda".)
 
 Si hoy no vengo a ver material nuevo —vengo a entregar una práctica, a hacer

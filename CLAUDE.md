@@ -237,10 +237,25 @@ Registro DOBLE + archivo de arranque creado por Claude:
 - El libro es una página web por capítulo: TEXTO seleccionable. Es el
   formato por defecto, siempre. Pantallazo solo si una figura no se
   puede copiar (tanda mixta → una sola tanda esa sesión).
-- El usuario copia de la web las secciones de la tanda y las pega en
-  `material/tanda.md` (o `tanda-01.md`, `tanda-02.md`...). Los títulos
-  de sección del libro (`1.2 ...`) son las marcas para anunciar cada
-  pieza ("SECCIÓN 1.2:").
+- DÓNDE SE PEGA (decisión del usuario, 2026-12-01, igual que en
+  HeadFirst-Java): el usuario copia de la web las secciones de la tanda
+  y las pega DESDE OBSIDIAN en el mismo archivo de la traducción,
+  `~/Documents/Vim/50 Libro - LazyVim for Ambitious
+  Developers/Tanda actual.md`, reemplazando lo que tenía. `/tanda` lo
+  lee ahí y lo REESCRIBE con la traducción (flujo, paso 2): el inglés
+  pegado no se conserva en ningún lado.
+  VACIAR AL TERMINAR (decisión del usuario, 2026-12-01): cuando el
+  usuario termina de leer la traducción (responde las preguntas de
+  comprensión o avisa que terminó), Claude deja `Tanda actual.md`
+  VACÍO, listo para pegar la tanda siguiente. El historial queda en
+  Obsidian Sync.
+  Cómo distinguir material NUEVO: archivo vacío = no hay tanda; empieza
+  con `# Tanda actual — Sesión #NN` = traducción todavía sin terminar
+  de leer; cualquier otra cosa = material sin explicar.
+  `material/` del repo queda SOLO para pantallazos (figuras que no se
+  pueden copiar como texto).
+  Los títulos de sección del libro (`1.2 ...`) son las marcas para
+  anunciar cada pieza ("SECCIÓN 1.2:").
 - Tamaño: ~2-4 secciones (equivalente a 6-10 páginas; menos si traen
   mucho código o tablas de atajos). 2-3 tandas de texto por sesión.
 - El INICIO RÁPIDO de GUIA.md dice por dónde vamos ("cap. 2, hasta la
@@ -528,8 +543,9 @@ trabajo de Claude.
 
 ### Flujo por cada tanda de material (lo dispara `/tanda`)
 
-1. Leer el material de la tanda (texto de material/ o las imágenes
-   indicadas, según formato — ver Presupuesto de contexto).
+1. Leer el material de la tanda: el texto pegado en el `Tanda
+   actual.md` del vault, más las imágenes de material/ si las hay
+   (ver "Formato del material" y Presupuesto de contexto).
    Si falta un pedazo, CLASIFICARLO EN EL MOMENTO (regla de
    PENDIENTES.md) y decirlo en UNA línea: "cubierto igual" (se descarta
    y no se anota en ningún lado), "hueco de formato" (no se pudo pasar
@@ -570,7 +586,8 @@ trabajo de Claude.
 4. Si la tanda trae ejercicios del material: los cortos se hacen EN EL
    CHAT; archivo de arranque solo para producir algo completo.
 5. Verificar comprensión con 1-2 preguntas cortas antes de cerrar.
-6. Mover el material ya explicado a material/visto/.
+6. Si hubo pantallazos, moverlos a material/visto/ (el texto pegado en
+   el vault no se mueve: el paso 2 ya lo reemplazó por la traducción).
 7. Actualizar GUIA.md agregando la sesión en FORMATO CORTO (5-8
    bullets, SIN bloques de código ni contenido repetido del chat,
    máx ~15 líneas; ver el formato de referencia al final de la guía),
@@ -621,7 +638,7 @@ Es lo primero de CADA sesión. Claude:
 
    | # | Si encuentra... | La sesión de hoy es |
    | --- | --- | --- |
-   | 1 | material sin explicar en material/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 2-4) |
+   | 1 | material sin explicar: `Tanda actual.md` del vault NO está vacío y NO empieza con `# Tanda actual — Sesión #`, o hay pantallazos en material/ | **TANDA** (y después, si sobra energía, UNA práctica de las filas 2-4) |
    | 2 | una práctica [~] en curso que el usuario ya entregó | **ENTREGA** |
    | 3 | un repaso VENCIDO en REPASOS PROGRAMADOS | **REPASO** (el más antiguo primero) |
    | 4 | prácticas [ ] pendientes | **PRÁCTICA** |
@@ -646,7 +663,7 @@ Viven en `.claude/commands/`. Claude los nombra por su nombre exacto:
 | Comando | Para qué |
 | --- | --- |
 | `/arranque` | dónde quedamos, cómo se llama esta sesión y qué toca hoy — el primero de cada sesión |
-| `/tanda` | explicar la tanda de material que está en material/ |
+| `/tanda` | explicar la tanda pegada en `Tanda actual.md` del vault (y los pantallazos de material/, si hay) |
 | `/entrega` | corregir una práctica terminada |
 | `/repaso` | hacer un repaso vencido, desde cero |
 | `/cambio` | cerrar esta sesión y abrir una limpia (mitad del día) |

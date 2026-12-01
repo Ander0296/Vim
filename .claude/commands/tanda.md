@@ -1,13 +1,14 @@
 ---
-description: Explica la tanda de material que dejé en material/ (repetible, una vez por tanda)
+description: Explica la tanda que pegué en Tanda actual.md del vault (repetible, una vez por tanda)
 argument-hint: [opcional: qué hay en la tanda, ej "páginas 70-78 en texto" o "4 pantallazos"]
 ---
 
 Tanda nueva. $ARGUMENTS
 
-El material está en `material/` (si vino como texto, en los `.md`; si
-vino como imágenes, en la raíz de la carpeta). No entres a
-`material/visto/`: eso ya está explicado.
+El texto lo pegué desde Obsidian en
+`~/Documents/Vim/50 Libro - LazyVim for Ambitious Developers/Tanda actual.md`
+(reemplazando la traducción anterior). Si hay pantallazos, están en la
+raíz de `material/`. No entres a `material/visto/`: eso ya está explicado.
 
 Aplicá el **flujo por tanda** completo de CLAUDE.md (no lo leas con
 Read: ya lo tenés cargado), respetando el presupuesto de contexto:
@@ -28,8 +29,8 @@ Read: ya lo tenés cargado), respetando el presupuesto de contexto:
 5. Verificá que entendí con 1-2 preguntas cortas antes de cerrar.
 
 Cuando termines de explicar, en el mismo turno:
-- mové el material de la tanda a `material/visto/` para que la raíz
-  quede vacía;
+- si hubo pantallazos, movelos a `material/visto/` para que la raíz
+  quede vacía (el texto del vault ya quedó reemplazado por la traducción);
 - actualizá `GUIA.md` con la sesión en FORMATO CORTO (5-8 bullets,
   máx ~15 líneas) y el INICIO RÁPIDO, incluida la línea
   **PRÓXIMA SESIÓN**;
