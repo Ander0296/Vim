@@ -1,0 +1,15 @@
+// Cafetera de la oficina
+public class Cafetera {
+    private int tazas = 0;
+    private String marca = "Oster";
+
+    void prender() {
+        System.out.println("Prendiendo...");
+        System.out.println("Lista!");
+    }
+
+    public void servir() {
+        // una taza por vez
+        tazas++;
+    }
+}

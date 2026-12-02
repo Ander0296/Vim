@@ -28,3 +28,9 @@ Mi config vive en ~/.config/nvim, versionada con git junto a lazy-lock.json.
 s08 — Modos Normal e Insert:
 Esc vuelve a Normal; i escribe antes, a después, I y A en la línea.
 En Normal p es put; Ctrl-r rehace, pero en Insert Ctrl-r + pega.
+
+s09 — o/O, gi y modo Visual:
+o abre una línea debajo y O arriba; gi vuelve a escribir donde estabas.
+
+s10 — Modo Command:
+Con :x guardo y salgo; en el menú de : Tab recorre y Ctrl-y acepta.

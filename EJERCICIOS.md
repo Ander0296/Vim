@@ -35,7 +35,7 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-(todavía no hay prácticas — se agregan a partir de la sesión #01)
+(ninguna abierta)
 
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)

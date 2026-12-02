@@ -22,3 +22,9 @@
 ¿Cómo se empieza a escribir al principio o al final de la línea actual desde modo normal?	`I` inserta al principio (en el primer carácter que no es espacio: respeta la sangría); `A` agrega al final de la línea.
 ¿Qué hace la tecla `p` en modo normal y de qué palabra viene?	De put (poner): pone el contenido de un registro después del cursor. En LazyVim pega del portapapeles del sistema porque trae `clipboard=unnamedplus`.
 ¿Qué hace Ctrl-r en modo normal y qué hace en modo insert?	En normal: redo (rehacer, deshace un deshacer). En insert: abre los registros; `Ctrl-r` y después `+` pega el portapapeles del sistema.
+¿Cómo se abre una línea nueva debajo o arriba de la actual y se empieza a escribir en ella, desde modo normal?	`o` abre una línea debajo y entra a modo insert; `O` la abre arriba. Las dos respetan la sangría. Mnemotecnia: open (abrir).
+¿Qué regla suelen seguir en Vim la minúscula y la mayúscula de una misma tecla?	La mayúscula hace lo mismo pero MÁS GRANDE (`i` antes del cursor, `I` al principio de la línea) o lo OPUESTO (`o` línea debajo, `O` línea arriba).
+¿Qué comando vuelve al último lugar donde se escribió y entra a modo insert ahí?	`gi` (go to last insert). Útil después de subir a mirar otra parte del archivo.
+¿Qué diferencia hay entre `:wq` y `:x` para guardar y salir?	`:wq` escribe el archivo siempre, aunque no haya cambios; `:x` lo escribe solo si hubo cambios. Los dos salen del editor; `:x` es más corto.
+¿Cómo se recorre y se acepta una opción del menú de autocompletado de la línea de comandos (`:`)?	`Tab` y `Shift-Tab` recorren las opciones; `Ctrl-y` (y de yes) acepta la seleccionada y deja seguir escribiendo el comando. `Ctrl-e` cierra el menú.
+¿Cómo se consulta la documentación de un comando sin salir de Neovim?	Con `:help` y el tema: `:help gi`, `:help put`, `:help CTRL-R`. Se cierra con `:q`.

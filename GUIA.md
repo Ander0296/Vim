@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 2, intro + 2.1 hasta el párrafo de `I` y `A` (la próxima tanda sigue justo después)
-- Última tanda: Sesión #08 (2026-12-01, en la sesión de Claude vim-s04)
-- PRÓXIMA SESIÓN: `/rename vim-s05`
+- Último punto estudiado: CAP. 2 CERRADO (2.4 Summary incluida); la próxima tanda arranca al principio del cap. 3
+- Última tanda: Sesión #10 (2026-12-02, en la sesión de Claude vim-s05)
+- PRÓXIMA SESIÓN: `/rename vim-s06`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: ninguna todavía — esta línea lista SOLO lo
+- Prácticas pendientes: ninguna — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -57,6 +57,12 @@ Prácticas: ver EJERCICIOS.md.
 | register | registro | Cajón con nombre donde Vim guarda texto copiado o borrado |
 | home row | fila guía | La fila donde descansan los dedos (asdf jklñ) |
 | remap | reasignar | Cambiar qué hace una tecla |
+| mnemonic | mnemotecnia | Truco para acordarse de algo (`o` = open) |
+| open a line | abrir una línea | Lo que hacen `o`/`O`: línea nueva y a escribir |
+| Visual mode | modo Visual | El modo de seleccionar texto (`v`) |
+| Command mode | modo de comandos | El de `:`: se escriben comandos ex |
+| ex command | comando ex | Orden escrita tras `:` (`:w`, `:q`, `:help`), heredada del editor ex |
+| tab completion | autocompletado con Tab | Completar el comando o la ruta con Tab |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -146,6 +152,26 @@ SESIÓN #08 — 2026-12-01 — Modos Normal e Insert (cap. 2: intro + 2.1 hasta 
 - Escape lejos: Capslock→Escape, `jk` o dejarlo; decisión pendiente, sin apuro.
 - Ejercicios de la tanda: ninguno del libro; uno corto en el chat (`I`/`A` sobre Java). Figuras 4-6 no copiadas: cubierto igual (se ven en vivo).
 - PRÓXIMO PASO: cap. 2, lo que sigue al párrafo de `I` y `A`
+
+SESIÓN #09 — 2026-12-02 — o/O, gi y modo Visual (cap. 2: 2.1.1 y 2.2 completas; 80%)
+- Regla minúscula/mayúscula: la mayúscula es "lo mismo pero MÁS GRANDE" (`i`→`I`) o "lo OPUESTO" (`o`→`O`).
+- `o` abre una línea debajo y entra a Insert; `O`, arriba. Respetan la sangría (80% en Java).
+- `gi` vuelve al último lugar donde escribiste y entra a Insert (20%).
+- `g` = prefijo ("Go To mode" del autor); which-key muestra el menú si esperás.
+- NOTA DEL PROFE: en tu versión la `i` del menú de `g` dice "Go to last insert", no "Move to the last insertion and INSERT".
+- Modo Visual = seleccionar texto (`v`); el detalle va en el cap. 8.
+- Ejercicios de la tanda: el "probá todos los comandos" del libro, hecho en el chat. Figura 7 no copiada: cubierto igual (se ve en vivo con `g`).
+- PRÓXIMO PASO: cap. 2, 2.3 "Command Mode"
+
+SESIÓN #10 — 2026-12-02 — Modo Command y resumen (cap. 2: 2.3 y 2.4 → CAP. 2 CERRADO; 80%)
+- `:` abre el modo Command: comandos ex (heredados del editor ex). Se abrevian: `:w`, `:q`, `:q!`, `:wq`, `:x`.
+- `:x` guarda solo si hubo cambios y sale; `:wq` guarda siempre. En la práctica: `:x`.
+- `:e ruta` abre un archivo (20%: los pickers lo reemplazan en el cap. 4).
+- NOTA DEL PROFE: el menú de `:` es de blink.cmp: aparece solo; `Tab`/`Shift-Tab` recorren, `Ctrl-y` acepta y sigue en Command, `Ctrl-e` cierra. Flecha Abajo no verificada.
+- `Ctrl-y` = "yes": acepta autocompletado en Command y en Insert (el `sout` del ejercicio).
+- `:help tema` (`:help gi`, `:help CTRL-R`): el manual está dentro del editor.
+- Ejercicios: corto sobre `Ejercicio.java` (o/O/A/I/gi) corregido en el chat; nuevo flujo con registro automático de teclas. Figuras 8-10: cubierto igual.
+- Kata del capítulo: k01-modos. PRÓXIMO PASO: cap. 3 desde el principio (movimientos)
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
