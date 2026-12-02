@@ -40,3 +40,12 @@ Con s y dos letras salto a lo que veo; al final de la línea uso A o $.
 
 s12 — Scroll y modo z:
 Ctrl-d baja media pantalla; zt, zb y zz mueven la pantalla, no el cursor.
+
+s13 — hjkl y conteos:
+Sin flechas: con 5j bajo cinco líneas y con 15k subo quince.
+
+s14 — f, t y palabras:
+Con dt) borro hasta el paréntesis; w, e y b me mueven por palabras.
+
+s15 — WORDs y destinos de línea:
+Con ^ voy al primer texto, con 0 a la columna cero y con $ al final.

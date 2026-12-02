@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 3, 3.2 Scrolling + 3.2.1 Z Mode completas (hasta ":help scrolling…"); la próxima tanda arranca en 3.3
-- Última tanda: Sesión #12 (2026-12-02, en la sesión de Claude vim-s06)
-- PRÓXIMA SESIÓN: `/rename vim-s07`
+- Último punto estudiado: cap. 3, 3.7 BIGGER words + 3.8 Line Targets completas (hasta "…easiest to remember or type!"); la próxima tanda arranca en 3.9
+- Última tanda: Sesión #15 (2026-12-02, en la sesión de Claude vim-s07)
+- PRÓXIMA SESIÓN: `/rename vim-s08`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -28,6 +28,12 @@ Prácticas: ver EJERCICIOS.md.
 | modal editing | edición modal | Las mismas teclas escriben u ordenan según el modo |
 | improved | mejorado | La "im" de Vim: Vi improved |
 | stream editor (sed) | editor de flujo | Edita texto que pasa por una cadena de comandos de la terminal |
+| home row | fila de inicio | La fila del teclado donde descansan los dedos |
+| count | conteo | Número antes de un comando para repetirlo (`5j`) |
+| gutter | margen (de números) | Columna izquierda con números de línea y señales |
+| find / 'til | buscar / hasta | `f` salta AL carácter; `t` salta justo ANTES |
+| whitespace | espacio en blanco | Espacios, tabs y saltos de línea |
+| caret | acento circunflejo | La tecla `^` (Shift-6) |
 | RSI | lesión por esfuerzo repetitivo | Lo que Vim evita con teclas sueltas en vez de acordes |
 | lock-in | encierro (dependencia de un proveedor) | Quedar atado a un producto cerrado |
 | fork | bifurcación | Copiar un proyecto y seguirlo por separado |
@@ -190,6 +196,33 @@ SESIÓN #12 — 2026-12-02 — Scroll y modo z (cap. 3, 3.2 y 3.2.1 completas)
 - NOTA DEL PROFE: scroll animado (snacks), `scrolloff = 4`; `Ctrl-f`/`Ctrl-b` desplazan el hover del LSP si está abierto; `Ctrl-y` en Insert/`:` acepta autocompletado.
 - `0` = columna 0 real (con sangría, el primer visible es `^`, llega después). Figura 14: cubierto igual.
 - Ejercicio corto: `Ejercicio.java` (scroll + `zt`/`zz` + flash). PRÓXIMO PASO: cap. 3 desde 3.3.
+
+SESIÓN #13 — 2026-12-02 — hjkl y conteos (cap. 3, 3.3 y 3.4 completas)
+- Regla de oro: nada de flechas. `h`/`j`/`k`/`l` = izquierda/abajo/arriba/derecha.
+- Más de 2 pulsaciones seguidas de `hjkl` = desperdicio: para distancias, conteo, búsqueda, flash o scroll.
+- Conteo: dígitos antes del comando lo repiten (`15k`, `5l`). Es gramática: después se combina con operadores.
+- Números relativos (LazyVim por defecto): cada línea muestra su distancia al cursor → leés y tecleás `5j`.
+- `<Space>fc` abre un picker de archivos de la config; opciones en `lua/config/options.lua` (`vim.opt.relativenumber`, `vim.opt.number`).
+- NOTA DEL PROFE: el usuario escribe en Dvorak (hjkl no quedan en la fila de inicio); no remapear. Recomendado dejar los relativos. Figura 15: cubierto igual.
+- PRÓXIMO PASO: cap. 3 desde 3.5.
+
+SESIÓN #14 — 2026-12-02 — f/t y palabras (cap. 3, 3.5 y 3.6 completas)
+- `f`+carácter salta al siguiente; `F` hacia atrás. Conteo: `3fs`. Con flash, repetir: `f`/`F` o `;`/`,`.
+- `t`/`T` (till): igual pero queda justo ANTES del carácter. Brilla con operadores (`dt)`, `ct;`).
+- `w` inicio de la palabra siguiente, `e` final de palabra, `b` inicio hacia atrás; `ge` final de la anterior. Aceptan conteo (`3e`, `4ge`).
+- "web": los movimientos más usados, porque casi toda edición cambia o borra palabras.
+- NOTA DEL PROFE: en Vim pelado `f`/`t` solo buscan en la línea actual (flash los hace multilínea). La puntuación cuenta como palabra aparte (`W`/`E`/`B` saltan por espacios).
+- PRÓXIMO PASO: cap. 3 desde 3.7.
+- Ejercicio corto (f/t, palabras): bien; usó `ci)` y `ciw` antes de verlos. Pulir: `di)` si no va a escribir; `Fz` > `4b`.
+
+SESIÓN #15 — 2026-12-02 — WORDs y destinos de línea (cap. 3, 3.7 y 3.8 completas)
+- `W`/`B`/`E`/`gE`: igual que web pero la "palabra" (WORD) va de espacio a espacio; no frenan en la puntuación.
+- camelCase y snake_case no se recorren por partes (nvim-spider, más adelante); mientras, `fD`, `t_`.
+- `^` primer carácter no blanco; `0` columna cero; `$` último carácter. Te dejan en Normal (`I`/`A` hacen lo mismo pero entran a Insert).
+- `0` es la única tecla numérica que es comando: un conteo no puede empezar en 0.
+- `g_` último no blanco (contexto); alternativa: `$ge`/`$be`.
+- NOTA DEL PROFE: en Java `^` gana a `0` por la sangría; `$` suele caer en el `;` o la `{`.
+- PRÓXIMO PASO: cap. 3 desde 3.9.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
