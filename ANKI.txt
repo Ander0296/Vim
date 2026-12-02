@@ -18,3 +18,7 @@
 ¿Qué diferencia hay entre Sync (S) y Restore (R) en Lazy.nvim?	`S` instala, limpia y actualiza los plugins a lo último y reescribe `lazy-lock.json`; `R` devuelve los plugins a las versiones exactas anotadas en `lazy-lock.json` (sirve para volver atrás).
 ¿Qué es un dot file y por qué se llama así?	Un archivo de configuración cuyo nombre empieza con punto (`.bashrc`, `.gitconfig`); en Linux el punto lo oculta. Se suelen guardar en un repo de git para llevar la config entre computadoras.
 ¿Qué parte de una instalación de LazyVim se versiona en git y cuál no?	Se versiona `~/.config/nvim` (tu config, incluido `lazy-lock.json`). No se versiona `~/.local/share/nvim`: son plugins y datos descargados que se regeneran solos.
+¿Qué diferencia hay entre `i` y `a` para entrar a modo insert desde modo normal?	`i` inserta antes del carácter bajo el cursor; `a` (append, agregar) inserta después.
+¿Cómo se empieza a escribir al principio o al final de la línea actual desde modo normal?	`I` inserta al principio (en el primer carácter que no es espacio: respeta la sangría); `A` agrega al final de la línea.
+¿Qué hace la tecla `p` en modo normal y de qué palabra viene?	De put (poner): pone el contenido de un registro después del cursor. En LazyVim pega del portapapeles del sistema porque trae `clipboard=unnamedplus`.
+¿Qué hace Ctrl-r en modo normal y qué hace en modo insert?	En normal: redo (rehacer, deshace un deshacer). En insert: abre los registros; `Ctrl-r` y después `+` pega el portapapeles del sistema.

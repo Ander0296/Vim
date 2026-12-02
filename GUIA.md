@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: CAP. 1 COMPLETO (la próxima tanda arranca al principio del cap. 2 "Modal Editing")
-- Última tanda: Sesión #07 (2026-12-01, en la sesión de Claude vim-s03)
-- PRÓXIMA SESIÓN: `/rename vim-s04`
+- Último punto estudiado: cap. 2, intro + 2.1 hasta el párrafo de `I` y `A` (la próxima tanda sigue justo después)
+- Última tanda: Sesión #08 (2026-12-01, en la sesión de Claude vim-s04)
+- PRÓXIMA SESIÓN: `/rename vim-s05`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -51,6 +51,12 @@ Prácticas: ver EJERCICIOS.md.
 | floating window | ventana flotante | Ventana encima del resto, con atajos propios |
 | leader key | tecla líder | Prefijo de atajos; en LazyVim es Espacio |
 | lockfile | archivo de bloqueo | Anota la versión exacta de cada plugin (`lazy-lock.json`) |
+| put | poner | `p`: pone el contenido de un registro después del cursor |
+| redo | rehacer | Deshacer un deshacer (`Ctrl-r` en Normal) |
+| append | agregar al final | `a`: insertar después del cursor |
+| register | registro | Cajón con nombre donde Vim guarda texto copiado o borrado |
+| home row | fila guía | La fila donde descansan los dedos (asdf jklñ) |
+| remap | reasignar | Cambiar qué hace una tecla |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -130,6 +136,16 @@ SESIÓN #07 — 2026-12-01 — Dot files y resumen (cap. 1: 1.11 y 1.12 completa
 - Cap. 2 = edición modal: empieza el 80% del proyecto.
 - Ejercicios de la tanda: ninguno (contexto). Cap. 1 sin kata (todo contexto).
 - PRÓXIMO PASO: cap. 2 desde el principio (Modal Editing)
+
+SESIÓN #08 — 2026-12-01 — Modos Normal e Insert (cap. 2: intro + 2.1 hasta `I`/`A`; 80%)
+- Edición modal: la misma tecla hace cosas distintas según el modo (`f` en el dashboard ≠ `f` tras Espacio).
+- Modos de verdad (de Vi): Normal (teclas = órdenes) e Insert (teclas = texto). "Dashboard/Space mode" son menús de LazyVim.
+- Escape (o `Ctrl-c`) → Normal; `i` antes del cursor, `a` después, `I` inicio de línea (respeta la sangría), `A` final.
+- `p` = put; `Ctrl-r` en Normal = redo, en Insert = registros (`Ctrl-r +` pega el portapapeles). En Normal, `"` abre los registros.
+- Nota del profe: `p` pega del portapapeles porque LazyVim trae `clipboard=unnamedplus` (en Obsidian: `set clipboard=unnamed` en `.obsidian.vimrc`).
+- Escape lejos: Capslock→Escape, `jk` o dejarlo; decisión pendiente, sin apuro.
+- Ejercicios de la tanda: ninguno del libro; uno corto en el chat (`I`/`A` sobre Java). Figuras 4-6 no copiadas: cubierto igual (se ven en vivo).
+- PRÓXIMO PASO: cap. 2, lo que sigue al párrafo de `I` y `A`
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

@@ -24,3 +24,7 @@ Espacio y l abre Lazy; S sincroniza los plugins y q cierra la ventana.
 
 s07 — Dot files:
 Mi config vive en ~/.config/nvim, versionada con git junto a lazy-lock.json.
+
+s08 — Modos Normal e Insert:
+Esc vuelve a Normal; i escribe antes, a después, I y A en la línea.
+En Normal p es put; Ctrl-r rehace, pero en Insert Ctrl-r + pega.
