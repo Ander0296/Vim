@@ -49,3 +49,6 @@ Con dt) borro hasta el paréntesis; w, e y b me mueven por palabras.
 
 s15 — WORDs y destinos de línea:
 Con ^ voy al primer texto, con 0 a la columna cero y con $ al final.
+
+s16 — saltos a líneas e historial:
+Con 44G llego al error, con gg voy arriba y con Ctrl-o vuelvo.

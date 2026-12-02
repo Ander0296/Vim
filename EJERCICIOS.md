@@ -35,7 +35,8 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-(ninguna abierta)
+KATA k02 — moverse y saltar: NG, gg, Ctrl-o, f/t, w, $ (cap. 3) — [ ] pendiente
+Arranque: ejercicios/k02-saltos/ | Si te trabás: Sesiones #11-#16 de GUIA.md
 
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)

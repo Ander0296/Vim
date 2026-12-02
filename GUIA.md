@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 3, 3.7 BIGGER words + 3.8 Line Targets completas (hasta "…easiest to remember or type!"); la próxima tanda arranca en 3.9
-- Última tanda: Sesión #15 (2026-12-02, en la sesión de Claude vim-s07)
-- PRÓXIMA SESIÓN: `/rename vim-s08`
+- Último punto estudiado: CAP. 3 CERRADO (3.9 líneas, 3.10 jump history, 3.11 resumen); la próxima tanda arranca al principio del cap. 4
+- Última tanda: Sesión #16 (2026-12-02, en la sesión de Claude vim-s08)
+- PRÓXIMA SESIÓN: `/rename vim-s09`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: ninguna — esta línea lista SOLO lo
+- Prácticas pendientes: k02 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -223,6 +223,16 @@ SESIÓN #15 — 2026-12-02 — WORDs y destinos de línea (cap. 3, 3.7 y 3.8 com
 - `g_` último no blanco (contexto); alternativa: `$ge`/`$be`.
 - NOTA DEL PROFE: en Java `^` gana a `0` por la sangría; `$` suele caer en el `;` o la `{`.
 - PRÓXIMO PASO: cap. 3 desde 3.9.
+
+SESIÓN #16 — 2026-12-02 — Saltar a líneas e historial de saltos (cap. 3, 3.9-3.11: CAPÍTULO 3 CERRADO)
+- `NG` o `:N` van a la línea N; `G` solo va al final y `gg` al principio. `g` = "go to".
+- `G`/`gg` son movimientos: se combinan con operadores (`dG`, `ygg`); `:N` no.
+- `Ctrl-o` vuelve al lugar desde el que saltaste; `Ctrl-i` avanza (para la terminal es la misma tecla que `Tab`).
+- Solo los saltos lejanos entran al historial (`G`, `gg`, `/`, `n`, flash `s`); `j`, `w`, `f` y `$` no entran.
+- Caso Java: falta un import → `gg`, lo agregás, `Ctrl-o` y volvés al lugar aunque las líneas se hayan corrido.
+- NOTA DEL PROFE: LazyVim usa `gd`/`gr` para el LSP (cap. 10).
+- PRÁCTICAS CREADAS: kata k02 (ejercicios/k02-saltos/).
+- PRÓXIMO PASO: cap. 4 desde el principio (abrir archivos y sistema de archivos).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
