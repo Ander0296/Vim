@@ -34,3 +34,9 @@ o abre una línea debajo y O arriba; gi vuelve a escribir donde estabas.
 
 s10 — Modo Command:
 Con :x guardo y salgo; en el menú de : Tab recorre y Ctrl-y acepta.
+
+s11 — Flash:
+Con s y dos letras salto a lo que veo; al final de la línea uso A o $.
+
+s12 — Scroll y modo z:
+Ctrl-d baja media pantalla; zt, zb y zz mueven la pantalla, no el cursor.

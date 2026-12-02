@@ -28,3 +28,9 @@
 ¿Qué diferencia hay entre `:wq` y `:x` para guardar y salir?	`:wq` escribe el archivo siempre, aunque no haya cambios; `:x` lo escribe solo si hubo cambios. Los dos salen del editor; `:x` es más corto.
 ¿Cómo se recorre y se acepta una opción del menú de autocompletado de la línea de comandos (`:`)?	`Tab` y `Shift-Tab` recorren las opciones; `Ctrl-y` (y de yes) acepta la seleccionada y deja seguir escribiendo el comando. `Ctrl-e` cierra el menú.
 ¿Cómo se consulta la documentación de un comando sin salir de Neovim?	Con `:help` y el tema: `:help gi`, `:help put`, `:help CTRL-R`. Se cierra con `:q`.
+¿Cómo se salta en LazyVim a un texto que se está viendo en pantalla, sin contar líneas ni caracteres?	Con flash: `s` en modo Normal, después la letra a la que querés ir (y la de al lado si hay muchas coincidencias), y por último la etiqueta que aparece junto al destino. `Esc` cancela.
+¿Por qué no conviene usar flash (`s`) para ir al final de una línea, y qué se usa en su lugar?	Porque flash no acepta Enter como siguiente carácter y puede no etiquetar la última letra. Se salta al medio de la línea y después `A` (Insert al final) o `$` (cursor al final, sigue en Normal).
+¿Qué comando de modo Normal lleva el cursor al final de la línea actual sin entrar a modo Insert?	`$` (Shift+4). Si además querés escribir ahí, `A`.
+¿Qué atajos desplazan la pantalla media página hacia abajo y hacia arriba en Vim?	`Ctrl-d` (down) y `Ctrl-u` (up). El cursor queda en el mismo lugar respecto de la ventana, así que avanza media pantalla en el documento.
+¿Qué hacen `zt`, `zb` y `zz` en modo Normal?	Ponen la línea del cursor arriba (top), abajo (bottom) o al medio de la pantalla. Mueven la pantalla, no el cursor: sigue en la misma línea y letra.
+¿Qué hace `Ctrl-y` según el modo en LazyVim?	En modo Normal desplaza la pantalla una línea hacia arriba sin mover el cursor (y `Ctrl-e`, hacia abajo). En modo Insert y en la línea de comandos acepta la opción del autocompletado.

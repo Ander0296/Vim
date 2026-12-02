@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: CAP. 2 CERRADO (2.4 Summary incluida); la próxima tanda arranca al principio del cap. 3
-- Última tanda: Sesión #10 (2026-12-02, en la sesión de Claude vim-s05)
-- PRÓXIMA SESIÓN: `/rename vim-s06`
+- Último punto estudiado: cap. 3, 3.2 Scrolling + 3.2.1 Z Mode completas (hasta ":help scrolling…"); la próxima tanda arranca en 3.3
+- Última tanda: Sesión #12 (2026-12-02, en la sesión de Claude vim-s06)
+- PRÓXIMA SESIÓN: `/rename vim-s07`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -18,7 +18,7 @@ Prácticas: ver EJERCICIOS.md.
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
-- Último examen (`/examen`): nunca todavía
+- Último examen (`/examen`): 2026-12-02 (cap. 2: Insert, Visual, Command — los 3 sólidos, 1.ª vez)
 - Entorno verificado (2026-11-30): NVIM 0.12.6 · LazyVim 16.0.1 · OpenJDK 27 · Maven 3.10 · ttyper 1.6
 
 ## VOCABULARIO (solo si el material está en otro idioma; una fila por término nuevo)
@@ -172,6 +172,24 @@ SESIÓN #10 — 2026-12-02 — Modo Command y resumen (cap. 2: 2.3 y 2.4 → CAP
 - `:help tema` (`:help gi`, `:help CTRL-R`): el manual está dentro del editor.
 - Ejercicios: corto sobre `Ejercicio.java` (o/O/A/I/gi) corregido en el chat; nuevo flujo con registro automático de teclas. Figuras 8-10: cubierto igual.
 - Kata del capítulo: k01-modos. PRÓXIMO PASO: cap. 3 desde el principio (movimientos)
+
+SESIÓN #11 — 2026-12-02 — Flash: saltar a lo que ves (cap. 3 intro + 3.1 hasta "Move cursor to end of current line")
+- Navegar es lo que más cambia en Vim: en Normal, todo el teclado se vuelve comandos de movimiento.
+- `s` = flash (seek): `s` + letra que ves (+ la letra de al lado si hace falta) + etiqueta. Mirás, no contás.
+- La etiqueta nunca es una letra que pueda seguir la búsqueda; `Esc` cancela. Funciona entre ventanas divididas.
+- Debilidad: no salta bien al final de línea → flash al medio de la línea y después `A` (Insert) o `$` (sigue en Normal).
+- NOTA DEL PROFE: verificado `s` = Flash y `S` = Flash Treesitter (LazyVim `plugins/editor.lua:38-39`). En Vim sin config, `s` borra un carácter.
+- Adelanto: `rx` reemplaza un carácter (cap. 6). Figuras 11-13: cubierto igual (el texto las describe).
+- Ejercicio corto: `Ejercicio.java` (flash, `A`, `$`). PRÓXIMO PASO: seguir el cap. 3 después de "Move cursor to end of current line".
+
+SESIÓN #12 — 2026-12-02 — Scroll y modo z (cap. 3, 3.2 y 3.2.1 completas)
+- Flash solo ve lo visible: para lo que está fuera de pantalla, scroll (o búsqueda, más adelante).
+- `Ctrl-d`/`Ctrl-u`: media pantalla (el cursor queda en el mismo lugar de la ventana). Los del 80%.
+- `Ctrl-f`/`Ctrl-b`: página entera, aceptan conteo (`5 Ctrl-f`). `Ctrl-y`/`Ctrl-e`: una línea, no mueven el cursor.
+- `zt`/`zb`/`zz`: la línea del cursor arriba/abajo/al medio; se mueve la pantalla, NO el cursor. `zt0` = además columna 0.
+- NOTA DEL PROFE: scroll animado (snacks), `scrolloff = 4`; `Ctrl-f`/`Ctrl-b` desplazan el hover del LSP si está abierto; `Ctrl-y` en Insert/`:` acepta autocompletado.
+- `0` = columna 0 real (con sangría, el primer visible es `^`, llega después). Figura 14: cubierto igual.
+- Ejercicio corto: `Ejercicio.java` (scroll + `zt`/`zz` + flash). PRÓXIMO PASO: cap. 3 desde 3.3.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
