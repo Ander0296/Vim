@@ -52,3 +52,9 @@ Con ^ voy al primer texto, con 0 a la columna cero y con $ al final.
 
 s16 — saltos a líneas e historial:
 Con 44G llego al error, con gg voy arriba y con Ctrl-o vuelvo.
+
+s17 — selector de archivos:
+Con Space Space abro el picker, tipeo ususer y con Enter abro el archivo.
+
+s18 — raíz contra directorio de trabajo:
+Si el picker queda encerrado en un módulo, salgo con Esc y abro Space fF.

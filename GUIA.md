@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: CAP. 3 CERRADO (3.9 líneas, 3.10 jump history, 3.11 resumen); la próxima tanda arranca al principio del cap. 4
-- Última tanda: Sesión #16 (2026-12-02, en la sesión de Claude vim-s08)
-- PRÓXIMA SESIÓN: `/rename vim-s09`
+- Último punto estudiado: cap. 4, 4.2 completa (root vs cwd, hasta el párrafo de fzf); la próxima tanda arranca en la 4.3
+- Última tanda: Sesión #18 (2026-12-03, en la sesión de Claude vim-s09)
+- PRÓXIMA SESIÓN: `/rename vim-s10`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -69,6 +69,13 @@ Prácticas: ver EJERCICIOS.md.
 | Command mode | modo de comandos | El de `:`: se escriben comandos ex |
 | ex command | comando ex | Orden escrita tras `:` (`:w`, `:q`, `:help`), heredada del editor ex |
 | tab completion | autocompletado con Tab | Completar el comando o la ruta con Tab |
+| picker | selector | Ventana con lista filtrable + vista previa para elegir algo |
+| fuzzy search | búsqueda difusa | Coinciden las letras en orden aunque haya otras en el medio |
+| smart case | mayúsculas inteligentes | Sin mayúsculas ignora el caso; con una mayúscula lo respeta |
+| working directory | directorio de trabajo | La carpeta actual de nvim (`:pwd`, se cambia con `:cd`) |
+| cwd (current working directory) | directorio de trabajo actual | Donde estaba la terminal al abrir nvim |
+| root directory | directorio raíz | La "casa" del proyecto del archivo actual (`pom.xml`, `.git`) |
+| language server (LSP) | servidor de lenguaje | Programa aparte que entiende el código y se lo explica al editor |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -233,6 +240,26 @@ SESIÓN #16 — 2026-12-02 — Saltar a líneas e historial de saltos (cap. 3, 3
 - NOTA DEL PROFE: LazyVim usa `gd`/`gr` para el LSP (cap. 10).
 - PRÁCTICAS CREADAS: kata k02 (ejercicios/k02-saltos/).
 - PRÓXIMO PASO: cap. 4 desde el principio (abrir archivos y sistema de archivos).
+
+SESIÓN #17 — 2026-12-03 — Selector de archivos (cap. 4, intro + 4.1 hasta el "Escape dos veces")
+- `Space Space` abre el picker de archivos de la raíz del proyecto (snacks.nvim): entrada en modo Insert, lista y vista previa.
+- Fuzzy search: las letras en orden, con huecos; smart case (una mayúscula vuelve todo sensible a mayúsculas).
+- Un espacio en la entrada agrega otro filtro (`outline comp`); las palabras pueden superponerse.
+- `Enter` abre; `Tab` marca varios; `Alt-s` = etiquetas flash; `Ctrl-d/u` lista, `Ctrl-f/b` vista previa; `Esc Esc` cierra.
+- `:cd` cambia el directorio de trabajo y `:pwd` lo muestra.
+- NOTA DEL PROFE: sin flechas, en el picker se usa `Ctrl-n`/`Ctrl-p` (o `Ctrl-j`/`Ctrl-k`). Todo lo demás está verificado en la config instalada.
+- PRÁCTICAS CREADAS: ninguna.
+- PRÓXIMO PASO: sigue el cap. 4 después del párrafo del "Escape dos veces".
+
+SESIÓN #18 — 2026-12-03 — Root contra cwd (cap. 4, 4.2 completa: 4.2.1 y 4.2.2)
+- `Space ff` = `Space Space` (Find Files, Root Dir); `Space fF` = Find Files (cwd).
+- cwd = donde estaba la terminal al abrir nvim; `:cd` lo cambia, `:pwd` lo muestra, `:lcd` lo cambia solo para una ventana (contexto).
+- Root = la "casa" del archivo actual. LazyVim la elige en orden: LSP, después `.git`, después cwd.
+- Sirve con varios proyectos: abrís un archivo de otro proyecto y `Space Space` ya busca en ese.
+- Trampa: una raíz anidada (Cypress, módulo Maven) encierra el picker → `Esc` + `Space fF`.
+- NOTA DEL PROFE: la config no tiene todavía el LSP de Java (ni el extra `lang.java` ni `jdtls`); se activa en el cap. 10. En HeadFirst (sin `.git` ni `pom.xml`), root y cwd hoy coinciden.
+- PRÁCTICAS CREADAS: ninguna.
+- PRÓXIMO PASO: cap. 4, sección 4.3.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
