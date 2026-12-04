@@ -67,3 +67,12 @@ En mini.files borro con dd, creo con o y guardo todo con = y después y.
 
 s21 — Lazy Extras:
 Con :LazyExtras busco el extra, aprieto x y reinicio nvim para activarlo.
+
+s22 — desactivar un plugin:
+Para apagar un plugin escribo return { { "akinsho/bufferline.nvim", enabled = false } }
+
+s23 — atajos en keys:
+En keys pongo { "<leader>e", function() end, desc = "mini.files" } y se fusiona.
+
+s24 — callbacks:
+Un callback es function() end; corre cada vez que aprieto <leader>fm.

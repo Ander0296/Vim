@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 5, hasta la 5.2 incluida; la próxima tanda arranca en la 5.3
-- Última tanda: Sesión #21 (2026-12-03, en la sesión de Claude vim-s11)
-- PRÓXIMA SESIÓN: `/rename vim-s12`
+- Último punto estudiado: cap. 5, hasta la 5.4.2 incluida (fin de la 5.4); la próxima tanda arranca en lo que sigue (5.5 o cap. 6)
+- Última tanda: Sesión #24 (2026-12-03, en la sesión de Claude vim-s12)
+- PRÓXIMA SESIÓN: `/rename vim-s13`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -39,6 +39,15 @@ Prácticas: ver EJERCICIOS.md.
 | fork | bifurcación | Copiar un proyecto y seguirlo por separado |
 | out-of-the-box | recién instalado, de fábrica | Cómo funciona algo sin configurarlo |
 | distribution | distribución | Neovim con plugins y configuración ya armados |
+| no-brainer | obvio | Algo que no hace falta pensar: se queda |
+| barebones | mínimo, pelado | Lo justo y nada más (como el `init.lua` de LazyVim) |
+| keybinding | atajo de teclado | Tecla o combinación asignada a una acción |
+| merge | fusionar | Sumar dos configuraciones; lo repetido lo gana la tuya |
+| positional argument | argumento posicional | Valor que se identifica por su lugar, sin nombre |
+| named argument | argumento con nombre | Valor que se identifica por su nombre (`keys = ...`) |
+| callback | función de retorno ("llamame de vuelta") | Función que entregás para que otro la ejecute cuando pase algo |
+| leader | tecla líder | Prefijo de los atajos propios; en LazyVim es `Space` |
+| angle brackets | signos < > | Marcan teclas especiales: `<Space>`, `<BS>`, `<leader>` |
 | keybindings | atajos de teclado | Qué tecla dispara qué acción |
 | muscle memory | memoria muscular | Lo que los dedos hacen solos sin pensar |
 | GPU accelerated | acelerada por GPU | Terminal que dibuja con la placa de video |
@@ -297,6 +306,34 @@ SESIÓN #21 — 2026-12-03 — Categorías de plugins y Lazy Extras (cap. 5: int
 - Nivel: segundo nivel (base para entender la config; se domina en F3).
 - PRÁCTICAS CREADAS: ninguna (el cap. 5 sigue).
 - PRÓXIMO PASO: cap. 5, sección 5.3.
+
+SESIÓN #22 — 2026-12-03 — Desactivar un plugin incorporado (cap. 5: 5.3)
+- La config vive en `~/.config/nvim`. Se abre con `Space fc` (Find Config File) o con `c` en el dashboard.
+- `init.lua` solo hace `require("config.lazy")`: no se toca. Lo tuyo va en archivos sueltos de `lua/plugins/`, que se cargan todos sin importar el nombre.
+- Desactivar un plugin: `{ "dueño/repo", enabled = false }` dentro de la tabla que devuelve el archivo.
+- Apagar UNA función de Snacks sin apagar Snacks: `opts = { explorer = { enabled = false } }`. Soltar un atajo: `keys = { { "<leader>e", false } }`.
+- Sin `return` al principio, el archivo no entrega nada y el cambio no hace efecto, sin error.
+- NOTA DEL PROFE: el `mini-files.lua` del usuario ya suelta `Space e/E` de Snacks, pero no apaga el explorer (sigue en `Space fe/fE`). `example.lua` está apagado con `if true then return {} end`.
+- Nivel: segundo nivel. PRÁCTICAS CREADAS: ninguna (el cap. 5 sigue).
+- PRÓXIMO PASO: cap. 5, sección 5.4.
+
+SESIÓN #23 — 2026-12-03 — Dónde se definen los atajos (cap. 5: 5.4, primera parte)
+- Tres lugares para atajos: `lua/config/keymaps.lua` (núcleo de Neovim/LazyVim), `keys` de la spec de un plugin (atajos globales para abrirlo) y `opts` del plugin (atajos que solo valen con el plugin abierto).
+- Cada entrada de `keys`: tecla, `function() ... end` con lo que hace, y `desc` (lo que muestra which-key).
+- `keys` se FUSIONA con los atajos del extra: suma lo nuevo y pisa solo lo repetido. No hay que copiar la config entera.
+- Tabla de Lua: el primer elemento sin nombre (`"nvim-mini/mini.files"`) es posicional; `keys = {...}` es un campo con nombre.
+- Costumbre del autor: prefijo `extend-` en los archivos que modifican defaults de LazyVim.
+- NOTA DEL PROFE: el `mini-files.lua` del usuario ya es su versión del Listado 14, con otro reparto: `Space e` = raíz, `Space E` = cwd, `Space fm` = archivo actual (el del extra), y además cierra si ya está abierto.
+- PRÁCTICAS CREADAS: ninguna. PRÓXIMO PASO: resto de la 5.4 (atajos por `opts`).
+
+SESIÓN #24 — 2026-12-03 — Entrada de keys y opts de un plugin (cap. 5: 5.4.1 y 5.4.2)
+- Entrada de `keys`: tecla y callback (posicionales) + `desc` (con nombre, lo muestra which-key).
+- `<leader>` = prefijo configurable de los atajos propios; en LazyVim es `Space`. Teclas especiales entre `< >`. En `<leader>fm`, la `f` es el submenú file/find y la `m` la letra.
+- Callback = `function() ... end` anónima: se ejecuta cada vez que apretás la tecla, no al cargar la config.
+- `opts` también se fusiona con el de LazyVim, campo por campo. Para saber qué opciones hay: `:help nombre-del-plugin` + la config por defecto de LazyVim.
+- `opts.mappings` de mini.files = atajos que valen ADENTRO de mini.files (`go_in`, `go_out`); `keys` = atajos globales para abrirlo.
+- NOTA DEL PROFE: LazyVim pone `use_as_default_explorer = false`; con el Snacks explorer apagado en `disabled.lua`, conviene evaluar ponerlo en `true`. No cambiar `h`/`l` por flechas.
+- PRÁCTICAS CREADAS: ninguna. PRÓXIMO PASO: lo que sigue a la 5.4.2.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
