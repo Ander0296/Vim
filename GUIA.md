@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 6 hasta la 6.7 incluida; la próxima tanda arranca en la 6.8
-- Última tanda: Sesión #27 (2026-12-04, en la sesión de Claude vim-s14)
-- PRÓXIMA SESIÓN: `/rename vim-s15`
+- Último punto estudiado: cap. 6 CERRADO (hasta la 6.11); la próxima tanda arranca en el cap. 7 (intro)
+- Última tanda: Sesión #28 (2026-12-04, en la sesión de Claude vim-s15)
+- PRÓXIMA SESIÓN: `/rename vim-s16`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: ninguna — esta línea lista SOLO lo
+- Prácticas pendientes: k04 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -100,6 +100,10 @@ Prácticas: ver EJERCICIOS.md.
 | verb / operator | verbo / operador | Comando que actúa sobre el texto que abarca un movimiento (`d`) |
 | count | conteo | Número que repite el movimiento o el verbo (`3w`) |
 | operator-pending | pendiente de operador | Estado en que Vim espera el movimiento después de un verbo |
+| dot repeat | repetición con punto | `.` repite el último cambio donde esté el cursor |
+| recording (macro) | grabación (macro) | Secuencia de teclas guardada en un registro y reproducida con `@` |
+| append mode | modo de agregado | Registro en mayúscula (`qQ`): agrega al final en vez de pisar |
+| undo branches | ramas del deshacer | El historial guarda los caminos alternativos, como ramas de git |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -372,6 +376,15 @@ SESIÓN #27 — 2026-12-04 — c, D/C, dd/cc, x, r, J y mayúsculas (cap. 6: 6.3
 - `gU` / `gu` + movimiento: mayúsculas / minúsculas; `gUU` / `guu` = la línea; `~` invierte una letra y avanza (20%).
 - NOTA DEL PROFE: en LazyVim, `s` es flash; en Vim puro `s` = `cl`.
 - Ejercicios de la tanda: ejercicio corto en el chat (Ejercicio.java, 4 pasos). PRÓXIMO PASO: cap. 6 desde la 6.8.
+
+SESIÓN #28 — 2026-12-04 — punto, macros, deshacer (cap. 6: 6.8 a 6.11 — CAPÍTULO 6 CERRADO)
+- `.` repite el último CAMBIO (no movimientos). Fórmula: `*` o `/` + cambio con `c` + `n` `.` `n` `.`
+- Conteo con punto REEMPLAZA el conteo original: tras `3dd`, `2.` borra 2 (no 6).
+- Macro: `qq` (grabar en el registro `q`) … `q` (parar); `@q` reproduce, `@@` repite, `10@q` conteo. `qQ` agrega (mayúscula = append). No usar flash dentro de una macro.
+- Macro sana: empieza en posición conocida (`^`) y termina parada para la siguiente vuelta (`j`).
+- `u` deshace, `Ctrl-r` rehace; el historial tiene ramas y persiste entre sesiones (`undofile`).
+- NOTA DEL PROFE: en LazyVim, `,` `.` `;` en Insert cortan el deshacer (el libro dice que `u` borra el párrafo entero: acá no). Undotree ya viene: `Space su` (picker de snacks).
+- PRÁCTICAS CREADAS: kata k04 (verbos, punto y macros). PRÓXIMO PASO: cap. 7 (objetos de texto).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

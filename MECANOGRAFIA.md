@@ -87,3 +87,6 @@ Con dt; borro hasta antes del punto y coma; con df; lo incluyo.
 
 s27 — c, dd, r y J:
 Con ct; reescribo el resto; con cc reescribo la línea; con r; arreglo un dos puntos.
+
+s28 — punto y macros:
+Grabo con qq, termino con q y repito con @q; el punto repite el último cambio.
