@@ -76,3 +76,7 @@ En keys pongo { "<leader>e", function() end, desc = "mini.files" } y se fusiona.
 
 s24 — callbacks:
 Un callback es function() end; corre cada vez que aprieto <leader>fm.
+
+s25 — opts como función y plugins de terceros:
+Para tocar una lista uso opts = function(_, opts) table.insert(opts.keys, 7, x) end
+Para instalar un plugin escribo return { "dueño/repo", opts = {} } y reinicio.

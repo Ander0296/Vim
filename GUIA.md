@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 5, hasta la 5.4.2 incluida (fin de la 5.4); la próxima tanda arranca en lo que sigue (5.5 o cap. 6)
-- Última tanda: Sesión #24 (2026-12-03, en la sesión de Claude vim-s12)
-- PRÓXIMA SESIÓN: `/rename vim-s13`
+- Último punto estudiado: cap. 5 COMPLETO (hasta la 5.7); la próxima tanda arranca en el cap. 6 desde el principio
+- Última tanda: Sesión #25 (2026-12-03, en la sesión de Claude vim-s13)
+- PRÓXIMA SESIÓN: `/rename vim-s14`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -92,6 +92,10 @@ Prácticas: ver EJERCICIOS.md.
 | sync | sincronizar | En mini.files, `=` aplica al disco lo que editaste |
 | third-party plugin | plugin de terceros | Plugin que LazyVim no conoce: lo configurás y lo cuidás vos |
 | due diligence | investigación previa | Revisar por tu cuenta que algo no choque antes de instalarlo |
+| tradeoff | compromiso, costo-beneficio | Ganar algo aceptando perder otra cosa |
+| plugin override | sobrescritura de plugin | Tu archivo que cambia la config que LazyVim trae de un plugin |
+| best-in-class | el mejor de su clase | La mejor opción disponible de su tipo |
+| nuts and bolts | lo básico práctico ("tuercas y tornillos") | Los detalles concretos de cómo funciona algo |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -334,6 +338,16 @@ SESIÓN #24 — 2026-12-03 — Entrada de keys y opts de un plugin (cap. 5: 5.4.
 - `opts.mappings` de mini.files = atajos que valen ADENTRO de mini.files (`go_in`, `go_out`); `keys` = atajos globales para abrirlo.
 - NOTA DEL PROFE: LazyVim pone `use_as_default_explorer = false`; con el Snacks explorer apagado en `disabled.lua`, conviene evaluar ponerlo en `true`. No cambiar `h`/`l` por flechas.
 - PRÁCTICAS CREADAS: ninguna. PRÓXIMO PASO: lo que sigue a la 5.4.2.
+
+SESIÓN #25 — 2026-12-03 — opts como función y plugins de terceros (cap. 5: 5.5, 5.6 y 5.7: CAP. 5 CERRADO)
+- `opts = function(_, opts) ... end`: recibe las opts ya armadas por LazyVim y las MODIFICA. Sirve cuando hay que tocar una LISTA (pasar tu lista la pisaría entera).
+- `_` = parámetro que se ignora (la spec). `table.insert(lista, 7, elem)` mete el botón en la posición 7 (después de Restore Session).
+- Plugin de terceros: archivo nuevo en `lua/plugins/` con `{ "dueño/repo", opts = {...} }` y reiniciar. Lo que el README pase a `setup()` va en `opts`.
+- `opts = {}` hace que lazy.nvim llame a `setup()` con los valores por defecto; sin opts ni config, muchos plugins no arrancan.
+- `keys` no se le pasa al plugin: lo procesa lazy.nvim. `mode = { "n", "o", "x" }` = Normal, pendiente de operador, Visual. `"<cmd>...<CR>"` = acción escrita como comando.
+- Plugins nuevos: buscar en rockerBOO/awesome-neovim (contexto).
+- NOTA DEL PROFE: en LazyVim 16, `Space qs` = Restore Session y `Space qS` = Select Session (el libro dice `qs` para elegir). nvim-spider cambia `w`/`e`/`b`: no instalarlo hasta automatizar la gramática.
+- Nivel: segundo nivel, sin kata (el cap. 5 es config, se domina en F3). PRÓXIMO PASO: cap. 6 desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
