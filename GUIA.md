@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 4 CERRADO (4.5 incluida); la próxima tanda arranca en el cap. 5, desde el principio
-- Última tanda: Sesión #20 (2026-12-03, en la sesión de Claude vim-s10)
-- PRÓXIMA SESIÓN: `/rename vim-s11`
+- Último punto estudiado: cap. 5, hasta la 5.2 incluida; la próxima tanda arranca en la 5.3
+- Última tanda: Sesión #21 (2026-12-03, en la sesión de Claude vim-s11)
+- PRÓXIMA SESIÓN: `/rename vim-s12`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -81,6 +81,8 @@ Prácticas: ver EJERCICIOS.md.
 | yank | tirar de, arrancar | Copiar en Vim (`y`); en el explorador, copiar un archivo |
 | Miller columns | columnas de Miller | Carpetas en columnas, una al lado de la otra (Finder de Mac, mini.files) |
 | sync | sincronizar | En mini.files, `=` aplica al disco lo que editaste |
+| third-party plugin | plugin de terceros | Plugin que LazyVim no conoce: lo configurás y lo cuidás vos |
+| due diligence | investigación previa | Revisar por tu cuenta que algo no choque antes de instalarlo |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -285,6 +287,16 @@ SESIÓN #20 — 2026-12-03 — Mini.files y resumen (cap. 4, 4.4 y 4.5: CAP. 4 C
 - NOTA DEL PROFE: en esta máquina mini.files NO está instalado (`lazyvim.json` sin extras). El extra trae `g.` (ocultos), `gc` (cambiar el cwd) y le avisa al LSP de los renombres.
 - PRÁCTICAS CREADAS: kata k03 (ejercicios/k03-archivos/).
 - PRÓXIMO PASO: cap. 5 desde el principio.
+
+SESIÓN #21 — 2026-12-03 — Categorías de plugins y Lazy Extras (cap. 5: intro, 5.1 y 5.2)
+- Plugin = complemento que agrega funciones; lazy.nvim es el gestor (la "tienda") y LazyVim, la distribución armada encima.
+- Tres categorías: preinstalados (Snacks, flash, which-key...), Lazy Extras (oficiales, se activan con una tecla) y de terceros (los configurás vos). Para Neovim son todos iguales.
+- `:LazyExtras` (o `x` en el dashboard) muestra la lista; `x` sobre una línea activa o desactiva el extra. A veces hay que reiniciar nvim.
+- Los extras activados quedan anotados en `~/.config/nvim/lazyvim.json`.
+- NOTA DEL PROFE: el libro dice que instales todos los recomendados. Mejor activar cada uno cuando el libro llega a él (`yanky` cambia el pegado, `copilot` no hace falta) y `lang.java` en el cap. 10.
+- Nivel: segundo nivel (base para entender la config; se domina en F3).
+- PRÁCTICAS CREADAS: ninguna (el cap. 5 sigue).
+- PRÓXIMO PASO: cap. 5, sección 5.3.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

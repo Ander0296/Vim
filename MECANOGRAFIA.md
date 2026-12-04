@@ -64,3 +64,6 @@ Con Space e abro el árbol, con a creo Pedido.java y con r lo renombro.
 
 s20 — mini.files:
 En mini.files borro con dd, creo con o y guardo todo con = y después y.
+
+s21 — Lazy Extras:
+Con :LazyExtras busco el extra, aprieto x y reinicio nvim para activarlo.
