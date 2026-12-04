@@ -80,3 +80,10 @@ Un callback es function() end; corre cada vez que aprieto <leader>fm.
 s25 — opts como función y plugins de terceros:
 Para tocar una lista uso opts = function(_, opts) table.insert(opts.keys, 7, x) end
 Para instalar un plugin escribo return { "dueño/repo", opts = {} } y reinicio.
+
+s26 — el verbo d:
+Un comando es verbo + conteo + movimiento: d3w borra tres palabras.
+Con dt; borro hasta antes del punto y coma; con df; lo incluyo.
+
+s27 — c, dd, r y J:
+Con ct; reescribo el resto; con cc reescribo la línea; con r; arreglo un dos puntos.

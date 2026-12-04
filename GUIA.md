@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 5 COMPLETO (hasta la 5.7); la próxima tanda arranca en el cap. 6 desde el principio
-- Última tanda: Sesión #25 (2026-12-03, en la sesión de Claude vim-s13)
-- PRÓXIMA SESIÓN: `/rename vim-s14`
+- Último punto estudiado: cap. 6 hasta la 6.7 incluida; la próxima tanda arranca en la 6.8
+- Última tanda: Sesión #27 (2026-12-04, en la sesión de Claude vim-s14)
+- PRÓXIMA SESIÓN: `/rename vim-s15`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k03 — esta línea lista SOLO lo
+- Prácticas pendientes: ninguna — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -96,6 +96,10 @@ Prácticas: ver EJERCICIOS.md.
 | plugin override | sobrescritura de plugin | Tu archivo que cambia la config que LazyVim trae de un plugin |
 | best-in-class | el mejor de su clase | La mejor opción disponible de su tipo |
 | nuts and bolts | lo básico práctico ("tuercas y tornillos") | Los detalles concretos de cómo funciona algo |
+| motion | movimiento | Comando que lleva el cursor a otro lugar (`w`, `f`, `G`) |
+| verb / operator | verbo / operador | Comando que actúa sobre el texto que abarca un movimiento (`d`) |
+| count | conteo | Número que repite el movimiento o el verbo (`3w`) |
+| operator-pending | pendiente de operador | Estado en que Vim espera el movimiento después de un verbo |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -348,6 +352,26 @@ SESIÓN #25 — 2026-12-03 — opts como función y plugins de terceros (cap. 5:
 - Plugins nuevos: buscar en rockerBOO/awesome-neovim (contexto).
 - NOTA DEL PROFE: en LazyVim 16, `Space qs` = Restore Session y `Space qS` = Select Session (el libro dice `qs` para elegir). nvim-spider cambia `w`/`e`/`b`: no instalarlo hasta automatizar la gramática.
 - Nivel: segundo nivel, sin kata (el cap. 5 es config, se domina en F3). PRÓXIMO PASO: cap. 6 desde el principio.
+
+SESIÓN #26 — 2026-12-04 — el modelo verbo + movimiento y el verbo d (cap. 6: intro, 6.1, 6.1.1 y 6.2 completa)
+- Movimiento (motion) = lleva el cursor a otro lugar (`w`, `f`, `s`, `hjkl`...). Se le antepone un conteo: `<count><motion>`.
+- Verbo (verb; en la ayuda de Vim, operador/operator) + movimiento = actuar sobre el texto entre el cursor y donde caería el movimiento: `<verb><count><motion>`. Navegar = verbo vacío.
+- Los conteos van antes del verbo, del movimiento o de los dos: `d3w` = `3dw`.
+- `<count>i` / `a` / `I` / `A` repiten lo insertado (`80i*<Esc>`), pero no se combinan con verbos. Semilla: `i`/`a` después de un verbo = objetos de texto (`diw`, `ci(`).
+- `d` = borrar: `dh`, `d3w`, `d^`, `d2fe` (incluye la e), `d2Ta` (no incluye la a), `d` + flash. Después de borrar se sigue en Normal.
+- `d` sola queda esperando el movimiento (operator-pending), como pasó en la k03.
+- Ejercicios de la tanda: ejercicio corto de `d` en el chat (Ejercicio.java).
+- PRÁCTICAS CREADAS: ninguna (la kata va al cerrar el cap. 6). PRÓXIMO PASO: cap. 6 desde la 6.3.
+
+SESIÓN #27 — 2026-12-04 — c, D/C, dd/cc, x, r, J y mayúsculas (cap. 6: 6.3 a 6.7 completas)
+- `c` = `d` + entrar a Insert (`cw`, `ct;`). Trampa: `cw` no se lleva el espacio de después (actúa como `ce`).
+- `D` = `d$`, `C` = `c$`. Hacia el principio no hay atajo: `d^` (conserva la sangría) o `d0` (columna 0).
+- Verbo duplicado = la línea entera: `dd`, `cc` (conserva la sangría), `3dd` = `d3d`.
+- `x` = `dl` (`5x`), `X` borra a la izquierda; `r` + letra reemplaza un carácter sin salir de Normal (`3rx` = 3 en total).
+- `J` une la línea de abajo con un espacio (acepta conteo); `gJ` une sin tocar los espacios.
+- `gU` / `gu` + movimiento: mayúsculas / minúsculas; `gUU` / `guu` = la línea; `~` invierte una letra y avanza (20%).
+- NOTA DEL PROFE: en LazyVim, `s` es flash; en Vim puro `s` = `cl`.
+- Ejercicios de la tanda: ejercicio corto en el chat (Ejercicio.java, 4 pasos). PRÓXIMO PASO: cap. 6 desde la 6.8.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

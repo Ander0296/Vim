@@ -7,3 +7,7 @@ Por qué: escribir la línea entera de un tirón evita olvidos; en .txt no hay s
 KATA k02 — moverse y saltar: NG, gg, Ctrl-o, f/t, w, $ (cap. 3) — [x] cerrada (2026-12-03), 3 de 4
 Arranque: ejercicios/k02-saltos/ | Bien: 24GA; y 32Gfox, saltos directos con NG. Mal: falta el import (línea 10) y "0" se borró con 3 <BS>.
 Por qué: el import falló por el enunciado (el error apuntaba a la 39 y el arreglo iba en la 10); sin repaso. Mejor: f"x;x.
+
+KATA k03 — abrir y manejar archivos: picker Space fF, mini.files (cap. 4) — [x] completada (2026-12-04)
+Arranque: ejercicios/k03-archivos/ | Bien: 9/9 (diff -w limpio); 4jo, flash+x para la e y la s sobrantes, mini.files desde la carpeta del archivo (hjl).
+Mal: nada de fondo; sobró un <Tab> tras o y un d suelto en mini.files. La sangría de 2 espacios la puso el autoformato de jdtls (shiftwidth=2), no el usuario.

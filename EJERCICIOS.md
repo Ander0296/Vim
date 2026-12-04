@@ -35,9 +35,7 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-KATA k03 — abrir y manejar archivos: picker Space fF, explorador Space E (cap. 4) — [ ] pendiente
-Arranque: ejercicios/k03-archivos/ | Si te trabás: Sesiones #17-#19 de GUIA.md
-Cambio (2026-12-03): los pasos 6-8 se hacen con mini.files (`Space E` ahora lo abre) en vez del explorador, y se aplican con `=` + `y`.
+(ninguna abierta)
 
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)

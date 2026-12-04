@@ -1,9 +1,9 @@
 package tienda.modelo;
 
 public class Cliente {
-    private final String nombree;
+  private final String nombre;
 
-    public Cliente(String nombre) {
-        this.nombre = nombre;
-    }
+  public Cliente(String nombre) {
+    this.nombre = nombre;
+  }
 }
