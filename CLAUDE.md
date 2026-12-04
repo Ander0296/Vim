@@ -774,11 +774,13 @@ ignora. Es lo que mantiene sincronizados los dos PCs del usuario.
 **Al CERRAR** (`/cambio` y `/cierre`, y cada vez que se completa algo
 grande):
 1. Correr el chequeo de seguridad (abajo). Si falla, PARAR.
-2. Mostrar en el chat, corto, qué archivos cambiaron y con qué mensaje
-   de commit se van a guardar.
-3. **PREGUNTAR y esperar el OK del usuario.** Siempre.
-4. Recién ahí: `git add` + `git commit` + `git push`.
-5. Confirmar en una línea que subió, o pegar el error tal cual si falló.
+2. `git add` + `git commit` + `git push` DIRECTO, **sin preguntar ni
+   esperar OK** (decisión del usuario, 2026-12-03: preguntar cada vez
+   era fricción; el permiso es permanente para commit y push normales).
+3. Después, en el chat y corto: qué archivos subieron, con qué mensaje,
+   y que subió — o el error tal cual si falló.
+   El permiso NO cubre lo de "Lo que Claude NO hace nunca" (abajo): eso
+   sigue pidiendo decisión explícita.
 
 **Chequeo de seguridad — ANTES de todo commit, sin excepción:**
 
