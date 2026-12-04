@@ -21,7 +21,7 @@ public class Pedido {
 
     public void agregar(String producto, double precio) {
         productos.add(producto);
-        total = total + precio
+        total = total + precio;
         cantidad++;
     }
 
@@ -29,7 +29,7 @@ public class Pedido {
         if (descuento <= 0 || descuento >= 1) {
             return total;
         }
-        return total - total * descuentoo;
+        return total - total * descuento;
     }
 
     public String getCliente() {
@@ -41,7 +41,7 @@ public class Pedido {
     }
 
     public int contar() {
-        int vacios = "0";
+        int vacios = 0;
         for (String p : productos) {
             if (p.isBlank()) {
                 vacios++;

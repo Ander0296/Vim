@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 4, 4.2 completa (root vs cwd, hasta el párrafo de fzf); la próxima tanda arranca en la 4.3
-- Última tanda: Sesión #18 (2026-12-03, en la sesión de Claude vim-s09)
-- PRÓXIMA SESIÓN: `/rename vim-s10`
+- Último punto estudiado: cap. 4 CERRADO (4.5 incluida); la próxima tanda arranca en el cap. 5, desde el principio
+- Última tanda: Sesión #20 (2026-12-03, en la sesión de Claude vim-s10)
+- PRÓXIMA SESIÓN: `/rename vim-s11`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k02 — esta línea lista SOLO lo
+- Prácticas pendientes: k03 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -76,6 +76,11 @@ Prácticas: ver EJERCICIOS.md.
 | cwd (current working directory) | directorio de trabajo actual | Donde estaba la terminal al abrir nvim |
 | root directory | directorio raíz | La "casa" del proyecto del archivo actual (`pom.xml`, `.git`) |
 | language server (LSP) | servidor de lenguaje | Programa aparte que entiende el código y se lo explica al editor |
+| tree view | vista de árbol | Carpetas que se despliegan y pliegan, como en un IDE |
+| trailing slash | barra al final | La `/` final que marca que el nombre es una carpeta |
+| yank | tirar de, arrancar | Copiar en Vim (`y`); en el explorador, copiar un archivo |
+| Miller columns | columnas de Miller | Carpetas en columnas, una al lado de la otra (Finder de Mac, mini.files) |
+| sync | sincronizar | En mini.files, `=` aplica al disco lo que editaste |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -260,6 +265,26 @@ SESIÓN #18 — 2026-12-03 — Root contra cwd (cap. 4, 4.2 completa: 4.2.1 y 4.
 - NOTA DEL PROFE: la config no tiene todavía el LSP de Java (ni el extra `lang.java` ni `jdtls`); se activa en el cap. 10. En HeadFirst (sin `.git` ni `pom.xml`), root y cwd hoy coinciden.
 - PRÁCTICAS CREADAS: ninguna.
 - PRÓXIMO PASO: cap. 4, sección 4.3.
+
+SESIÓN #19 — 2026-12-03 — Snacks Explorer (cap. 4, 4.3 completa)
+- `Space e` abre o cierra el explorador de la raíz y `Space E` el del cwd (mismo par minúscula/mayúscula que `Space ff`/`fF`). Se cierra también con `q` o `Esc`.
+- Es un picker disfrazado: `Enter`/`l` abre, `Tab` marca varios, `i` busca, `Alt-s`/`s` = flash, y anda todo lo del cap. 3 (`10j`, `Ctrl-d/u`).
+- `<BS>` (Backspace) sube un directorio en el árbol.
+- Archivos: `a` agrega (con `/` al final, carpeta), `r` renombra, `d` borra (pide confirmación), `y` + `p` copian, `m` mueve, `?` muestra la ayuda.
+- NOTA DEL PROFE: verificado en LazyVim 16.0.1. `d` manda a la papelera del sistema; `y` guarda la ruta en el registro `+`; extras: `h` pliega, `c` copia con otro nombre, `H` ocultos, `I` ignorados.
+- Nivel: segundo nivel. Para ABRIR archivos sigue mandando el picker; el explorador, para ver la estructura y crear, mover o renombrar.
+- PRÁCTICAS CREADAS: ninguna (el cap. 4 sigue).
+- PRÓXIMO PASO: cap. 4, sección 4.4.
+
+SESIÓN #20 — 2026-12-03 — Mini.files y resumen (cap. 4, 4.4 y 4.5: CAP. 4 CERRADO)
+- mini.files es un extra opcional (desactivado): se activa con `:LazyExtras`, `x` sobre `mini.files` y reiniciando nvim.
+- `Space fm` lo abre en el directorio del archivo actual y `Space fM` en el cwd; no tiene opción de raíz (se arregla en el cap. 5).
+- Columnas de Miller: `j`/`k` recorren, `l` entra a la carpeta (o abre el archivo sin cerrar el menú), `h` sale, `q` cierra.
+- Se edita como texto: `o` crea, Insert renombra, `dd` borra, `yy` + `p` copian. Nada toca el disco hasta `=` y `y`.
+- Resumen del cap. 4: tres maneras de abrir archivos (picker, explorer, mini.files). Para abrir, manda el picker.
+- NOTA DEL PROFE: en esta máquina mini.files NO está instalado (`lazyvim.json` sin extras). El extra trae `g.` (ocultos), `gc` (cambiar el cwd) y le avisa al LSP de los renombres.
+- PRÁCTICAS CREADAS: kata k03 (ejercicios/k03-archivos/).
+- PRÓXIMO PASO: cap. 5 desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

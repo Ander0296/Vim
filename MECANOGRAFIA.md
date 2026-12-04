@@ -58,3 +58,9 @@ Con Space Space abro el picker, tipeo ususer y con Enter abro el archivo.
 
 s18 — raíz contra directorio de trabajo:
 Si el picker queda encerrado en un módulo, salgo con Esc y abro Space fF.
+
+s19 — explorador de Snacks:
+Con Space e abro el árbol, con a creo Pedido.java y con r lo renombro.
+
+s20 — mini.files:
+En mini.files borro con dd, creo con o y guardo todo con = y después y.
