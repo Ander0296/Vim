@@ -8,9 +8,10 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 6 CERRADO (hasta la 6.11); la próxima tanda arranca en el cap. 7 (intro)
-- Última tanda: Sesión #28 (2026-12-04, en la sesión de Claude vim-s15)
-- PRÓXIMA SESIÓN: `/rename vim-s16`
+- Último punto estudiado: cap. 7 hasta la 7.1.5 incluida; la próxima tanda arranca en la 7.2.
+  PENDIENTE: la traducción de la Sesión #29 sigue SIN LEER en `Tanda actual.md` (no vaciar). Primero leerla y responder el ejercicio y las 2 preguntas de la #29, después la 7.2
+- Última tanda: Sesión #29 (2026-12-04, en la sesión de Claude vim-s16)
+- PRÓXIMA SESIÓN: `/rename vim-s17`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -104,6 +105,10 @@ Prácticas: ver EJERCICIOS.md.
 | recording (macro) | grabación (macro) | Secuencia de teclas guardada en un registro y reproducida con `@` |
 | append mode | modo de agregado | Registro en mayúscula (`qQ`): agrega al final en vez de pisar |
 | undo branches | ramas del deshacer | El historial guarda los caminos alternativos, como ramas de git |
+| unmatched (bracket) | (llave) sin pareja | La que abre o cierra el bloque donde estás; `]}` salta a ella |
+| unimpaired | sin impedimentos | Familia de saltos `[x` / `]x` (anterior/siguiente "algo") |
+| diagnostics | diagnósticos | Errores, advertencias y sugerencias marcados con subrayado ondulado |
+| git hunk | trozo de git | Pedazo del archivo con cambios sin commitear |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -385,6 +390,15 @@ SESIÓN #28 — 2026-12-04 — punto, macros, deshacer (cap. 6: 6.8 a 6.11 — C
 - `u` deshace, `Ctrl-r` rehace; el historial tiene ramas y persiste entre sesiones (`undofile`).
 - NOTA DEL PROFE: en LazyVim, `,` `.` `;` en Insert cortan el deshacer (el libro dice que `u` borra el párrafo entero: acá no). Undotree ya viene: `Space su` (picker de snacks).
 - PRÁCTICAS CREADAS: kata k04 (verbos, punto y macros). PRÓXIMO PASO: cap. 7 (objetos de texto).
+
+SESIÓN #29 — 2026-12-04 — oraciones, párrafos y saltos con corchetes (cap. 7: intro y 7.1 a 7.1.5)
+- `{` / `}` = párrafo anterior/siguiente (línea en blanco); en Java, de bloque en bloque. Con verbo: `d}`. `(` / `)` = oraciones (contexto).
+- `[(` `])` `[{` `]}` = saltar AFUERA (a la pareja sin cerrar); `[%` / `]%` = bordes de lo que me encierra. Son movimientos: `d]}`.
+- `]]` / `[[` = siguiente/anterior referencia de la variable (necesita LSP); distinto de `*`, que busca la palabra.
+- `]f` `]c` (+ mayúscula = final) = función / clase por treesitter; `]a` = parámetro; `[m` `]m` = métodos (Vim puro).
+- `]d` diagnóstico, `]e` solo errores, `]w` advertencias, `]s` ortografía, `]t` TODO, `]h` hunk de git (`]H` último). Ninguno de estos acepta verbo.
+- NOTA DEL PROFE: en `nvim -d`, `]c` / `]h` saltan a la siguiente diferencia (sirve para las katas). `[<` no existe en esta config. El "`S` para seek" del libro es `s` (flash); `S` = Flash Treesitter.
+- PRÓXIMO PASO: cap. 7 desde la 7.2.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

@@ -90,3 +90,7 @@ Con ct; reescribo el resto; con cc reescribo la línea; con r; arreglo un dos pu
 
 s28 — punto y macros:
 Grabo con qq, termino con q y repito con @q; el punto repite el último cambio.
+
+s29 — saltos con corchetes:
+Con d} borro hasta la línea vacía; con ]} salto afuera del bloque {}.
+Con ]e voy al próximo error, con ]h al cambio y con ]f al método.
