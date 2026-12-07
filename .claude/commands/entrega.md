@@ -1,17 +1,18 @@
 ---
 description: Entrego una práctica terminada para que la corrijas
-argument-hint: [kata (kNN/jNN), si nvim -d quedó sin diferencias, y qué teclas usé]
+argument-hint: [kata (kNN/jNN)]
 ---
 
 Terminé una práctica. $ARGUMENTS
 
-Si no te dije cuál es, el resultado de probarla o las teclas que usé,
-pedímelos antes de corregir: sin eso la corrección es a ciegas.
+Las teclas NO me las pidas: leelas vos de `~/.local/state/nvim/teclas.log`
+(se vacía al abrir nvim; la tecla que sigue a un operador puede salir
+duplicada). Solo si el log no corresponde a la práctica, decímelo y
+preguntame.
 
 Cómo se prueba acá (regla "Cómo se PRUEBA" de CLAUDE.md):
-- kata de texto (kNN): `nvim -d trabajo.txt objetivo.txt` con CERO
-  diferencias (verificalo vos con `diff` sobre los dos archivos), más las
-  teclas que usé, de memoria. Si traje un `teclas.log` (opcional), leelo.
+- kata de texto (kNN): CERO diferencias entre `trabajo.txt` y
+  `objetivo.txt` (verificalo vos con `diff`), más la ruta de teclas del log.
 - kata sobre Java (jNN): qué hice y qué vi (test en verde, rename
   aplicado, variable inspeccionada); los errores del LSP o Maven, tal cual.
 

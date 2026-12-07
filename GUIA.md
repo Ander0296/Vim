@@ -8,14 +8,14 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 7 hasta la 7.1.5 incluida; la próxima tanda arranca en la 7.2.
-  PENDIENTE: la traducción de la Sesión #29 sigue SIN LEER en `Tanda actual.md` (no vaciar). Primero leerla y responder el ejercicio y las 2 preguntas de la #29, después la 7.2
-- Última tanda: Sesión #29 (2026-12-04, en la sesión de Claude vim-s16)
-- PRÓXIMA SESIÓN: `/rename vim-s17`
+- Último punto estudiado: CAP. 7 CERRADO (hasta la 7.5 incluida); la próxima tanda arranca en el cap. 8 (intro).
+  PENDIENTE: la traducción de la #31 está leída hasta la 7.4.4; terminar de leerla (7.4.5 a 7.5) en `Tanda actual.md` (NO vaciar hasta entonces) y contestar las 2 preguntas de la #31
+- Última tanda: Sesión #31 (2026-12-07, en la sesión de Claude vim-s17)
+- PRÓXIMA SESIÓN: `/rename vim-s18`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k04 — esta línea lista SOLO lo
+- Prácticas pendientes: k04, k05 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -109,6 +109,10 @@ Prácticas: ver EJERCICIOS.md.
 | unimpaired | sin impedimentos | Familia de saltos `[x` / `]x` (anterior/siguiente "algo") |
 | diagnostics | diagnósticos | Errores, advertencias y sugerencias marcados con subrayado ondulado |
 | git hunk | trozo de git | Pedazo del archivo con cambios sin commitear |
+| text object | objeto de texto | Pedazo con forma (palabra, String, paréntesis, función) sobre el que actúa un verbo |
+| inside / around | adentro / alrededor | `i` toma solo el contenido; `a` también lo que lo rodea |
+| surround | rodear | Agregar, borrar o cambiar la pareja (comillas, paréntesis) alrededor de un texto |
+| remote | remoto | Hacer la operación en otro lugar de la pantalla y volver solo |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -399,6 +403,26 @@ SESIÓN #29 — 2026-12-04 — oraciones, párrafos y saltos con corchetes (cap.
 - `]d` diagnóstico, `]e` solo errores, `]w` advertencias, `]s` ortografía, `]t` TODO, `]h` hunk de git (`]H` último). Ninguno de estos acepta verbo.
 - NOTA DEL PROFE: en `nvim -d`, `]c` / `]h` saltan a la siguiente diferencia (sirve para las katas). `[<` no existe en esta config. El "`S` para seek" del libro es `s` (flash); `S` = Flash Treesitter.
 - PRÓXIMO PASO: cap. 7 desde la 7.2.
+
+SESIÓN #30 — 2026-12-07 — objetos de texto (cap. 7: 7.2 a 7.2.5)
+- Gramática: `<verbo><i/a><objeto>`. Tras un verbo estás en modo operador pendiente: `i` = inside (solo contenido), `a` = around (+ espacio, comillas o paréntesis).
+- Regla: `c` con `i` (`ciw`, `ci"`, `ci(`), `d` con `a` (`daw`, `da(`, `dap`). El objeto no depende de dónde esté el cursor dentro.
+- Textuales: `w` `W` `s` `p`. Comillas `"` `'` `` ` `` (atajo `q`); paréntesis `(` `[` `{` `<` (atajo `b`); `g` = archivo entero (`yig`).
+- Conteo antes de `i`/`a`: `d2a{` = segundo nivel de llaves.
+- Código (treesitter): `f` función, `c` clase, `o` bloque/bucle/if, `t` tag, `i` indentación. En la config además `a` argumento, `u` llamada, `e` CamelCase. Git: `ih` (no hay `ah`).
+- `n` / `l` = siguiente / anterior objeto (mini.ai): `cin{`.
+- Figura 28 (menú de `da`) no pegada: cubierta igual, se ve con `da` + esperar.
+- PRÓXIMO PASO: cap. 7 desde lo que sigue a la 7.2.5.
+
+SESIÓN #31 — 2026-12-07 — S, remoto y parejas que rodean (cap. 7: 7.3 a 7.5, CAPÍTULO CERRADO)
+- `S` tras un verbo (flash treesitter) = etiquetas en pareja en cada objeto que rodea al cursor; elegís uno (`cS`, `dS`, `yS`). Sin `i`/`a`.
+- `r` remoto: `drAth2w` = verbo, buscar, etiqueta, movimiento desde allá, y el cursor vuelve solo. `R` = lo mismo con parejas de `S`. (20%)
+- mini.surround: `gsa` + objeto + carácter (agregar), `gsd` + carácter (borrar), `gsr` + viejo + nuevo (reemplazar), `gsh` resaltar. `(` con espacios, `)` sin. Conteo antes del verbo: `2gsd{`.
+- NOTA DEL PROFE: mini.surround NO está instalado (extra `coding.mini-surround` sin activar): `:LazyExtras` + `x` cuando quiera usarlo.
+- NOTA DEL PROFE: `%` fuera de una pareja busca hacia adelante en la línea (no "la que te encierra"); `gsf`/`gsF` son de mini.surround, no de mini.pairs.
+- 7.4.7: cambiar `gs` por `;` (opcional, gusto del autor): una lista en `opts` se reemplaza entera.
+- Kata k05 creada (objetos de texto en Java).
+- PRÓXIMO PASO: cap. 8 (portapapeles, registros, modo visual).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

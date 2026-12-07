@@ -39,6 +39,9 @@ KATA k04 — Verbos, punto y macros (cap. 6) — [ ] pendiente
 Arranque: ejercicios/k04-verbos-y-repetir/ | Si te trabás: Sesiones #26-#28 de GUIA.md
 Nota: el README dice probar con `nvim -d` ANTES de entregar; no hacerlo (borra teclas.log). Compara Claude en /entrega.
 
+KATA k05 — Objetos de texto (cap. 7) — [ ] pendiente
+Arranque: ejercicios/k05-objetos-de-texto/ | Si te trabás: Sesiones #30-#31 de GUIA.md
+
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)
 # ============================================================

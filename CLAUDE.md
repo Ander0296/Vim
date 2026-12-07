@@ -293,17 +293,26 @@ HeadFirst-Java: "algo que no sea muy invasivo"):
 
 ### Cómo se PRUEBA una práctica acá (no hay compilador)
 
-- Kata de texto: `nvim -d trabajo.txt objetivo.txt` tiene que mostrar
-  CERO diferencias. En `/entrega` el usuario reporta eso + las teclas
-  que usó (de memoria, como las recuerde). Claude corrige la RUTA:
-  qué estuvo bien, y si había una más corta o más "gramatical", cuál y
-  por qué. Grabar con `nvim -W teclas.log` es OPCIONAL: si el usuario
-  lo trae, Claude lo lee; nunca se exige.
+- LAS TECLAS LAS LEE CLAUDE, NUNCA SE LAS PIDE AL USUARIO (pedido del
+  usuario, 2026-12-07). La config de nvim graba cada tecla en
+  `~/.local/state/nvim/teclas.log` (bloque en
+  `~/.config/nvim/lua/config/autocmds.lua`). Se VACÍA cada vez que se
+  abre nvim: por eso, al terminar un ejercicio o kata, el usuario avisa
+  ANTES de volver a abrir nvim, y Claude lee el log en el acto (más el
+  archivo resultante). Rareza conocida: la tecla que sigue a un
+  operador puede aparecer DUPLICADA (`ciiq` = `ciq`, `d22i{` = `d2i{`).
+  Si el log no corresponde al ejercicio (se abrió nvim después), Claude
+  lo dice y recién ahí pregunta.
+- Kata de texto: tiene que quedar con CERO diferencias contra
+  `objetivo.txt`; lo verifica Claude con `diff`, NO el usuario con
+  `nvim -d` (abrir nvim borra el log). Claude corrige la RUTA: qué
+  estuvo bien, y si había una más corta o más "gramatical", cuál y por
+  qué.
 - Kata sobre Java: el usuario describe qué hizo y qué vio (el test en
   verde, la variable inspeccionada, el rename aplicado); los errores del
   LSP o de Maven los pega tal cual.
-- Ejercicio corto: el usuario cuenta las teclas en el chat y Claude
-  corrige ahí mismo.
+- Ejercicio corto: el usuario avisa "listo" y Claude lee
+  `teclas.log` y el archivo, y corrige ahí mismo.
 
 ### Herramientas del tema (verificadas en el setup, 2026-11-30)
 

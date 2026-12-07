@@ -94,3 +94,11 @@ Grabo con qq, termino con q y repito con @q; el punto repite el último cambio.
 s29 — saltos con corchetes:
 Con d} borro hasta la línea vacía; con ]} salto afuera del bloque {}.
 Con ]e voy al próximo error, con ]h al cambio y con ]f al método.
+
+s30 — objetos de texto:
+Con ci" cambio el String, con ci( los argumentos y con daw la palabra.
+Con daf borro el método entero y con cin{ cambio las llaves siguientes.
+
+s31 — S, remoto y parejas:
+Con cS elijo el objeto con etiquetas; con % salto de { a su }.
+Con gsr"' cambio las comillas y con gsd( borro los paréntesis.
