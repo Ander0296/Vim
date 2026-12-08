@@ -8,14 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 8, hasta la 8.4.4 incluida (registros); la próxima tanda arranca en lo que sigue a la 8.4.4.
-  PENDIENTE: ejercicio corto e33 de la #33 (`"0p` y `"_dd`, en el chat; Claude lo recrea con sus pasos) + sus 2 preguntas.
-- Última tanda: Sesión #33 (2026-12-07, en la sesión de Claude vim-s18)
-- PRÓXIMA SESIÓN: `/rename vim-s19`
+- Último punto estudiado: cap. 8 CERRADO (hasta la 8.7); la próxima tanda arranca en la intro del cap. 9.
+- Última tanda: Sesión #34 (2026-12-08, en la sesión de Claude vim-s19)
+- PRÓXIMA SESIÓN: `/rename vim-s20`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k04, k05 — esta línea lista SOLO lo
+- Prácticas pendientes: k04, k05, k06 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -442,6 +441,16 @@ SESIÓN #33 — 2026-12-07 — registros (cap. 8: 8.4 a 8.4.4)
 - `:let @b = @+` copia un registro a otro. `".` último texto insertado; `"%` nombre del archivo (`:let @+ = @%`). (20%)
 - `"1`-`"9` pila de borrados. NOTA DEL PROFE: los borrados de menos de una línea van a `"-`, no a la pila (salvo `%`, `/`...). (20%)
 - PRÓXIMO PASO: cap. 8 desde lo que sigue a la 8.4.4.
+
+SESIÓN #34 — 2026-12-08 — grabaciones en registros y yanky (cap. 8: 8.5 a 8.7, CAPÍTULO 8 CERRADO)
+- Una grabación vive en un registro con nombre: `qa`...`q` graba en `a`, `@a` reproduce, `qA` agrega. `qa` pisa lo copiado con `"ay` (mismo cajón).
+- `@@` repite el último registro REPRODUCIDO; `Q` repite el último GRABADO.
+- Editar una grabación: pegarla (`"ap`), corregirla como texto, volver a copiarla al registro (`"ayiw` / `0"ay$`), `@a`.
+- Yanky (extra): `Space p` = picker del historial (100 entradas, incluye copias); `p` + `[y`/`]y` cicla lo pegado; `]p`/`[p` pegan en línea nueva con la sangría de la actual; `>p`/`<p` agregan/quitan sangría.
+- NOTA DEL PROFE: yanky NO está activado en la config (decide el usuario si lo activa). Sin él, `]p`/`[p` son de Vim puro: ajustan sangría pero no fuerzan línea nueva.
+- Ejercicio corto e33 (`"0p`, `"_dd`) cerrado: `"ay` no llena `"0`; los registros persisten entre sesiones (shada).
+- PRÁCTICAS CREADAS: kata k06 (registros y visual).
+- PRÓXIMO PASO: cap. 9 intro (buffers, ventanas, plegado).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

@@ -110,3 +110,7 @@ Con Ctrl-v marco el bloque; con I escribo final; en todas las líneas.
 s33 — registros:
 Con "_dd borro sin pisar; con "0p pego lo último que copié con y.
 Con "ayiw guardo en a; con "Ay agrego al final y con "ap pego.
+
+s34 — grabaciones y yanky:
+Con qa grabo en a; con @a la repito y con @@ repito la última.
+Con "ap pego la macro; la corrijo y con "ayiw la guardo otra vez.

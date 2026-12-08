@@ -42,6 +42,9 @@ Nota: el README dice probar con `nvim -d` ANTES de entregar; no hacerlo (borra t
 KATA k05 — Objetos de texto (cap. 7) — [ ] pendiente
 Arranque: ejercicios/k05-objetos-de-texto/ | Si te trabás: Sesiones #30-#31 de GUIA.md
 
+KATA k06 — Registros y modo visual (cap. 8) — [ ] pendiente
+Arranque: ejercicios/k06-registros/ | Si te trabás: Sesiones #32-#34 de GUIA.md
+
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)
 # ============================================================
