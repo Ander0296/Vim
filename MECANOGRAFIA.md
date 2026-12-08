@@ -102,3 +102,11 @@ Con daf borro el método entero y con cin{ cambio las llaves siguientes.
 s31 — S, remoto y parejas:
 Con cS elijo el objeto con etiquetas; con % salto de { a su }.
 Con gsr"' cambio las comillas y con gsd( borro los paréntesis.
+
+s32 — pegar, copiar y visual:
+Con yiw copio la palabra; con ddp bajo la línea y con P pego arriba.
+Con Ctrl-v marco el bloque; con I escribo final; en todas las líneas.
+
+s33 — registros:
+Con "_dd borro sin pisar; con "0p pego lo último que copié con y.
+Con "ayiw guardo en a; con "Ay agrego al final y con "ap pego.

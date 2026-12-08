@@ -8,10 +8,10 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: CAP. 7 CERRADO (hasta la 7.5 incluida); la próxima tanda arranca en el cap. 8 (intro).
-  PENDIENTE: la traducción de la #31 está leída hasta la 7.4.4; terminar de leerla (7.4.5 a 7.5) en `Tanda actual.md` (NO vaciar hasta entonces) y contestar las 2 preguntas de la #31
-- Última tanda: Sesión #31 (2026-12-07, en la sesión de Claude vim-s17)
-- PRÓXIMA SESIÓN: `/rename vim-s18`
+- Último punto estudiado: cap. 8, hasta la 8.4.4 incluida (registros); la próxima tanda arranca en lo que sigue a la 8.4.4.
+  PENDIENTE: ejercicio corto e33 de la #33 (`"0p` y `"_dd`, en el chat; Claude lo recrea con sus pasos) + sus 2 preguntas.
+- Última tanda: Sesión #33 (2026-12-07, en la sesión de Claude vim-s18)
+- PRÓXIMA SESIÓN: `/rename vim-s19`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -418,11 +418,30 @@ SESIÓN #31 — 2026-12-07 — S, remoto y parejas que rodean (cap. 7: 7.3 a 7.5
 - `S` tras un verbo (flash treesitter) = etiquetas en pareja en cada objeto que rodea al cursor; elegís uno (`cS`, `dS`, `yS`). Sin `i`/`a`.
 - `r` remoto: `drAth2w` = verbo, buscar, etiqueta, movimiento desde allá, y el cursor vuelve solo. `R` = lo mismo con parejas de `S`. (20%)
 - mini.surround: `gsa` + objeto + carácter (agregar), `gsd` + carácter (borrar), `gsr` + viejo + nuevo (reemplazar), `gsh` resaltar. `(` con espacios, `)` sin. Conteo antes del verbo: `2gsd{`.
-- NOTA DEL PROFE: mini.surround NO está instalado (extra `coding.mini-surround` sin activar): `:LazyExtras` + `x` cuando quiera usarlo.
+- NOTA DEL PROFE: mini.surround viene apagado (extra `coding.mini-surround`); activado el 2026-12-07 con `:LazyExtras` + `x`. Letras extra: `f` llamada, `q` comillas, `b` paréntesis/corchete/llave, `t` etiqueta, `?` a pedido.
 - NOTA DEL PROFE: `%` fuera de una pareja busca hacia adelante en la línea (no "la que te encierra"); `gsf`/`gsF` son de mini.surround, no de mini.pairs.
 - 7.4.7: cambiar `gs` por `;` (opcional, gusto del autor): una lista en `opts` se reemplaza entera.
 - Kata k05 creada (objetos de texto en Java).
 - PRÓXIMO PASO: cap. 8 (portapapeles, registros, modo visual).
+
+SESIÓN #32 — 2026-12-07 — pegar, copiar y modo visual (cap. 8: intro a 8.3.2)
+- Borrar = cortar: `clipboard = "unnamedplus"` (LazyVim) une el registro sin nombre con `+` (portapapeles del sistema). Verificado, con `wl-copy` en Wayland; por SSH no aplica.
+- `p` / `P` pegan después / antes. El texto guardado es POR CARACTERES (`dw`, `diw`) o POR LÍNEAS (`dd`, `yy`, `V`): por líneas pega en línea nueva abajo / arriba. `ddp` intercambia líneas, `xp` letras.
+- `Ctrl-r +` (o `Ctrl-r "`) pega sin salir de Insert. `y` = copiar, mismo verbo que `d`: `yiw`, `yi(`, `yy`, `Y` (= `y$` en Neovim). LazyVim resalta lo copiado.
+- `yR<search><label>p`: copiar de otro lugar sin mover el cursor (20%).
+- Visual: `v` caracteres, `V` líneas, `Ctrl-v` bloque. Verbo actúa al instante; `gv` vuelve a la última selección; `o` va al otro extremo.
+- Regla: verbo primero si hay objeto/movimiento que lo diga (el `.` repite mejor); visual si no lo hay o para mirar antes (`vi(`).
+- Bloque: `I`/`A` + texto + `Escape` escribe en todas las líneas; `Ctrl-v$` llega al final de cada línea (20%).
+- Figura 32 (captura del bloque) no copiada: cubierta igual. PRÓXIMO PASO: cap. 8 desde lo que sigue a la 8.3.2.
+
+SESIÓN #33 — 2026-12-07 — registros (cap. 8: 8.4 a 8.4.4)
+- Registro = cajón con nombre. Gramática: `"` + registro + verbo + movimiento (`"ayiw`, `"ap`). Minúscula reemplaza, mayúscula agrega (`"Ay`). `a`-`z` no los toca nadie más.
+- Ver registros: `"` y esperar (which-key), `Ctrl-r` en Insert, o `Space s"` (picker; Enter pega).
+- `"_` agujero negro: `"_dd` borra sin pisar lo copiado. `"0` = lo último copiado con `y` (los borrados no lo tocan): `yiw` → `dd` → `"0p`. Los dos son 80%.
+- `+` = portapapeles del sistema (unido al sin nombre por `unnamedplus`). NOTA DEL PROFE: en Linux `*` es la selección primaria (clic del medio), no idéntica a `+`. `Space fc` abre un picker de la config, no `options.lua` directo.
+- `:let @b = @+` copia un registro a otro. `".` último texto insertado; `"%` nombre del archivo (`:let @+ = @%`). (20%)
+- `"1`-`"9` pila de borrados. NOTA DEL PROFE: los borrados de menos de una línea van a `"-`, no a la pila (salvo `%`, `/`...). (20%)
+- PRÓXIMO PASO: cap. 8 desde lo que sigue a la 8.4.4.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
