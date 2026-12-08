@@ -114,3 +114,6 @@ Con "ayiw guardo en a; con "Ay agrego al final y con "ap pego.
 s34 — grabaciones y yanky:
 Con qa grabo en a; con @a la repito y con @@ repito la última.
 Con "ap pego la macro; la corrijo y con "ayiw la guardo otra vez.
+
+s35 — buffers:
+Con Space coma elijo un buffer abierto; con Space bd lo cierro sin borrar el archivo.

@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 8 CERRADO (hasta la 8.7); la próxima tanda arranca en la intro del cap. 9.
-- Última tanda: Sesión #34 (2026-12-08, en la sesión de Claude vim-s19)
-- PRÓXIMA SESIÓN: `/rename vim-s20`
+- Último punto estudiado: cap. 9 hasta la 9.2.3 incluida (buffers); la próxima tanda arranca en la 9.3 (ventanas).
+- Última tanda: Sesión #35 (2026-12-08, en la sesión de Claude vim-s20)
+- PRÓXIMA SESIÓN: `/rename vim-s21`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -112,6 +112,10 @@ Prácticas: ver EJERCICIOS.md.
 | inside / around | adentro / alrededor | `i` toma solo el contenido; `a` también lo que lo rodea |
 | surround | rodear | Agregar, borrar o cambiar la pareja (comillas, paréntesis) alrededor de un texto |
 | remote | remoto | Hacer la operación en otro lugar de la pantalla y volver solo |
+| buffer | búfer | Un archivo abierto en la memoria de nvim; puede no coincidir con el disco hasta guardar |
+| window / pane / split | ventana / panel / división | Un pedazo de pantalla que muestra un buffer |
+| alternate file | archivo alternativo | El archivo anterior en esta ventana (`#`); se vuelve con `Space` + acento grave |
+| scratch buffer | buffer borrador | Notas por proyecto que se guardan solas |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -451,6 +455,16 @@ SESIÓN #34 — 2026-12-08 — grabaciones en registros y yanky (cap. 8: 8.5 a 8
 - Ejercicio corto e33 (`"0p`, `"_dd`) cerrado: `"ay` no llena `"0`; los registros persisten entre sesiones (shada).
 - PRÁCTICAS CREADAS: kata k06 (registros y visual).
 - PRÓXIMO PASO: cap. 9 intro (buffers, ventanas, plegado).
+
+SESIÓN #35 — 2026-12-08 — buffers (cap. 9: intro a 9.2.3)
+- Términos de Vim: archivo (disco) ≠ buffer (abierto en memoria) ≠ ventana (marco que muestra un buffer) ≠ pestaña (mesa entera de ventanas). Servidor/cliente: contexto. Buffers son GLOBALES: cualquier ventana muestra cualquiera.
+- NOTA DEL PROFE: bufferline está APAGADO en la config (como el autor): no hay barra arriba; `Space bl/br/bp/bP` no existen. `H`/`L`, `[b`/`]b` son del núcleo (`<cmd>bprevious/bnext`), y por ser `<cmd>` probablemente ignoran el conteo (el libro da a entender lo contrario).
+- `` Space` `` (= `Space bb` = `:e #`): ir y volver al archivo alternativo. 80%.
+- `Space ,` = picker de buffers abiertos (solo los abiertos, no todo el proyecto); `Ctrl-x` cierra el de abajo del cursor. Interfaz principal. 80%.
+- Cerrar: `Space bd` (buffer, deja la ventana), `Space bD` (buffer + ventana), `Space bo` (todos menos este). Cerrar un buffer NO borra el archivo.
+- Borrador: `Space .` abre notas por cwd que se guardan solas; `Space S` lista los de otros cwd. (20%)
+- Figuras 33-36 (barra de bufferline y borrador) no pegadas: cubiertas igual (la barra no existe en la config).
+- PRÓXIMO PASO: cap. 9 desde la 9.3 (ventanas).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
