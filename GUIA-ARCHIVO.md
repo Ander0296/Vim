@@ -1,0 +1,160 @@
+# GUÍA — ARCHIVO (sesiones viejas movidas desde GUIA.md)
+
+No se lee al inicio: consulta puntual (re-estudio, repasos).
+
+SESIÓN #01 — 2026-12-01 — Por qué Vim (cap. 1: intro + 1.1 hasta "Open Ecosystem"; contexto)
+- Edición modal: las mismas teclas escriben (modo insert) u ordenan (modo normal). Base de todo el libro.
+- Árbol: ed (1971) → ex → vi → Vim ("Vi improved") → Neovim; LazyVim es una configuración sobre Neovim, no un editor.
+- ex sobrevive como el modo de `:` (`:w`, `:q`, `:s`): comandos por líneas y rangos.
+- Razones del autor: salud (teclas sueltas, sin acordes; RSI), arranque instantáneo, velocidad y ecosistema abierto.
+- La "emulación de vi" de otros programas (Obsidian, IDEs) es una imitación con registros propios.
+- Ejercicios de la tanda: ninguno (capítulo de contexto)
+- Dudas: `p` en Obsidian no pega del portapapeles → registros internos; arreglado con Vimrc Support + `.obsidian.vimrc`
+- PRÓXIMO PASO: seguir el cap. 1 después de "Open Ecosystem"
+
+SESIÓN #02 — 2026-12-01 — Neovim y LazyVim (cap. 1: 1.2 y 1.3 completas; contexto)
+- Neovim es un fork de Vim (2014) para modernizarlo; su función decisiva es Lua para plugins y configuración.
+- Casi todo plugin de Vim corre en Neovim, pero no al revés; LazyVim solo funciona en Neovim.
+- Neovim recién instalado es "soso": por eso existen las distribuciones (Neovim + plugins + config que los hace convivir).
+- "LazyVim es Vim": la edición es idéntica; lo propio son los plugins elegidos y los atajos sin choques.
+- Tu config de `~/.config/nvim` es Lua: es lo que vas a leer línea por línea en F3.
+- Ejercicios de la tanda: ninguno (contexto)
+- Dudas: el `:` es el prompt de ex (respondido bien a medias, completado)
+- PRÓXIMO PASO: cap. 1, sección 1.4 "Choosing a Terminal"
+
+SESIÓN #03 — 2026-12-01 — Terminal y fuente (cap. 1: 1.4 y 1.5 completas; contexto)
+- Neovim es un programa de terminal; el autor no le ve ventaja a las GUIs para empezar.
+- Conviene una terminal acelerada por GPU; recomienda Kitty (la que ya usás: `TERM=xterm-kitty`).
+- LazyVim necesita una Nerd Font (fuente con miles de íconos) para íconos de archivo y marcos.
+- Tu Kitty ya usa JetBrains Mono Nerd Font (fuente parcheada): no hay nada que instalar.
+- Señal de fuente rota: cuadraditos o signos de pregunta en lugar de íconos.
+- Ejercicios de la tanda: ninguno (contexto)
+- Dudas: qué se pierde sin LazyVim → bien; faltaba nombrar que la edición sigue idéntica
+- PRÓXIMO PASO: cap. 1, sección 1.6 "Install Neovim"
+
+SESIÓN #04 — 2026-12-01 — Instalar Neovim (cap. 1: 1.6 completa, 1.6.1-1.6.4; contexto)
+- stable (estable, numerada y probada) vs nightly (nocturna, desde `master`): el libro sugiere empezar en stable.
+- Treesitter: parser que arma el árbol del código (clase, método...) para resaltado y navegación; sus parsers se compilan en C.
+- Por eso hace falta un compilador de C (`gcc` en Linux; en Windows sin WSL es lo difícil).
+- Windows → WSL; MacOS → Homebrew; Linux → el gestor de la distro (`pacman` en Arch).
+- Nota del profe: el libro dice 0.11.0; tenés NVIM 0.12.6 por pacman y gcc 16.2.1 → nada que instalar.
+- Ejercicios de la tanda: ninguno (contexto)
+- Dudas: ninguna
+- PRÓXIMO PASO: cap. 1, la sección que sigue a la 1.6.4 "Linux"
+
+SESIÓN #05 — 2026-12-01 — Probar nvim y la instalación de LazyVim (cap. 1: 1.7 completa, 1.8 hasta el Listing 4; contexto + 2º nivel)
+- `<Esc>:q!<Enter>`: modo normal → prompt de ex → salir descartando cambios; sin `!` se niega si hay cambios. Primos: `:w`, `:wq`/`:x`, `:q`.
+- `:Tutor` existe, pero el libro no lo asume (LazyVim cambia cosas del tutor). `nvim --clean` = nvim sin config, seguro.
+- 4 carpetas de nvim: config (`~/.config/nvim`, la tuya), datos (`~/.local/share`: plugins), estado (`~/.local/state`: historial) y caché (`~/.cache`).
+- `NVIM_APPNAME` cambia el nombre de esas carpetas: así conviven dos configuraciones.
+- lazygit, ripgrep (`rg`: texto) y fd (archivos) son el motor de git y de los pickers; las tres instaladas.
+- El starter es un molde (se borra su `.git`); LazyVim es un plugin que se actualiza solo.
+- Nota del profe: los `rm -rf` del Listing 1 borran tu config; tu `~/.config/nvim` la versiona el repo de dotfiles.
+- Dudas: nightly vs stable → bien; faltaba pesar el riesgo de romper la herramienta diaria
+- PRÓXIMO PASO: cap. 1, 1.9 "The Dashboard" (verificado: después del Listing 4 no hay nada)
+
+SESIÓN #06 — 2026-12-01 — Dashboard y Lazy.nvim (cap. 1: 1.9 y 1.10 completas; 2º nivel)
+- Dashboard: lo que abre `nvim` sin archivo (en LazyVim 16 lo dibuja snacks); `l` → Lazy, `q` → `:qa`.
+- `G` va a la última línea (`gg`, a la primera): movimiento real de Vim, sirve en todos lados.
+- Lazy.nvim = el gestor de plugins (carga perezosa → arranque rápido); LazyVim = colección de plugins + config, uno de ellos Lazy.nvim.
+- "Space mode" del libro = la tecla líder (`<leader>` = Espacio): un prefijo, no un modo. `<leader>l` abre Lazy.
+- Ventana flotante: con atajos propios, en mayúscula. `S` = Sync (install + clean + update); `q` cierra.
+- Nota del profe: `S` actualiza y reescribe `lazy-lock.json`; `R` (Restore) vuelve a lo que dice el lockfile. Tu config tiene `checker.notify = false`: la notificación no aparece.
+- Ejercicios de la tanda: ninguno. Figuras 1-3 no copiadas: cubierto igual (se ven en vivo).
+- Dudas: borrar `share` vs `config` → bien; completado con `lazy-lock.json` y el respaldo en dotfiles. Tabla dentro de un callout necesita línea en blanco.
+- PRÓXIMO PASO: cap. 1, 1.11 "A Note on Managing Dot Files" (después: 1.12 Summary, cierre del cap. 1)
+
+SESIÓN #07 — 2026-12-01 — Dot files y resumen (cap. 1: 1.11 y 1.12 completas → CAP. 1 CERRADO; contexto)
+- Dot file = archivo oculto (empieza con `.`); la config de casi todo vive así.
+- LazyVim no trae "settings sync": la config se lleva entre PCs con un repo de git.
+- Bare repo = solo la historia de git, con `$HOME` como carpeta de trabajo: versiona archivos sueltos del home.
+- Nota del profe: tu `~/.config` entero ya es un repo (`Ander-Arch`); se versiona `nvim/` con `lazy-lock.json`, nunca `~/.local/share/nvim`.
+- Cap. 2 = edición modal: empieza el 80% del proyecto.
+- Ejercicios de la tanda: ninguno (contexto). Cap. 1 sin kata (todo contexto).
+- PRÓXIMO PASO: cap. 2 desde el principio (Modal Editing)
+
+SESIÓN #08 — 2026-12-01 — Modos Normal e Insert (cap. 2: intro + 2.1 hasta `I`/`A`; 80%)
+- Edición modal: la misma tecla hace cosas distintas según el modo (`f` en el dashboard ≠ `f` tras Espacio).
+- Modos de verdad (de Vi): Normal (teclas = órdenes) e Insert (teclas = texto). "Dashboard/Space mode" son menús de LazyVim.
+- Escape (o `Ctrl-c`) → Normal; `i` antes del cursor, `a` después, `I` inicio de línea (respeta la sangría), `A` final.
+- `p` = put; `Ctrl-r` en Normal = redo, en Insert = registros (`Ctrl-r +` pega el portapapeles). En Normal, `"` abre los registros.
+- Nota del profe: `p` pega del portapapeles porque LazyVim trae `clipboard=unnamedplus` (en Obsidian: `set clipboard=unnamed` en `.obsidian.vimrc`).
+- Escape lejos: Capslock→Escape, `jk` o dejarlo; decisión pendiente, sin apuro.
+- Ejercicios de la tanda: ninguno del libro; uno corto en el chat (`I`/`A` sobre Java). Figuras 4-6 no copiadas: cubierto igual (se ven en vivo).
+- PRÓXIMO PASO: cap. 2, lo que sigue al párrafo de `I` y `A`
+
+SESIÓN #09 — 2026-12-02 — o/O, gi y modo Visual (cap. 2: 2.1.1 y 2.2 completas; 80%)
+- Regla minúscula/mayúscula: la mayúscula es "lo mismo pero MÁS GRANDE" (`i`→`I`) o "lo OPUESTO" (`o`→`O`).
+- `o` abre una línea debajo y entra a Insert; `O`, arriba. Respetan la sangría (80% en Java).
+- `gi` vuelve al último lugar donde escribiste y entra a Insert (20%).
+- `g` = prefijo ("Go To mode" del autor); which-key muestra el menú si esperás.
+- NOTA DEL PROFE: en tu versión la `i` del menú de `g` dice "Go to last insert", no "Move to the last insertion and INSERT".
+- Modo Visual = seleccionar texto (`v`); el detalle va en el cap. 8.
+- Ejercicios de la tanda: el "probá todos los comandos" del libro, hecho en el chat. Figura 7 no copiada: cubierto igual (se ve en vivo con `g`).
+- PRÓXIMO PASO: cap. 2, 2.3 "Command Mode"
+
+SESIÓN #10 — 2026-12-02 — Modo Command y resumen (cap. 2: 2.3 y 2.4 → CAP. 2 CERRADO; 80%)
+- `:` abre el modo Command: comandos ex (heredados del editor ex). Se abrevian: `:w`, `:q`, `:q!`, `:wq`, `:x`.
+- `:x` guarda solo si hubo cambios y sale; `:wq` guarda siempre. En la práctica: `:x`.
+- `:e ruta` abre un archivo (20%: los pickers lo reemplazan en el cap. 4).
+- NOTA DEL PROFE: el menú de `:` es de blink.cmp: aparece solo; `Tab`/`Shift-Tab` recorren, `Ctrl-y` acepta y sigue en Command, `Ctrl-e` cierra. Flecha Abajo no verificada.
+- `Ctrl-y` = "yes": acepta autocompletado en Command y en Insert (el `sout` del ejercicio).
+- `:help tema` (`:help gi`, `:help CTRL-R`): el manual está dentro del editor.
+- Ejercicios: corto sobre `Ejercicio.java` (o/O/A/I/gi) corregido en el chat; nuevo flujo con registro automático de teclas. Figuras 8-10: cubierto igual.
+- Kata del capítulo: k01-modos. PRÓXIMO PASO: cap. 3 desde el principio (movimientos)
+
+SESIÓN #11 — 2026-12-02 — Flash: saltar a lo que ves (cap. 3 intro + 3.1 hasta "Move cursor to end of current line")
+- Navegar es lo que más cambia en Vim: en Normal, todo el teclado se vuelve comandos de movimiento.
+- `s` = flash (seek): `s` + letra que ves (+ la letra de al lado si hace falta) + etiqueta. Mirás, no contás.
+- La etiqueta nunca es una letra que pueda seguir la búsqueda; `Esc` cancela. Funciona entre ventanas divididas.
+- Debilidad: no salta bien al final de línea → flash al medio de la línea y después `A` (Insert) o `$` (sigue en Normal).
+- NOTA DEL PROFE: verificado `s` = Flash y `S` = Flash Treesitter (LazyVim `plugins/editor.lua:38-39`). En Vim sin config, `s` borra un carácter.
+- Adelanto: `rx` reemplaza un carácter (cap. 6). Figuras 11-13: cubierto igual (el texto las describe).
+- Ejercicio corto: `Ejercicio.java` (flash, `A`, `$`). PRÓXIMO PASO: seguir el cap. 3 después de "Move cursor to end of current line".
+
+SESIÓN #12 — 2026-12-02 — Scroll y modo z (cap. 3, 3.2 y 3.2.1 completas)
+- Flash solo ve lo visible: para lo que está fuera de pantalla, scroll (o búsqueda, más adelante).
+- `Ctrl-d`/`Ctrl-u`: media pantalla (el cursor queda en el mismo lugar de la ventana). Los del 80%.
+- `Ctrl-f`/`Ctrl-b`: página entera, aceptan conteo (`5 Ctrl-f`). `Ctrl-y`/`Ctrl-e`: una línea, no mueven el cursor.
+- `zt`/`zb`/`zz`: la línea del cursor arriba/abajo/al medio; se mueve la pantalla, NO el cursor. `zt0` = además columna 0.
+- NOTA DEL PROFE: scroll animado (snacks), `scrolloff = 4`; `Ctrl-f`/`Ctrl-b` desplazan el hover del LSP si está abierto; `Ctrl-y` en Insert/`:` acepta autocompletado.
+- `0` = columna 0 real (con sangría, el primer visible es `^`, llega después). Figura 14: cubierto igual.
+- Ejercicio corto: `Ejercicio.java` (scroll + `zt`/`zz` + flash). PRÓXIMO PASO: cap. 3 desde 3.3.
+
+SESIÓN #13 — 2026-12-02 — hjkl y conteos (cap. 3, 3.3 y 3.4 completas)
+- Regla de oro: nada de flechas. `h`/`j`/`k`/`l` = izquierda/abajo/arriba/derecha.
+- Más de 2 pulsaciones seguidas de `hjkl` = desperdicio: para distancias, conteo, búsqueda, flash o scroll.
+- Conteo: dígitos antes del comando lo repiten (`15k`, `5l`). Es gramática: después se combina con operadores.
+- Números relativos (LazyVim por defecto): cada línea muestra su distancia al cursor → leés y tecleás `5j`.
+- `<Space>fc` abre un picker de archivos de la config; opciones en `lua/config/options.lua` (`vim.opt.relativenumber`, `vim.opt.number`).
+- NOTA DEL PROFE: el usuario escribe en Dvorak (hjkl no quedan en la fila de inicio); no remapear. Recomendado dejar los relativos. Figura 15: cubierto igual.
+- PRÓXIMO PASO: cap. 3 desde 3.5.
+
+SESIÓN #14 — 2026-12-02 — f/t y palabras (cap. 3, 3.5 y 3.6 completas)
+- `f`+carácter salta al siguiente; `F` hacia atrás. Conteo: `3fs`. Con flash, repetir: `f`/`F` o `;`/`,`.
+- `t`/`T` (till): igual pero queda justo ANTES del carácter. Brilla con operadores (`dt)`, `ct;`).
+- `w` inicio de la palabra siguiente, `e` final de palabra, `b` inicio hacia atrás; `ge` final de la anterior. Aceptan conteo (`3e`, `4ge`).
+- "web": los movimientos más usados, porque casi toda edición cambia o borra palabras.
+- NOTA DEL PROFE: en Vim pelado `f`/`t` solo buscan en la línea actual (flash los hace multilínea). La puntuación cuenta como palabra aparte (`W`/`E`/`B` saltan por espacios).
+- PRÓXIMO PASO: cap. 3 desde 3.7.
+- Ejercicio corto (f/t, palabras): bien; usó `ci)` y `ciw` antes de verlos. Pulir: `di)` si no va a escribir; `Fz` > `4b`.
+
+SESIÓN #15 — 2026-12-02 — WORDs y destinos de línea (cap. 3, 3.7 y 3.8 completas)
+- `W`/`B`/`E`/`gE`: igual que web pero la "palabra" (WORD) va de espacio a espacio; no frenan en la puntuación.
+- camelCase y snake_case no se recorren por partes (nvim-spider, más adelante); mientras, `fD`, `t_`.
+- `^` primer carácter no blanco; `0` columna cero; `$` último carácter. Te dejan en Normal (`I`/`A` hacen lo mismo pero entran a Insert).
+- `0` es la única tecla numérica que es comando: un conteo no puede empezar en 0.
+- `g_` último no blanco (contexto); alternativa: `$ge`/`$be`.
+- NOTA DEL PROFE: en Java `^` gana a `0` por la sangría; `$` suele caer en el `;` o la `{`.
+- PRÓXIMO PASO: cap. 3 desde 3.9.
+
+SESIÓN #16 — 2026-12-02 — Saltar a líneas e historial de saltos (cap. 3, 3.9-3.11: CAPÍTULO 3 CERRADO)
+- `NG` o `:N` van a la línea N; `G` solo va al final y `gg` al principio. `g` = "go to".
+- `G`/`gg` son movimientos: se combinan con operadores (`dG`, `ygg`); `:N` no.
+- `Ctrl-o` vuelve al lugar desde el que saltaste; `Ctrl-i` avanza (para la terminal es la misma tecla que `Tab`).
+- Solo los saltos lejanos entran al historial (`G`, `gg`, `/`, `n`, flash `s`); `j`, `w`, `f` y `$` no entran.
+- Caso Java: falta un import → `gg`, lo agregás, `Ctrl-o` y volvés al lugar aunque las líneas se hayan corrido.
+- NOTA DEL PROFE: LazyVim usa `gd`/`gr` para el LSP (cap. 10).
+- PRÁCTICAS CREADAS: kata k02 (ejercicios/k02-saltos/).
+- PRÓXIMO PASO: cap. 4 desde el principio (abrir archivos y sistema de archivos).
+

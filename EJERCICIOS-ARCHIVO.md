@@ -15,3 +15,7 @@ Mal: nada de fondo; sobró un <Tab> tras o y un d suelto en mini.files. La sangr
 KATA k04 — verbos, punto y macros: ciw + ., surround, qf...q @f (cap. 6) — [x] completada (2026-12-09)
 Arranque: ejercicios/k04-verbos-y-repetir/ | Bien: partes 1-2 con `/cant` + `ciw` + `.n.`; parte 3 (2.º intento) macro sana `qf^dt"gsaa"f...q`, diff limpio.
 Mal: la `j` quedó fuera de la macro (5 `j@f` a mano en vez de `5@f`); `.` tras `@f` repite solo el último cambio. 1.er intento sin macro (`gs` + timeout).
+
+KATA k05 — objetos de texto: ci", dao, daf, flash como movimiento (cap. 7) — [x] completada (2026-12-09)
+Arranque: ejercicios/k05-objetos-de-texto/ | Bien: 5/5, diff limpio (solo sobra una línea en blanco, permitida); `ci"`, `dao` (el if) y `daf` (el método), con flash para llegar.
+Mejorable: el parámetro y el return se hicieron con `d`/`c` + flash (`s`), que dependen de la etiqueta; más gramatical: `daa` (argumento con su coma) y `ct;`. Sin repaso.

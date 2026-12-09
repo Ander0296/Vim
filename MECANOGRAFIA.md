@@ -123,3 +123,6 @@ Con Space wv parto al lado; con Ctrl-l salto y con Space wd cierro.
 
 s37 — sesiones y pliegues:
 Con Space qq salgo; mañana con s en el dashboard vuelvo a mis ventanas.
+
+s38 — LSP y Mason:
+Si jdtls falla, miro Space cl y después corro :lsp restart.
