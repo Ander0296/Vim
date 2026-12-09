@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 10 hasta la 10.3 incluida (Figura 44); la próxima tanda sigue desde ahí. java-lab/ ya armado (tienda, sin Maven) y jdtls + dap listos.
-- Última tanda: Sesión #38 (2026-12-09, en la sesión de Claude vim-s23)
-- PRÓXIMA SESIÓN: `/rename vim-s24`
+- Último punto estudiado: cap. 10 hasta la 10.4.2 incluida (Trouble y Quick Fix desde pickers); la próxima tanda sigue desde ahí. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
+- Última tanda: Sesión #39 (2026-12-09, en la sesión de Claude vim-s24)
+- PRÓXIMA SESIÓN: `/rename vim-s25`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -119,6 +119,9 @@ Prácticas: ver EJERCICIOS.md.
 | language server | servidor de lenguaje | Programa aparte que entiende el código del proyecto y responde a nvim |
 | linter | analizador | Herramienta que marca errores de estilo o posibles bugs sin ejecutar |
 | health check | chequeo de salud | `:checkhealth`: informe de qué está bien instalado y qué no |
+| diagnostic | diagnóstico | Aviso del LSP sobre un problema del código (hint, warning o error) |
+| quick fix list | lista de arreglo rápido | Lista de lugares (archivo + línea) que se recorre con ]q / [q |
+| severity | gravedad | Qué tan grave es un diagnóstico: hint < info < warning < error |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -343,6 +346,15 @@ SESIÓN #38 — 2026-12-09 — LSP, Mason y diagnóstico (cap. 10: intro, 10.1 a
 - NOTA DEL PROFE: errata `:chechealth` → `:checkhealth`; `:lsp restart` es de nvim 0.12 (antes `:LspRestart`).
 - Figura 44 no pegada: cubierta igual. Ejercicios: k05 cerrada (diff limpio).
 - PRÓXIMO PASO: cap. 10 desde lo que sigue a la Figura 44.
+
+SESIÓN #39 — 2026-12-09 — Diagnósticos, Trouble y Quick Fix (cap. 10: 10.4 a 10.4.2)
+- Diagnóstico = aviso del LSP: subrayado + texto virtual (no es parte del archivo). Gravedad: hint → info → warning → error. 80%.
+- `]d`/`]w`/`]e` saltan (todos/advertencias/errores); `Space cd` abre la ventana con el mensaje completo; se va al mover el cursor. 80%.
+- Quick Fix = lista de lugares (archivo + línea) que escribió alguien: el LSP, una búsqueda o un picker. `[q`/`]q` la recorren entre archivos. Trouble = lo mismo, más lindo. 80%.
+- NOTA DEL PROFE: en tu config es AL REVÉS que el libro: `Space xx` = diagnósticos de todo el proyecto, `Space xX` = solo el buffer.
+- `[t`/`]t` = saltar entre `TODO:`; `Space xt`/`xT` = TODOs en Trouble. Location List (`Space xl`) = contexto.
+- Desde un picker: `Tab` marca, `Ctrl-q` → Quick Fix, `Alt-t` → Trouble (snacks, verificado). 80% con grep y referencias.
+- Figuras 45-47 no pegadas: cubiertas igual. PRÓXIMO PASO: cap. 10 desde lo que sigue a la 10.4.2.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

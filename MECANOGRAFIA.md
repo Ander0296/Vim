@@ -126,3 +126,6 @@ Con Space qq salgo; mañana con s en el dashboard vuelvo a mis ventanas.
 
 s38 — LSP y Mason:
 Si jdtls falla, miro Space cl y después corro :lsp restart.
+
+s39 — diagnósticos y Quick Fix:
+Con ]e salto al error, Space cd lo leo y ]q paso al siguiente archivo.
