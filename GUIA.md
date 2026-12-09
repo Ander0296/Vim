@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 9 hasta la 9.2.3 incluida (buffers); la próxima tanda arranca en la 9.3 (ventanas).
-- Última tanda: Sesión #35 (2026-12-08, en la sesión de Claude vim-s20)
-- PRÓXIMA SESIÓN: `/rename vim-s22`
+- Último punto estudiado: cap. 9 CERRADO (hasta la 9.7); la próxima tanda arranca en el cap. 10 (LSP: se arma java-lab/).
+- Última tanda: Sesión #37 (2026-12-09, en la sesión de Claude vim-s22)
+- PRÓXIMA SESIÓN: `/rename vim-s23`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k04 (en curso: falta la parte 3), k05, k06 — esta línea lista SOLO lo
+- Prácticas pendientes: k05, k06, k07 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -465,6 +465,25 @@ SESIÓN #35 — 2026-12-08 — buffers (cap. 9: intro a 9.2.3)
 - Borrador: `Space .` abre notas por cwd que se guardan solas; `Space S` lista los de otros cwd. (20%)
 - Figuras 33-36 (barra de bufferline y borrador) no pegadas: cubiertas igual (la barra no existe en la config).
 - PRÓXIMO PASO: cap. 9 desde la 9.3 (ventanas).
+
+SESIÓN #36 — 2026-12-09 — Ventanas (cap. 9, 9.3 a 9.3.7)
+- Ventana (window) = marco dentro de nvim (panel/split), no la del sistema. `Space w` es espejo de `Ctrl-w`: todo es Vim nativo. 80%.
+- Dividir: `Space wv` (al lado) / `Space ws` (abajo), o `Space |` / `Space -`. "Vertical" = la línea que divide. La nueva muestra el mismo buffer.
+- Desde un picker: `Ctrl-v` / `Ctrl-s` abren el resultado en división. En mini.files: `Ctrl-w v` / `Ctrl-w s` (mayúscula cierra mini.files).
+- Moverse: `Ctrl-h/j/k/l` (o `Space wh`...). smart-splits (paneles de terminal) = contexto, no instalado.
+- Cerrar: `Space wd` = `wc` (nunca sale de nvim), `wq` (puede salir), `wo` (solo esta). El buffer queda vivo (`Space ,`; bufferline apagada).
+- Tamaño: `Space w=` empareja; `Space w 10 >` / `+` / `-`; `Ctrl-flechas`; hydra `Space w Space` (Esc sale). 20%.
+- NOTA DEL PROFE: en esta config `Space uz` = zoom y `Space uZ` = zen (al revés que el libro); `Space wm` también es zoom.
+- Figuras 37-39 no pegadas: cubiertas igual. Ejercicios: k04 cerrada. PRÓXIMO PASO: cap. 9 desde la 9.4 (tabs).
+
+SESIÓN #37 — 2026-12-09 — Pestañas, plegado y sesiones (cap. 9, 9.4 a 9.7) — CAPÍTULO 9 CERRADO
+- Pestaña (tab) = disposición de ventanas, NO un archivo; los buffers son de todas. `Space Tab Tab` nueva, `Space Tab ]`/`[`, `Space Tab d`, `gt`/`gT`, `3gt` = ir A la 3. 20%.
+- Sin bufferline: la barra nativa de pestañas aparece arriba solo con 2+ (`showtabline=1`). `Space wT` pasa la ventana a una pestaña.
+- Plegado: `zc` cierra, `zo` abre, `za` alterna, `zR` abre todo, `zO` recursivo. TreeSitter decide; arranca todo abierto (`foldlevel=99`). 20%.
+- Sesiones (persistence.nvim): se guardan al salir (`Space qq`), por carpeta. `s` en el dashboard o `Space qs` restaura; `Space qS` elige carpeta; `Space ql` la última; `Space qd` no guardar. 80% práctico.
+- La sesión guarda qué estaba abierto y dónde, no el contenido.
+- Figuras 40-43 no pegadas: cubiertas igual. Dudas #36: bien (`Space wd` deja el buffer; horizontal = línea que divide).
+- PRÁCTICAS CREADAS: kata k07 (buffers y ventanas). PRÓXIMO PASO: cap. 10 (LSP) y armar `java-lab/`.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

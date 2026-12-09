@@ -11,3 +11,7 @@ Por qué: el import falló por el enunciado (el error apuntaba a la 39 y el arre
 KATA k03 — abrir y manejar archivos: picker Space fF, mini.files (cap. 4) — [x] completada (2026-12-04)
 Arranque: ejercicios/k03-archivos/ | Bien: 9/9 (diff -w limpio); 4jo, flash+x para la e y la s sobrantes, mini.files desde la carpeta del archivo (hjl).
 Mal: nada de fondo; sobró un <Tab> tras o y un d suelto en mini.files. La sangría de 2 espacios la puso el autoformato de jdtls (shiftwidth=2), no el usuario.
+
+KATA k04 — verbos, punto y macros: ciw + ., surround, qf...q @f (cap. 6) — [x] completada (2026-12-09)
+Arranque: ejercicios/k04-verbos-y-repetir/ | Bien: partes 1-2 con `/cant` + `ciw` + `.n.`; parte 3 (2.º intento) macro sana `qf^dt"gsaa"f...q`, diff limpio.
+Mal: la `j` quedó fuera de la macro (5 `j@f` a mano en vez de `5@f`); `.` tras `@f` repite solo el último cambio. 1.er intento sin macro (`gs` + timeout).

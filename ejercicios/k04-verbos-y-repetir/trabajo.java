@@ -22,11 +22,11 @@ public class Inventario {
     }
 
     public void cargar() {
-        String f1 = "manzana";
-        String f2 = "pera";
-        String f3 = "banana";
-        String f4 = "naranja";
-        String f5 = "uva";
-        String f6 = "kiwi";
+        productos.add("manzana");
+        productos.add("pera");
+        productos.add("banana");
+        productos.add("naranja");
+        productos.add("uva");
+        productos.add("kiwi");
     }
 }

@@ -117,3 +117,9 @@ Con "ap pego la macro; la corrijo y con "ayiw la guardo otra vez.
 
 s35 — buffers:
 Con Space coma elijo un buffer abierto; con Space bd lo cierro sin borrar el archivo.
+
+s36 — ventanas:
+Con Space wv parto al lado; con Ctrl-l salto y con Space wd cierro.
+
+s37 — sesiones y pliegues:
+Con Space qq salgo; mañana con s en el dashboard vuelvo a mis ventanas.
