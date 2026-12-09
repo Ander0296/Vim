@@ -10,11 +10,11 @@ Prácticas: ver EJERCICIOS.md.
 
 - Último punto estudiado: cap. 9 hasta la 9.2.3 incluida (buffers); la próxima tanda arranca en la 9.3 (ventanas).
 - Última tanda: Sesión #35 (2026-12-08, en la sesión de Claude vim-s20)
-- PRÓXIMA SESIÓN: `/rename vim-s21`
+- PRÓXIMA SESIÓN: `/rename vim-s22`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k04, k05, k06 — esta línea lista SOLO lo
+- Prácticas pendientes: k04 (en curso: falta la parte 3), k05, k06 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía

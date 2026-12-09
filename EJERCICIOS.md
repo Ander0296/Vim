@@ -35,8 +35,10 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-KATA k04 — Verbos, punto y macros (cap. 6) — [ ] pendiente
+KATA k04 — Verbos, punto y macros (cap. 6) — [~] en curso (2026-12-08)
 Arranque: ejercicios/k04-verbos-y-repetir/ | Si te trabás: Sesiones #26-#28 de GUIA.md
+Avance: partes 1 y 2 guardadas y = objetivo (log visto: `/cant` + `ciw` + `.n.n.n.n.nn.`, saltó getCantidad bien). Falta la parte 3 (macro de frutas), mañana desde el otro PC: el log de allá solo tendrá la parte 3.
+Surround: `gsa2i"f` + `productos.add⏎`. En el otro PC, si el dotfiles trae `extend-mini-surround.lua`, surround está en `;;` (borrarlo).
 Nota: el README dice probar con `nvim -d` ANTES de entregar; no hacerlo (borra teclas.log). Compara Claude en /entrega.
 
 KATA k05 — Objetos de texto (cap. 7) — [ ] pendiente

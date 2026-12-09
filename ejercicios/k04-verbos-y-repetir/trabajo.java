@@ -3,22 +3,22 @@ import java.util.List;
 
 public class Inventario {
 
-    static final int max_stock = 100;
-    static final int min_stock = 5;
+    static final int MAX_STOCK = 100;
+    static final int MIN_STOCK = 5;
 
-    private int cant;
+    private int cantidad;
     private List<String> productos = new ArrayList<>();
 
-    public Inventario(int cant) {
-        this.cant = cant;
+    public Inventario(int cantidad) {
+        this.cantidad = cantidad;
     }
 
     public void sumar(int n) {
-        cant = cant + n;
+        cantidad = cantidad + n;
     }
 
     public int getCantidad() {
-        return cant;
+        return cantidad;
     }
 
     public void cargar() {
