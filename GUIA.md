@@ -393,7 +393,7 @@ SESIÓN #41 — 2026-12-09 — Ir a definición/referencias, ayuda y símbolos (
 - PRÓXIMO PASO: cap. 11 desde la sección que sigue a la 11.5.
 
 SESIÓN #42 — 2026-12-09 — Contexto y marcas (cap. 11: 11.6 a 11.8, CAP. 11 CERRADO)
-- Extra `ui.treesitter-context`: fija arriba la clase y la firma del método donde está el cursor; `Space ut` lo apaga. NOTA DEL PROFE: NO está activado en tu config (opcional, segundo nivel).
+- Extra `ui.treesitter-context`: fija arriba la clase y la firma del método donde está el cursor; `Space ut` lo apaga. NOTA DEL PROFE: activado por el usuario el mismo día (dotfiles e447bf6).
 - Marcas: `ma` pone la marca `a` (local, por archivo); `mA` mayúscula = global, salta desde cualquier archivo con `'A`. `'a` va a la línea; `` `a `` a la columna exacta. 80%.
 - `'` solo abre el menú de marcas (which-key); `Space sm` las busca en un picker. Se borran con `:delm a` (`:delm!` = todas las minúsculas).
 - Marcas del sistema: `'.` último cambio, `'<` / `'>` principio y fin de la última selección (por eso `:'<,'>`). Las marcas sirven como rango: `:'a,'bw archivo`.
