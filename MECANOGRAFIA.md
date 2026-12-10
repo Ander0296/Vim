@@ -132,3 +132,10 @@ Con ]e salto al error, Space cd lo leo y ]q paso al siguiente archivo.
 
 s40 — acciones de código y formateo:
 Con Space ca importo la clase; Space cf formatea y :w también lo hace.
+
+s41 — definición, referencias y símbolos:
+Con gd salto a la definición, Ctrl-o vuelvo y gr lista las referencias.
+Con K leo el Javadoc; con Space ss y meth veo solo métodos.
+
+s42 — marcas:
+Con mA marco el método, salto a otro archivo y vuelvo con 'A.

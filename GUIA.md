@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 10 CERRADO (hasta la 10.9); la próxima tanda es el cap. 11 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
-- Última tanda: Sesión #40 (2026-12-09, en la sesión de Claude vim-s25)
-- PRÓXIMA SESIÓN: `/rename vim-s26`
+- Último punto estudiado: cap. 11 CERRADO (hasta la 11.8); la próxima tanda es el cap. 12 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-11) se crea al cerrar k06.
+- Última tanda: Sesión #42 (2026-12-09, en la sesión de Claude vim-s26)
+- PRÓXIMA SESIÓN: `/rename vim-s27`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -126,6 +126,17 @@ Prácticas: ver EJERCICIOS.md.
 | source action | acción de fuente | Acción sobre el archivo entero: organizar imports, generar métodos (Space cA) |
 | formatter | formateador | Herramienta que acomoda la forma del código sin cambiar lo que hace |
 | format on save | formatear al guardar | Cada :w reacomoda el archivo; se apaga con Space uf |
+| go to definition | ir a la definición | Saltar a donde se define lo que está bajo el cursor (gd) |
+| references | referencias | Todos los lugares donde se usa un símbolo (gr) |
+| call site | lugar de la llamada | La línea donde se llama a una función o método |
+| hover | ayuda flotante | Firma y documentación de lo que está bajo el cursor (K) |
+| symbol | símbolo | Algo con nombre en el código: clase, método, campo... |
+| workspace symbols | símbolos del proyecto | Buscar símbolos en todo el proyecto, no solo el archivo (Space sS) |
+| symbols outline | esquema de símbolos | Árbol con la estructura del archivo (Space cs) |
+| context (treesitter-context) | contexto | Líneas fijas arriba con la clase y el método donde estás |
+| mark | marca | Señalador de una línea: `ma` la pone, `'a` salta |
+| global mark | marca global | Marca con mayúscula, accesible desde cualquier archivo |
+| gutter / sign column | margen / columna de signos | Columna izquierda donde aparecen marcas, errores y cambios de git |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -370,6 +381,26 @@ SESIÓN #40 — 2026-12-09 — Acciones de código, linting y formateo (cap. 10:
 - LSP sin extra: Mason + `opts.servers = { nombre = {} }` en nvim-lspconfig (`filetypes` para ampliar). Java no lo necesita. Contexto.
 - Ejercicios de la tanda: ninguno del material. PRÁCTICAS CREADAS: ninguna (j01 propuesta).
 - PRÓXIMO PASO: cap. 11 desde el principio.
+
+SESIÓN #41 — 2026-12-09 — Ir a definición/referencias, ayuda y símbolos (cap. 11: intro a 11.5)
+- `gd` salta a la definición (en Java, también al código del JDK); `Ctrl-o` vuelve, `Ctrl-i` avanza. Primos: `gI` implementación, `gy` tipo, `gD` declaración. 80%.
+- `gr` = referencias en un picker; `Alt-t` (o `Ctrl-q`) las vuelca a Trouble (o a la Quick Fix) para recorrerlas una por una; `Tab` elige cuáles. `Space sR` retoma el último picker. 80%.
+- `K` = hover: firma + Javadoc; `K K` entra a la ventanita (sale con `q`); en Insert `Ctrl-k` = ayuda de firma.
+- `Space ss` = símbolos del archivo, `Space sS` = del proyecto (jdtls lo soporta bien, incluye el JDK). NOTA DEL PROFE: en Java el truco del libro "function" es `meth` (el tipo se llama Method); `meth total` filtra por los dos términos.
+- `Space cs` = esquema de símbolos en Trouble (barra derecha, se pliega con `zc/zo/zM/zR`); se llega rápido con flash (`s` + letras).
+- Figuras 48-49 no copiadas: cubierto igual (solo muestran el picker y la barra de Trouble).
+- Ejercicios de la tanda: ejercicio corto en el chat sobre java-lab (gd, K, gr + Alt-t, Space ss). PRÁCTICAS CREADAS: ninguna.
+- PRÓXIMO PASO: cap. 11 desde la sección que sigue a la 11.5.
+
+SESIÓN #42 — 2026-12-09 — Contexto y marcas (cap. 11: 11.6 a 11.8, CAP. 11 CERRADO)
+- Extra `ui.treesitter-context`: fija arriba la clase y la firma del método donde está el cursor; `Space ut` lo apaga. NOTA DEL PROFE: NO está activado en tu config (opcional, segundo nivel).
+- Marcas: `ma` pone la marca `a` (local, por archivo); `mA` mayúscula = global, salta desde cualquier archivo con `'A`. `'a` va a la línea; `` `a `` a la columna exacta. 80%.
+- `'` solo abre el menú de marcas (which-key); `Space sm` las busca en un picker. Se borran con `:delm a` (`:delm!` = todas las minúsculas).
+- Marcas del sistema: `'.` último cambio, `'<` / `'>` principio y fin de la última selección (por eso `:'<,'>`). Las marcas sirven como rango: `:'a,'bw archivo`.
+- Las numeradas (0-9) son de los últimos cierres de nvim: poco útiles; mejor `Space qs`.
+- Figuras 50-52 no copiadas: cubierto igual (las describe el texto).
+- Ejercicios de la tanda: ejercicio corto de marcas en el chat (java-lab). PRÁCTICAS CREADAS: ninguna (j01 se amplía con el cap. 11, se crea al cerrar k06).
+- PRÓXIMO PASO: cap. 12 desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
