@@ -129,3 +129,6 @@ Si jdtls falla, miro Space cl y después corro :lsp restart.
 
 s39 — diagnósticos y Quick Fix:
 Con ]e salto al error, Space cd lo leo y ]q paso al siguiente archivo.
+
+s40 — acciones de código y formateo:
+Con Space ca importo la clase; Space cf formatea y :w también lo hace.

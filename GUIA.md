@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 10 hasta la 10.4.2 incluida (Trouble y Quick Fix desde pickers); la próxima tanda sigue desde ahí. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
-- Última tanda: Sesión #39 (2026-12-09, en la sesión de Claude vim-s24)
-- PRÓXIMA SESIÓN: `/rename vim-s25`
+- Último punto estudiado: cap. 10 CERRADO (hasta la 10.9); la próxima tanda es el cap. 11 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
+- Última tanda: Sesión #40 (2026-12-09, en la sesión de Claude vim-s25)
+- PRÓXIMA SESIÓN: `/rename vim-s26`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -122,6 +122,10 @@ Prácticas: ver EJERCICIOS.md.
 | diagnostic | diagnóstico | Aviso del LSP sobre un problema del código (hint, warning o error) |
 | quick fix list | lista de arreglo rápido | Lista de lugares (archivo + línea) que se recorre con ]q / [q |
 | severity | gravedad | Qué tan grave es un diagnóstico: hint < info < warning < error |
+| code action | acción de código | Corrección o transformación que ofrece el LSP en el cursor (Space ca) |
+| source action | acción de fuente | Acción sobre el archivo entero: organizar imports, generar métodos (Space cA) |
+| formatter | formateador | Herramienta que acomoda la forma del código sin cambiar lo que hace |
+| format on save | formatear al guardar | Cada :w reacomoda el archivo; se apaga con Space uf |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -355,6 +359,17 @@ SESIÓN #39 — 2026-12-09 — Diagnósticos, Trouble y Quick Fix (cap. 10: 10.4
 - `[t`/`]t` = saltar entre `TODO:`; `Space xt`/`xT` = TODOs en Trouble. Location List (`Space xl`) = contexto.
 - Desde un picker: `Tab` marca, `Ctrl-q` → Quick Fix, `Alt-t` → Trouble (snacks, verificado). 80% con grep y referencias.
 - Figuras 45-47 no pegadas: cubiertas igual. PRÓXIMO PASO: cap. 10 desde lo que sigue a la 10.4.2.
+
+SESIÓN #40 — 2026-12-09 — Acciones de código, linting y formateo (cap. 10: 10.5 a 10.9, CAP. 10 CERRADO)
+- Acción de código = arreglo que ofrece el LSP en el cursor: `]d` al error → `Space ca` → elegir → Enter. También en Visual. 80%.
+- Java (jdtls): importar clase, quitar import, crear variable/campo, generar getters/constructor/toString. `Space cA` = acciones del archivo entero.
+- NOTA DEL PROFE: extra java (verificado): `Space co` organiza imports; `Space cxv`/`cxc`/`cxm` extraen variable/constante/método.
+- Linting = nvim-lint; sus avisos son diagnósticos como los del LSP. En tu config no hay linter para Java: todo viene de jdtls. 20%.
+- Formateo = conform.nvim. Sin formateador de Java → `lsp_format = "fallback"`: formatea jdtls. Formatear al guardar ACTIVO; `Space cf` a mano; `Space uf` lo apaga (todos) y `Space uF` (solo este archivo). 80%.
+- Dudas: preguntas bien, salvo confundir `Space cF` (formatea código incrustado) con apagar el formateo (`Space uf`/`uF`): corregido.
+- LSP sin extra: Mason + `opts.servers = { nombre = {} }` en nvim-lspconfig (`filetypes` para ampliar). Java no lo necesita. Contexto.
+- Ejercicios de la tanda: ninguno del material. PRÁCTICAS CREADAS: ninguna (j01 propuesta).
+- PRÓXIMO PASO: cap. 11 desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
