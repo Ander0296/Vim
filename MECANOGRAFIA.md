@@ -139,3 +139,9 @@ Con K leo el Javadoc; con Space ss y meth veo solo métodos.
 
 s42 — marcas:
 Con mA marco el método, salto a otro archivo y vuelvo con 'A.
+
+s43 — buscar:
+Con /producto\C busco solo la variable; n baja, N sube y Esc apaga.
+
+s44 — buscar en el proyecto:
+Con Space / busco en todo el proyecto; Alt-t manda todo a Trouble.

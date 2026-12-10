@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 11 CERRADO (hasta la 11.8); la próxima tanda es el cap. 12 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-11) se crea al cerrar k06.
-- Última tanda: Sesión #42 (2026-12-09, en la sesión de Claude vim-s26)
-- PRÓXIMA SESIÓN: `/rename vim-s27`
+- Último punto estudiado: cap. 12 CERRADO (búsqueda en archivo y proyecto); la próxima tanda es el cap. 13 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
+- Última tanda: Sesión #44 (2026-12-10, en la sesión de Claude vim-s27)
+- PRÓXIMA SESIÓN: `/rename vim-s28`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -137,6 +137,13 @@ Prácticas: ver EJERCICIOS.md.
 | mark | marca | Señalador de una línea: `ma` la pone, `'a` salta |
 | global mark | marca global | Marca con mayúscula, accesible desde cualquier archivo |
 | gutter / sign column | margen / columna de signos | Columna izquierda donde aparecen marcas, errores y cambios de git |
+| regular expression (regex) | expresión regular | Un molde de texto con comodines (`.` = cualquier carácter) |
+| match | coincidencia | Cada lugar del texto que encaja con lo buscado |
+| wrap (search) | dar la vuelta | Al llegar al final, la búsqueda sigue desde arriba |
+| very nomagic (`\V`) | nada mágico | Todo lo que sigue se busca literal, sin comodines |
+| grep / live grep | buscar texto con regex / en vivo | Viene de `g/re/p`; "live" = resultados mientras escribís |
+| ripgrep (`rg`) | — | El buscador rápido que usa `Space /`; regex estilo Java, no Vim |
+| codebase | código del proyecto | Todos los archivos de código de un proyecto |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -401,6 +408,26 @@ SESIÓN #42 — 2026-12-09 — Contexto y marcas (cap. 11: 11.6 a 11.8, CAP. 11 
 - Figuras 50-52 no copiadas: cubierto igual (las describe el texto).
 - Ejercicios de la tanda: ejercicio corto de marcas en el chat (java-lab). PRÁCTICAS CREADAS: ninguna (j01 se amplía con el cap. 11, se crea al cerrar k06).
 - PRÓXIMO PASO: cap. 12 desde el principio.
+
+SESIÓN #43 — 2026-12-10 — Buscar en el archivo, mayúsculas y regex (cap. 12: intro a 12.3)
+- `/` busca en TODO el archivo (flash `s` solo ve la pantalla); Enter salta al primer resultado después del cursor; `?` busca hacia atrás. 80%.
+- `n` siempre baja y `N` siempre sube (LazyVim; Vim puro repetía la dirección de `?`). Aceptan conteo (`3n`); `Esc` apaga el resaltado. `/` es un movimiento: `d/return`.
+- Smartcase (verificado: `ignorecase` + `smartcase`): todo minúscula ignora mayúsculas; con alguna mayúscula las distingue. `\C` fuerza distinguir, `\c` fuerza ignorar.
+- Regex de Vim: `.` cualquier carácter (`\.` punto literal), `*` cero o más, `\+` uno o más, `\=` opcional, `\S` no-espacio. Más barras que en Java/PCRE. `\V` = todo literal.
+- NOTA DEL PROFE: errata del libro en 12.2: dice que `\C` pasa a "ignorar mayúsculas"; es al revés, las distingue.
+- Figura 53 no copiada: cubierto igual (la describe el texto).
+- PRÁCTICAS CREADAS: ninguna (el cap. 12 sigue).
+- PRÓXIMO PASO: cap. 12 desde la 12.4.
+
+SESIÓN #44 — 2026-12-10 — Buscar en el proyecto (cap. 12: 12.4 y 12.5, CAP. 12 CERRADO)
+- `Space /` = live grep en la raíz del proyecto: picker con resultados a la izquierda y vista previa a la derecha; busca mientras escribís. 80%.
+- Usa ripgrep (`rg`, 15.2 instalado). Su regex es la "normal" (Java/PCRE), NO la de Vim: `+` y `?` sin barra. Smartcase igual (`--smart-case`, verificado).
+- En live grep el espacio es literal (no filtra por partes); `Alt-s` etiqueta resultados, `Alt-t` → Trouble y `Ctrl-q` → Quick Fix, recorrer con `]q` / `[q`.
+- NOTA DEL PROFE: `Space sw` busca en el proyecto la palabra bajo el cursor (o la selección); `Space sG` busca en el cwd. Verificado en la config.
+- `Space /` busca TEXTO (comentarios, strings); `gr` busca usos REALES de un símbolo (LSP). Cada uno para lo suyo.
+- Figura 54 no copiada: cubierto igual.
+- PRÁCTICAS CREADAS: ninguna; la búsqueda entra en la j01 (caps. 10-12), que se crea al cerrar k06 (tope de deuda).
+- PRÓXIMO PASO: cap. 13 (reemplazar) desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
