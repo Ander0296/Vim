@@ -145,3 +145,6 @@ Con /producto\C busco solo la variable; n baja, N sube y Esc apaga.
 
 s44 — buscar en el proyecto:
 Con Space / busco en todo el proyecto; Alt-t manda todo a Trouble.
+
+s45 — reemplazar:
+Con g/ busco ba(r|z|n) y reemplazo por foo$1; Enter aplica el cambio.

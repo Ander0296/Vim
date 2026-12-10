@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 12 CERRADO (búsqueda en archivo y proyecto); la próxima tanda es el cap. 13 desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
-- Última tanda: Sesión #44 (2026-12-10, en la sesión de Claude vim-s27)
-- PRÓXIMA SESIÓN: `/rename vim-s28`
+- Último punto estudiado: cap. 13 hasta la 13.1 incluida (rip-substitute); la próxima tanda sigue con `:s`. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
+- Última tanda: Sesión #45 (2026-12-10, en la sesión de Claude vim-s28)
+- PRÓXIMA SESIÓN: `/rename vim-s29`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -428,6 +428,16 @@ SESIÓN #44 — 2026-12-10 — Buscar en el proyecto (cap. 12: 12.4 y 12.5, CAP.
 - Figura 54 no copiada: cubierto igual.
 - PRÁCTICAS CREADAS: ninguna; la búsqueda entra en la j01 (caps. 10-12), que se crea al cerrar k06 (tope de deuda).
 - PRÓXIMO PASO: cap. 13 (reemplazar) desde el principio.
+
+SESIÓN #45 — 2026-12-10 — rip-substitute (cap. 13: intro y 13.1)
+- El cap. 13 arranca con rip-substitute: un diálogo de buscar y reemplazar "como el de cualquier editor", en `g/`. Segundo nivel: el 80% del capítulo es `:s`.
+- NOTA DEL PROFE: NO está instalado (no es un Extra). Para tenerlo hay que crear a mano `lua/plugins/rip-substitute.lua` con el Listado 31.
+- Dos campos (Search/Replace) que se recorren con `j`/`k` en modo Normal; `Enter` (Normal) o `Ctrl-Enter` (Insert) aplica; `R` abre la regex en regex101; flechas = historial.
+- Usa la regex de ripgrep (la "normal"), no la de Vim. Grupos con paréntesis, reusados con `$1`, `$2` (ej.: `ba(r|z|n)` → `foo$1`). El libro dice "brace" (llave): es paréntesis.
+- Alcance según la selección: nada = palabra bajo el cursor, archivo entero; `V` = solo esas líneas; `v` = lo seleccionado se vuelve la búsqueda.
+- NOTA DEL PROFE: el reemplazo en todo el proyecto ya viene en LazyVim: grug-far, `Space sr` (verificado).
+- Figuras 55-56 no copiadas: cubierto igual (la 56 reconstruida en la traducción).
+- PRÓXIMO PASO: cap. 13, desde la sección que sigue a la 13.1 (`:s`).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
