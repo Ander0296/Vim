@@ -1,28 +1,28 @@
 public class Inventario {
-String nombre;
-int stock;
-double precio;
-boolean activo;
+    private String nombre;
+    private int stock;
+    private double precio;
+    private boolean activo;
 
     void cargar() {
         LOG.info("entrada");
         stock = 10;
-        // TODO borrar
+        guardar();
     }
 
     void vender(int n) {
-        // TODO borrar
+        LOG.info("entrada");
+        validar(n);
         stock -= n;
-        // TODO borrar
+        guardar();
     }
 
     void reponer(int n) {
-        // TODO borrar
+        LOG.info("entrada");
         if (n > 0) {
+            validar(n);
             stock += n;
         }
-        // TODO borrar
+        guardar();
     }
 }
-validar(n);
-guardar();

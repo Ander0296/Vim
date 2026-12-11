@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 13 hasta la 13.2.3 (`:s`: rangos, flags, atajos), cortada en "your guess would be correct!"; la próxima tanda sigue desde ahí. Pendiente: leer la traducción de la #46 y contestar sus 2 preguntas (Tanda actual.md sin vaciar). java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
+- Último punto estudiado: cap. 13 hasta la 13.2.3 (`:s`: rangos, flags, atajos), cortada en "your guess would be correct!"; la próxima tanda sigue desde ahí. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
 - Última tanda: Sesión #46 (2026-12-10, en la sesión de Claude vim-s29)
-- PRÓXIMA SESIÓN: `/rename vim-s30`
+- PRÓXIMA SESIÓN: `/rename vim-s31`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k06, k07 — esta línea lista SOLO lo
+- Prácticas pendientes: k07 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía

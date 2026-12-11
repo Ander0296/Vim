@@ -35,9 +35,6 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-KATA k06 — Registros y modo visual (cap. 8) — [ ] pendiente
-Arranque: ejercicios/k06-registros/ | Si te trabás: Sesiones #32-#34 de GUIA.md
-
 KATA k07 — Buffers y ventanas (cap. 9) — [ ] pendiente
 Arranque: ejercicios/k07-ventanas/ | Si te trabás: Sesiones #35-#37 de GUIA.md
 

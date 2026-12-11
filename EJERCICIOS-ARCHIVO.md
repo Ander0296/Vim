@@ -19,3 +19,7 @@ Mal: la `j` quedó fuera de la macro (5 `j@f` a mano en vez de `5@f`); `.` tras 
 KATA k05 — objetos de texto: ci", dao, daf, flash como movimiento (cap. 7) — [x] completada (2026-12-09)
 Arranque: ejercicios/k05-objetos-de-texto/ | Bien: 5/5, diff limpio (solo sobra una línea en blanco, permitida); `ci"`, `dao` (el if) y `daf` (el método), con flash para llegar.
 Mejorable: el parámetro y el return se hicieron con `d`/`c` + flash (`s`), que dependen de la etiqueta; más gramatical: `daa` (argumento con su coma) y `ct;`. Sin repaso.
+
+KATA k06 — registros y modo visual: Ctrl-v I, "a/"b, ]p/[p (cap. 8) — [x] completada (2026-12-11)
+Arranque: ejercicios/k06-registros/ | Bien: 4/4, diff limpio; `Ctrl-v`+`I` para los `private`, `:g/TODO borrar/d`, borró antes de copiar (no pisó el unnamed), `"add`/`"bdd` + `"a]p`/`"b]p`/`[p` con sangría justa.
+Mejorable: la parte 2 necesitó las ubicaciones exactas (el enunciado no las daba: falla del profe). Repetir un pegado se puede con `.` en vez de `"b]p` de nuevo. Sin repaso.
