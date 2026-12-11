@@ -152,3 +152,11 @@ Con g/ busco ba(r|z|n) y reemplazo por foo$1; Enter aplica el cambio.
 s46 — sustituir con :s:
 Con :%s/viejo/nuevo/g reemplazo en todo el archivo; sin g, solo el primero.
 Selecciono con V, aprieto : y Vim escribe '<,'> por mí.
+
+s47 — grug-far y cases:
+Con Space sr reemplazo en todo el proyecto; antes hago commit por las dudas.
+En Java uso camelCase para variables, PascalCase para clases y FIZZ_BUZZ para constantes.
+
+s48 — :g y :norm:
+Con :g/println/d borro los prints; con :v/import/d, todo lo que no importa.
+Selecciono con V y escribo :'<,'>norm! A; para cerrar cada línea.

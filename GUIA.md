@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 13 hasta la 13.2.3 (`:s`: rangos, flags, atajos), cortada en "your guess would be correct!"; la próxima tanda sigue desde ahí. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #46 (2026-12-10, en la sesión de Claude vim-s29)
-- PRÓXIMA SESIÓN: `/rename vim-s31`
+- Último punto estudiado: cap. 13 CERRADO (hasta la 13.10); la próxima tanda arranca en el cap. 14 desde el principio. Kata del cap. 13 sin crear todavía. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
+- Última tanda: Sesión #48 (2026-12-11, en la sesión de Claude vim-s31)
+- PRÓXIMA SESIÓN: `/rename vim-s32`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -453,6 +453,27 @@ SESIÓN #46 — 2026-12-10 — `:s`: rangos, flags y atajos (cap. 13: 13.2 a 13.
 - Separador alternativo para rutas: `:s+/a/b/+/c/d/+`. El libro mezcla `:s` y `%s` en ese ejemplo (no son equivalentes).
 - Figuras 57-64 no copiadas: cubierto igual (63 y 64 reconstruidas en la traducción). La tanda terminó en "your guess would be correct!" (13.2.3).
 - PRÓXIMO PASO: cap. 13, desde lo que sigue a "your guess would be correct!" en la 13.2.3 (o la sección siguiente).
+
+SESIÓN #47 — 2026-12-11 — grug-far y text-case (cap. 13: 13.3 a 13.4.1)
+- Grug-far (`Space sr`) = buscar y reemplazar en todo el proyecto, ya viene en LazyVim. Interfaz sobre ripgrep: regex `(...)`/`$1`, campo Files Filter con globs. 80%.
+- Commit ANTES de usarlo: `u` deshace archivo por archivo, no todo de una.
+- `\` = localleader (atajos que valen solo en ese buffer). Verificado: `\r` reemplazar · `\s` sincronizar ediciones hechas en la vista previa · `\t` historial · `\q` a quickfix · `Enter` ir al archivo · `g?` ayuda. `dd` en la vista previa excluye esa coincidencia SOLO para `\s`: `\r` re-busca y reemplaza todo (verificado en el README de grug-far).
+- NOTA DEL PROFE: LazyVim pre-llena Files Filter con la extensión del archivo actual (`*.java`): borrarlo para buscar en todo.
+- text-case.nvim: cambiar la "forma" de una palabra (`ga` + case; `gao` + movimiento) y `:Subs/foo_bar/fizz_buzz` que respeta FooBar/fooBar/FOO_BAR. NO instalado (Listado 33 a mano). Segundo nivel.
+- Vocabulario de cases: snake_case, camelCase (variables/métodos Java), PascalCase (clases), CONSTANT_CASE (constantes), kebab-case. Nativo: `~`, `gU`/`gu` + movimiento.
+- Figuras 65-67 no copiadas: cubierto igual. Sin hueco entre 13.2.3 y 13.3 (verificado en la web).
+- PRÓXIMO PASO: cap. 13, desde la 13.5 (Multiple Cursor Mode).
+- DECISIÓN (2026-12-11): text-case NO se instala ni se estudia (contexto). Corrección: `\r` de grug-far ignora la vista previa; `dd`/ediciones solo valen con `\s`.
+
+SESIÓN #48 — 2026-12-11 — `:norm`, `q:` y `:g` (cap. 13: 13.5 a 13.10). CAPÍTULO 13 CERRADO
+- NOTA DEL PROFE: el multicursor (`Q`, `1Q`, `q=`, `Ctrl-l`, `gQ`) es de NVIM 0.13; en tu 0.12.6 NO existe. `Q` repite la última macro y `gQ` entra al modo Ex (salir con `:vi`). NO aplicar el keymap de `Ctrl-l` del libro. Contexto.
+- Rango delante de casi cualquier comando ex: `:'<,'>w archivo` guarda solo esas líneas (`>> archivo` agrega).
+- `:norm` = teclas de modo Normal en cada línea del rango, con el cursor al principio de cada una: `:'<,'>norm A;`. Dentro, Esc se escribe `Ctrl-v Esc` (se ve `^[`); el último no hace falta. NOTA DEL PROFE: `:norm!` ignora tus atajos (en LazyVim `s` es flash). Error → `u` deshace todo y `:<Up>` lo trae de vuelta.
+- `q:` (o `Ctrl-f` desde `:`) = historial de comandos editable con todo Vim; `Enter` ejecuta la línea; se cierra con `Ctrl-c` o `:q`. `q/` = historial de búsquedas. NOTA DEL PROFE: `Space wq` no existe en LazyVim. Segundo nivel.
+- Macro + rango: `:'<,'>norm @q`; `Ctrl-r q` pega el registro en la línea de comandos.
+- `:g/patrón/comando` = en cada línea que coincide; `:g!` o `:v` = en las que NO. 80%: `:g/patrón/d`, `:v/patrón/d`. También `:g/^f/s/ba[rt]/glib` y `:g/patrón/norm A x`. Distinto de `:,/foo/s...` (rango hasta foo).
+- Figuras 68, 70 y 71 reconstruidas en la traducción (cubierto igual); la 69 no hacía falta.
+- PRÓXIMO PASO: cap. 14 desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
