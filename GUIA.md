@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 13 hasta la 13.1 incluida (rip-substitute); la próxima tanda sigue con `:s`. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
-- Última tanda: Sesión #45 (2026-12-10, en la sesión de Claude vim-s28)
-- PRÓXIMA SESIÓN: `/rename vim-s29`
+- Último punto estudiado: cap. 13 hasta la 13.2.3 (`:s`: rangos, flags, atajos), cortada en "your guess would be correct!"; la próxima tanda sigue desde ahí. Pendiente: leer la traducción de la #46 y contestar sus 2 preguntas (Tanda actual.md sin vaciar). java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Kata j01 (caps. 10-12) se crea al cerrar k06.
+- Última tanda: Sesión #46 (2026-12-10, en la sesión de Claude vim-s29)
+- PRÓXIMA SESIÓN: `/rename vim-s30`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -144,6 +144,10 @@ Prácticas: ver EJERCICIOS.md.
 | grep / live grep | buscar texto con regex / en vivo | Viene de `g/re/p`; "live" = resultados mientras escribís |
 | ripgrep (`rg`) | — | El buscador rápido que usa `Space /`; regex estilo Java, no Vim |
 | codebase | código del proyecto | Todos los archivos de código de un proyecto |
+| substitute (`:s`) | sustituir | Comando ex de buscar y reemplazar: `:s/patrón/reemplazo/flags` |
+| range | rango | Qué líneas toca un comando ex, escrito antes del comando (`%`, `'<,'>`, `3,8`) |
+| flag | bandera, opción | Letra al final de `:s` que cambia su comportamiento (`g`, `c`, `i`) |
+| capture | captura | Pedazo del patrón entre `\(` y `\)` que se reusa en el reemplazo con `\1` |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -438,6 +442,17 @@ SESIÓN #45 — 2026-12-10 — rip-substitute (cap. 13: intro y 13.1)
 - NOTA DEL PROFE: el reemplazo en todo el proyecto ya viene en LazyVim: grug-far, `Space sr` (verificado).
 - Figuras 55-56 no copiadas: cubierto igual (la 56 reconstruida en la traducción).
 - PRÓXIMO PASO: cap. 13, desde la sección que sigue a la 13.1 (`:s`).
+
+SESIÓN #46 — 2026-12-10 — `:s`: rangos, flags y atajos (cap. 13: 13.2 a 13.2.3)
+- `:s/patrón/reemplazo/` sin más = SOLO la línea del cursor y SOLO la primera aparición. La fórmula de todos los días: `:%s/viejo/nuevo/g`. 80%.
+- Rango (entre `:` y `s`): nada = línea actual · `%` = todo el archivo · `'<,'>` = selección visual (lo escribe Vim al apretar `:`) · `3,8` inclusivo · `,/patrón/` hasta la línea que coincida · marcas `'a`. Extra del profe: `.,$` y `.,+3`.
+- Flags al final: `g` = todas por línea · `c` = confirmar (`y`/`n`/`a`/`q`/`l`) · `i`/`I` = forzar ignorar o respetar mayúsculas.
+- NOTA DEL PROFE: verificado que LazyVim tiene `inccommand = "nosplit"` (vista previa en vivo), `ignorecase` Y `smartcase`: patrón con mayúscula = distingue; casi nunca hace falta `i`.
+- Atajos: patrón vacío `:s//nuevo/` reusa la última búsqueda (combo `*` → `:%s//nuevo/g`); `:s` solo repite (sin rango ni flags): `:%sg`. NOTA DEL PROFE: `&` (línea) y `g&` (todo el archivo, mismos flags) en Normal.
+- Reemplazo: `\0` (o `&`) = todo lo que coincidió; `\(...\)` + `\1` = un pedazo. En ripgrep (rip-substitute, grug-far) es `(...)` + `$1`.
+- Separador alternativo para rutas: `:s+/a/b/+/c/d/+`. El libro mezcla `:s` y `%s` en ese ejemplo (no son equivalentes).
+- Figuras 57-64 no copiadas: cubierto igual (63 y 64 reconstruidas en la traducción). La tanda terminó en "your guess would be correct!" (13.2.3).
+- PRÓXIMO PASO: cap. 13, desde lo que sigue a "your guess would be correct!" en la 13.2.3 (o la sección siguiente).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

@@ -148,3 +148,7 @@ Con Space / busco en todo el proyecto; Alt-t manda todo a Trouble.
 
 s45 — reemplazar:
 Con g/ busco ba(r|z|n) y reemplazo por foo$1; Enter aplica el cambio.
+
+s46 — sustituir con :s:
+Con :%s/viejo/nuevo/g reemplazo en todo el archivo; sin g, solo el primero.
+Selecciono con V, aprieto : y Vim escribe '<,'> por mí.

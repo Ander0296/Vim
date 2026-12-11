@@ -43,4 +43,4 @@ estás dejando que otro encuentre tus errores por vos.
 
 ## Índice
 
-- (vacío — Claude agrega una línea acá cada vez que crea un checklist)
+- [sustituir.md](sustituir.md) — antes de apretar Enter en un `:s`: rango, `g`, mayúsculas, confirmación
