@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 13 CERRADO (hasta la 13.10); la próxima tanda arranca en el cap. 14 desde el principio. Kata del cap. 13 sin crear todavía. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #48 (2026-12-11, en la sesión de Claude vim-s31)
-- PRÓXIMA SESIÓN: `/rename vim-s32`
+- Último punto estudiado: cap. 14 hasta la 14.10 incluida; la próxima tanda arranca en la 14.11 (Snippets) y cierra el capítulo. Kata del cap. 13 sin crear todavía. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
+- Última tanda: Sesión #50 (2026-12-11, en la sesión de Claude vim-s32)
+- PRÓXIMA SESIÓN: `/rename vim-s33`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -148,6 +148,11 @@ Prácticas: ver EJERCICIOS.md.
 | range | rango | Qué líneas toca un comando ex, escrito antes del comando (`%`, `'<,'>`, `3,8`) |
 | flag | bandera, opción | Letra al final de `:s` que cambia su comportamiento (`g`, `c`, `i`) |
 | capture | captura | Pedazo del patrón entre `\(` y `\)` que se reusa en el reemplazo con `\1` |
+| toggle | alternar, interruptor | La misma tecla prende y apaga (`gc` comenta y descomenta) |
+| indent / dedent | aumentar / reducir la sangría | `>>` y `<<`; en Insert, `Ctrl-t` y `Ctrl-d` |
+| reflow | reacomodar texto | Volver a cortar las líneas a un ancho fijo (`gw`) |
+| STDIN / STDOUT | entrada / salida estándar | Por dónde un programa recibe texto y por dónde lo devuelve |
+| no-op | operación nula | Algo que no cambia nada (`gccgcc`) |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -157,95 +162,7 @@ archivo supere ~500 líneas, Claude mueve las sesiones viejas a
 GUIA-ARCHIVO.md — ver la regla en CLAUDE.md.)
 ============================================================
 
-(Sesiones #01-#16, caps. 1-3: movidas a GUIA-ARCHIVO.md.)
-
-SESIÓN #17 — 2026-12-03 — Selector de archivos (cap. 4, intro + 4.1 hasta el "Escape dos veces")
-- `Space Space` abre el picker de archivos de la raíz del proyecto (snacks.nvim): entrada en modo Insert, lista y vista previa.
-- Fuzzy search: las letras en orden, con huecos; smart case (una mayúscula vuelve todo sensible a mayúsculas).
-- Un espacio en la entrada agrega otro filtro (`outline comp`); las palabras pueden superponerse.
-- `Enter` abre; `Tab` marca varios; `Alt-s` = etiquetas flash; `Ctrl-d/u` lista, `Ctrl-f/b` vista previa; `Esc Esc` cierra.
-- `:cd` cambia el directorio de trabajo y `:pwd` lo muestra.
-- NOTA DEL PROFE: sin flechas, en el picker se usa `Ctrl-n`/`Ctrl-p` (o `Ctrl-j`/`Ctrl-k`). Todo lo demás está verificado en la config instalada.
-- PRÁCTICAS CREADAS: ninguna.
-- PRÓXIMO PASO: sigue el cap. 4 después del párrafo del "Escape dos veces".
-
-SESIÓN #18 — 2026-12-03 — Root contra cwd (cap. 4, 4.2 completa: 4.2.1 y 4.2.2)
-- `Space ff` = `Space Space` (Find Files, Root Dir); `Space fF` = Find Files (cwd).
-- cwd = donde estaba la terminal al abrir nvim; `:cd` lo cambia, `:pwd` lo muestra, `:lcd` lo cambia solo para una ventana (contexto).
-- Root = la "casa" del archivo actual. LazyVim la elige en orden: LSP, después `.git`, después cwd.
-- Sirve con varios proyectos: abrís un archivo de otro proyecto y `Space Space` ya busca en ese.
-- Trampa: una raíz anidada (Cypress, módulo Maven) encierra el picker → `Esc` + `Space fF`.
-- NOTA DEL PROFE: la config no tiene todavía el LSP de Java (ni el extra `lang.java` ni `jdtls`); se activa en el cap. 10. En HeadFirst (sin `.git` ni `pom.xml`), root y cwd hoy coinciden.
-- PRÁCTICAS CREADAS: ninguna.
-- PRÓXIMO PASO: cap. 4, sección 4.3.
-
-SESIÓN #19 — 2026-12-03 — Snacks Explorer (cap. 4, 4.3 completa)
-- `Space e` abre o cierra el explorador de la raíz y `Space E` el del cwd (mismo par minúscula/mayúscula que `Space ff`/`fF`). Se cierra también con `q` o `Esc`.
-- Es un picker disfrazado: `Enter`/`l` abre, `Tab` marca varios, `i` busca, `Alt-s`/`s` = flash, y anda todo lo del cap. 3 (`10j`, `Ctrl-d/u`).
-- `<BS>` (Backspace) sube un directorio en el árbol.
-- Archivos: `a` agrega (con `/` al final, carpeta), `r` renombra, `d` borra (pide confirmación), `y` + `p` copian, `m` mueve, `?` muestra la ayuda.
-- NOTA DEL PROFE: verificado en LazyVim 16.0.1. `d` manda a la papelera del sistema; `y` guarda la ruta en el registro `+`; extras: `h` pliega, `c` copia con otro nombre, `H` ocultos, `I` ignorados.
-- Nivel: segundo nivel. Para ABRIR archivos sigue mandando el picker; el explorador, para ver la estructura y crear, mover o renombrar.
-- PRÁCTICAS CREADAS: ninguna (el cap. 4 sigue).
-- PRÓXIMO PASO: cap. 4, sección 4.4.
-
-SESIÓN #20 — 2026-12-03 — Mini.files y resumen (cap. 4, 4.4 y 4.5: CAP. 4 CERRADO)
-- mini.files es un extra opcional (desactivado): se activa con `:LazyExtras`, `x` sobre `mini.files` y reiniciando nvim.
-- `Space fm` lo abre en el directorio del archivo actual y `Space fM` en el cwd; no tiene opción de raíz (se arregla en el cap. 5).
-- Columnas de Miller: `j`/`k` recorren, `l` entra a la carpeta (o abre el archivo sin cerrar el menú), `h` sale, `q` cierra.
-- Se edita como texto: `o` crea, Insert renombra, `dd` borra, `yy` + `p` copian. Nada toca el disco hasta `=` y `y`.
-- Resumen del cap. 4: tres maneras de abrir archivos (picker, explorer, mini.files). Para abrir, manda el picker.
-- NOTA DEL PROFE: en esta máquina mini.files NO está instalado (`lazyvim.json` sin extras). El extra trae `g.` (ocultos), `gc` (cambiar el cwd) y le avisa al LSP de los renombres.
-- PRÁCTICAS CREADAS: kata k03 (ejercicios/k03-archivos/).
-- PRÓXIMO PASO: cap. 5 desde el principio.
-
-SESIÓN #21 — 2026-12-03 — Categorías de plugins y Lazy Extras (cap. 5: intro, 5.1 y 5.2)
-- Plugin = complemento que agrega funciones; lazy.nvim es el gestor (la "tienda") y LazyVim, la distribución armada encima.
-- Tres categorías: preinstalados (Snacks, flash, which-key...), Lazy Extras (oficiales, se activan con una tecla) y de terceros (los configurás vos). Para Neovim son todos iguales.
-- `:LazyExtras` (o `x` en el dashboard) muestra la lista; `x` sobre una línea activa o desactiva el extra. A veces hay que reiniciar nvim.
-- Los extras activados quedan anotados en `~/.config/nvim/lazyvim.json`.
-- NOTA DEL PROFE: el libro dice que instales todos los recomendados. Mejor activar cada uno cuando el libro llega a él (`yanky` cambia el pegado, `copilot` no hace falta) y `lang.java` en el cap. 10.
-- Nivel: segundo nivel (base para entender la config; se domina en F3).
-- PRÁCTICAS CREADAS: ninguna (el cap. 5 sigue).
-- PRÓXIMO PASO: cap. 5, sección 5.3.
-
-SESIÓN #22 — 2026-12-03 — Desactivar un plugin incorporado (cap. 5: 5.3)
-- La config vive en `~/.config/nvim`. Se abre con `Space fc` (Find Config File) o con `c` en el dashboard.
-- `init.lua` solo hace `require("config.lazy")`: no se toca. Lo tuyo va en archivos sueltos de `lua/plugins/`, que se cargan todos sin importar el nombre.
-- Desactivar un plugin: `{ "dueño/repo", enabled = false }` dentro de la tabla que devuelve el archivo.
-- Apagar UNA función de Snacks sin apagar Snacks: `opts = { explorer = { enabled = false } }`. Soltar un atajo: `keys = { { "<leader>e", false } }`.
-- Sin `return` al principio, el archivo no entrega nada y el cambio no hace efecto, sin error.
-- NOTA DEL PROFE: el `mini-files.lua` del usuario ya suelta `Space e/E` de Snacks, pero no apaga el explorer (sigue en `Space fe/fE`). `example.lua` está apagado con `if true then return {} end`.
-- Nivel: segundo nivel. PRÁCTICAS CREADAS: ninguna (el cap. 5 sigue).
-- PRÓXIMO PASO: cap. 5, sección 5.4.
-
-SESIÓN #23 — 2026-12-03 — Dónde se definen los atajos (cap. 5: 5.4, primera parte)
-- Tres lugares para atajos: `lua/config/keymaps.lua` (núcleo de Neovim/LazyVim), `keys` de la spec de un plugin (atajos globales para abrirlo) y `opts` del plugin (atajos que solo valen con el plugin abierto).
-- Cada entrada de `keys`: tecla, `function() ... end` con lo que hace, y `desc` (lo que muestra which-key).
-- `keys` se FUSIONA con los atajos del extra: suma lo nuevo y pisa solo lo repetido. No hay que copiar la config entera.
-- Tabla de Lua: el primer elemento sin nombre (`"nvim-mini/mini.files"`) es posicional; `keys = {...}` es un campo con nombre.
-- Costumbre del autor: prefijo `extend-` en los archivos que modifican defaults de LazyVim.
-- NOTA DEL PROFE: el `mini-files.lua` del usuario ya es su versión del Listado 14, con otro reparto: `Space e` = raíz, `Space E` = cwd, `Space fm` = archivo actual (el del extra), y además cierra si ya está abierto.
-- PRÁCTICAS CREADAS: ninguna. PRÓXIMO PASO: resto de la 5.4 (atajos por `opts`).
-
-SESIÓN #24 — 2026-12-03 — Entrada de keys y opts de un plugin (cap. 5: 5.4.1 y 5.4.2)
-- Entrada de `keys`: tecla y callback (posicionales) + `desc` (con nombre, lo muestra which-key).
-- `<leader>` = prefijo configurable de los atajos propios; en LazyVim es `Space`. Teclas especiales entre `< >`. En `<leader>fm`, la `f` es el submenú file/find y la `m` la letra.
-- Callback = `function() ... end` anónima: se ejecuta cada vez que apretás la tecla, no al cargar la config.
-- `opts` también se fusiona con el de LazyVim, campo por campo. Para saber qué opciones hay: `:help nombre-del-plugin` + la config por defecto de LazyVim.
-- `opts.mappings` de mini.files = atajos que valen ADENTRO de mini.files (`go_in`, `go_out`); `keys` = atajos globales para abrirlo.
-- NOTA DEL PROFE: LazyVim pone `use_as_default_explorer = false`; con el Snacks explorer apagado en `disabled.lua`, conviene evaluar ponerlo en `true`. No cambiar `h`/`l` por flechas.
-- PRÁCTICAS CREADAS: ninguna. PRÓXIMO PASO: lo que sigue a la 5.4.2.
-
-SESIÓN #25 — 2026-12-03 — opts como función y plugins de terceros (cap. 5: 5.5, 5.6 y 5.7: CAP. 5 CERRADO)
-- `opts = function(_, opts) ... end`: recibe las opts ya armadas por LazyVim y las MODIFICA. Sirve cuando hay que tocar una LISTA (pasar tu lista la pisaría entera).
-- `_` = parámetro que se ignora (la spec). `table.insert(lista, 7, elem)` mete el botón en la posición 7 (después de Restore Session).
-- Plugin de terceros: archivo nuevo en `lua/plugins/` con `{ "dueño/repo", opts = {...} }` y reiniciar. Lo que el README pase a `setup()` va en `opts`.
-- `opts = {}` hace que lazy.nvim llame a `setup()` con los valores por defecto; sin opts ni config, muchos plugins no arrancan.
-- `keys` no se le pasa al plugin: lo procesa lazy.nvim. `mode = { "n", "o", "x" }` = Normal, pendiente de operador, Visual. `"<cmd>...<CR>"` = acción escrita como comando.
-- Plugins nuevos: buscar en rockerBOO/awesome-neovim (contexto).
-- NOTA DEL PROFE: en LazyVim 16, `Space qs` = Restore Session y `Space qS` = Select Session (el libro dice `qs` para elegir). nvim-spider cambia `w`/`e`/`b`: no instalarlo hasta automatizar la gramática.
-- Nivel: segundo nivel, sin kata (el cap. 5 es config, se domina en F3). PRÓXIMO PASO: cap. 6 desde el principio.
+(Sesiones #01-#25, caps. 1-5: movidas a GUIA-ARCHIVO.md.)
 
 SESIÓN #26 — 2026-12-04 — el modelo verbo + movimiento y el verbo d (cap. 6: intro, 6.1, 6.1.1 y 6.2 completa)
 - Movimiento (motion) = lleva el cursor a otro lugar (`w`, `f`, `s`, `hjkl`...). Se le antepone un conteo: `<count><motion>`.
@@ -474,6 +391,29 @@ SESIÓN #48 — 2026-12-11 — `:norm`, `q:` y `:g` (cap. 13: 13.5 a 13.10). CAP
 - `:g/patrón/comando` = en cada línea que coincide; `:g!` o `:v` = en las que NO. 80%: `:g/patrón/d`, `:v/patrón/d`. También `:g/^f/s/ba[rt]/glib` y `:g/patrón/norm A x`. Distinto de `:,/foo/s...` (rango hasta foo).
 - Figuras 68, 70 y 71 reconstruidas en la traducción (cubierto igual); la 69 no hacía falta.
 - PRÓXIMO PASO: cap. 14 desde el principio.
+
+SESIÓN #49 — 2026-12-11 — comentar, `xp` y `Ctrl-a` (cap. 14: intro a 14.4.1)
+- 80%: `gc` es un operador más: `gcc` línea, `3gcc` tres líneas, `gcap` párrafo, `V`...`gc`; `gco`/`gcO` agregan un comentario abajo/arriba. `gc5j` = 6 líneas, `5gcc` = 5.
+- `gc` alterna; una selección mixta queda con comentario doble, y otro `gc` la devuelve igual (verificado).
+- `xp` da vuelta dos letras; `dwwP` mueve una palabra. NOTA DEL PROFE: `daWwp` deja mal los espacios (probado).
+- `Ctrl-a` suma y `Ctrl-x` resta; acepta conteo y salta al próximo número de la línea. Trampa: en `b-1` el guion cuenta como signo (da `b0`).
+- En Visual, `Ctrl-a` suma lo mismo a cada línea; `g Ctrl-a` suma en escalera (lista 1 a 10: `o1.<Esc>9.V'[g<Ctrl-a>`). NOTA DEL PROFE: el libro tiene una `i` de más en esa receta y dice "decrement" por "increment".
+- `:helpgrep texto` busca dentro de la ayuda. Contexto: `g Ctrl-g` (contar palabras).
+- DECISIÓN (2026-12-11): el usuario INSTALÓ el extra `editor.dial`: `Ctrl-a` también cambia `true`/`false` y `&&`/`||` en Java.
+- Ejercicio corto (private, 100, pasos 1-2-3, comentar): completo, ruta muy buena.
+- Figura 72 no copiada: cubierto igual.
+- PRÓXIMO PASO: cap. 14, desde la 14.5 (Changing Indentation).
+
+SESIÓN #50 — 2026-12-11 — sangría, `gw`, `!` y atajos de Insert (cap. 14: 14.5 a 14.10)
+- 80%: `>`, `<` y `=` son verbos: `>>`, `>ap`, `=ap`. `2>>` = 2 líneas UN nivel. Para varios niveles: `V` y `>` repetido (NOTA DEL PROFE: LazyVim conserva la selección, gana a `v5>`).
+- `=` arregla solo la sangría; guardar pasa el formateador completo. En Java un nivel = 4 espacios (`after/ftplugin/java.lua`).
+- `gw` corta texto a lo ancho: para prosa y comentarios largos (`gww`). Sobre código Java UNE líneas (verificado): `u`.
+- `V` + `!comando` pasa la selección por un programa y la reemplaza: `!sort`, `!jq`. Comando mal escrito = el error reemplaza tu texto: `u`.
+- Insert: `Ctrl-r +` pega el portapapeles, `Ctrl-r "` lo último copiado, `Ctrl-u` borra lo escrito (dos veces: también lo anterior), `Ctrl-a` repite la última inserción (en Normal suma).
+- Contexto: ortografía (`Space us`, `]s`, `z=`; apagada en tu config, en inglés) y abreviaturas (`:iabbr`, se disparan con `Ctrl-]`).
+- NOTA DEL PROFE: el Listado 47 tiene un backtick de más; el 49 necesita `iabbr <buffer>` para valer solo en ese tipo de archivo.
+- Ejercicio corto (ordenar imports, sangría, pegar en Insert): completo; usó `Space cf` en vez de `=`.
+- PRÓXIMO PASO: cap. 14, desde la 14.11 (Snippets) hasta la 14.12 (cierra el capítulo).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

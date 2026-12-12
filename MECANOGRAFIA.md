@@ -160,3 +160,11 @@ En Java uso camelCase para variables, PascalCase para clases y FIZZ_BUZZ para co
 s48 — :g y :norm:
 Con :g/println/d borro los prints; con :v/import/d, todo lo que no importa.
 Selecciono con V y escribo :'<,'>norm! A; para cerrar cada línea.
+
+s49 — comentar y sumar:
+Comento la línea con gcc y el párrafo con gcap; otra vez y vuelve.
+Con Ctrl-a el 99 pasa a 100; con xp arreglo pirvate y queda private.
+
+s50 — sangría y filtros:
+Con >> corro la línea a la derecha; con =ap arreglo la sangría del párrafo.
+Selecciono con V, escribo !sort y las líneas quedan ordenadas; con u vuelven.
