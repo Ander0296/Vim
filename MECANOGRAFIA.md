@@ -168,3 +168,11 @@ Con Ctrl-a el 99 pasa a 100; con xp arreglo pirvate y queda private.
 s50 — sangría y filtros:
 Con >> corro la línea a la derecha; con =ap arreglo la sangría del párrafo.
 Selecciono con V, escribo !sort y las líneas quedan ordenadas; con u vuelven.
+
+s51 — snippets:
+Escribo fori, acepto con Ctrl-y y salto de campo en campo con Tab.
+Con sysout y Ctrl-y sale System.out.println(); sin escribirlo a mano.
+
+s52 — terminal y git:
+Con Space gs veo qué cambié; con Tab preparo el archivo para el commit.
+Si nvim desaparece fue Ctrl-z; escribo fg y vuelve como estaba.

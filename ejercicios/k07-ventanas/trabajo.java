@@ -6,11 +6,14 @@ package tienda;
 public class Ticket {
 
     public void imprimir() {
-        System.out.println(formatear("pera", 0.00));
-        System.out.println(formatear("queso", 0.00));
-        System.out.println(formatear("zapallo", 0.00));
-        System.out.println(formatear("facturas", 0.00));
+        System.out.println(formatear("pera", 1.45));
+        System.out.println(formatear("queso", 6.80));
+        System.out.println(formatear("zapallo", 1.35));
+        System.out.println(formatear("facturas", 4.25));
     }
 
-    // TODO: acá va el método formatear de Precios.java
+    public static String formatear(String nombre, double precio) {
+        String linea = String.format("%-10s $%6.2f", nombre, precio);
+        return linea.toUpperCase();
+    }
 }

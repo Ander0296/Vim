@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 14 hasta la 14.10 incluida; la próxima tanda arranca en la 14.11 (Snippets) y cierra el capítulo. Kata del cap. 13 sin crear todavía. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. k06 cerrada (2026-12-11); toca crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #50 (2026-12-11, en la sesión de Claude vim-s32)
-- PRÓXIMA SESIÓN: `/rename vim-s33`
+- Último punto estudiado: cap. 15 hasta la 15.4 incluida (GitHub); la traducción #52 sigue en el vault SIN LEER (la lee en casa; faltan sus 2 preguntas: `M` en las dos columnas y `Ctrl-z`). La próxima tanda arranca en la 15.5. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
+- Última tanda: Sesión #52 (2026-12-12, en la sesión de Claude vim-s33)
+- PRÓXIMA SESIÓN: `/rename vim-s34`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k07 — esta línea lista SOLO lo
+- Prácticas pendientes: k08 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -153,6 +153,15 @@ Prácticas: ver EJERCICIOS.md.
 | reflow | reacomodar texto | Volver a cortar las líneas a un ancho fijo (`gw`) |
 | STDIN / STDOUT | entrada / salida estándar | Por dónde un programa recibe texto y por dónde lo devuelve |
 | no-op | operación nula | Algo que no cambia nada (`gccgcc`) |
+| snippet | fragmento de código | Plantilla que se escribe sola y deja campos para completar |
+| boilerplate | código repetitivo | Lo que se escribe siempre igual para arrancar |
+| tab stop | parada de tabulación | Campo de un snippet al que se llega con `Tab` |
+| placeholder | contenido provisorio | Texto de relleno que se sobrescribe |
+| source control | control de versiones | Guardar el historial de un proyecto (git) |
+| stage / staged | preparar / preparado | Elegir qué cambios entran en el próximo commit |
+| untracked | sin seguimiento | Archivo nuevo que git todavía no conoce |
+| foreground (`fg`) | primer plano | Traer de vuelta un programa suspendido con `Ctrl-z` |
+| pull request (PR) | pedido de integración | Pedir que revisen e integren los cambios de una rama |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -414,6 +423,29 @@ SESIÓN #50 — 2026-12-11 — sangría, `gw`, `!` y atajos de Insert (cap. 14: 
 - NOTA DEL PROFE: el Listado 47 tiene un backtick de más; el 49 necesita `iabbr <buffer>` para valer solo en ese tipo de archivo.
 - Ejercicio corto (ordenar imports, sangría, pegar en Insert): completo; usó `Space cf` en vez de `=`.
 - PRÓXIMO PASO: cap. 14, desde la 14.11 (Snippets) hasta la 14.12 (cierra el capítulo).
+
+SESIÓN #51 — 2026-12-12 — snippets (cap. 14: 14.11 a 14.12). CAPÍTULO 14 CERRADO
+- 80%: snippet = plantilla con campos. Escribís el prefijo, `Ctrl-y` acepta (config propia; `Enter` solo baja de línea), `Tab` / `Shift-Tab` mueve entre campos, `Esc` lo corta.
+- Llegar al último campo (`$0`) TERMINA el snippet: ahí `Shift-Tab` ya no vuelve (verificado con `ifelse`, el `else` es `$0`).
+- En un campo estás en modo Select: lo que escribís reemplaza lo resaltado. Un valor repetido se cambia en todos lados a la vez.
+- Java (verificado): `main`, `sysout`, `fori`, `foreach`, `ctor`, `ifelse`, `private_field`, `public_method`. Los repetidos del menú vienen del LSP y de friendly-snippets: gana el primero (LSP).
+- Segundo nivel: snippets propios en `~/.config/nvim/snippets/` (`package.json` + `java.json`); `$1`, `${2:texto}`, `$0` = cursor final. La carpeta no existe todavía.
+- NOTA DEL PROFE: nvim-snippets ya no se usa (lo hace `vim.snippet`); a Select también se entra con `gh`; el prefijo del ejemplo es `<scri`, no `<scr`.
+- Figuras 73 y 74 no copiadas: cubierto igual.
+- Ejercicio corto (Conteo.java con `main`, `fori`, `sysout`): opcional, sin hacer (día de solo tandas).
+- PRÁCTICAS CREADAS: k08 (caps. 13 y 14).
+- PRÓXIMO PASO: cap. 15 (control de versiones) desde el principio.
+
+SESIÓN #52 — 2026-12-12 — terminal y estado de git (cap. 15: intro a 15.4)
+- Base explicada: repo, commit (foto), stage (elegir qué entra en la foto), untracked, diff, rama. Recorrido: editar → stage → commit.
+- 80%: `Space gs` lista lo cambiado desde el último commit. Columna izquierda = preparado (staged), derecha = sin preparar. `M` modificado, `A` nuevo preparado, `D` borrado, `?` sin seguimiento. `Tab` prepara o saca el archivo.
+- NOTA DEL PROFE: en ese picker `Ctrl-r` es restore: descarta los cambios del archivo.
+- 80%: `Ctrl-/` abre y esconde la terminal (raíz del proyecto); `Esc Esc` rápido pasa a Normal (para copiar un error), `i` vuelve.
+- `Ctrl-z` suspende nvim (parece que se cerró); `fg` lo trae de vuelta.
+- Otros: `Space gl` historial, `Space gf` historial del archivo, `Space gb` quién cambió la línea, `Space gd` cambios por pedazos. `Enter` en historial o ramas = checkout.
+- Contexto: GitHub (`Space gi`/`gp`); `gh` instalado, sin sesión iniciada.
+- Figuras 75 a 78 no copiadas: cubierto igual.
+- PRÓXIMO PASO: cap. 15, desde la 15.5.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

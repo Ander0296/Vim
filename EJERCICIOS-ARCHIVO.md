@@ -23,3 +23,7 @@ Mejorable: el parámetro y el return se hicieron con `d`/`c` + flash (`s`), que 
 KATA k06 — registros y modo visual: Ctrl-v I, "a/"b, ]p/[p (cap. 8) — [x] completada (2026-12-11)
 Arranque: ejercicios/k06-registros/ | Bien: 4/4, diff limpio; `Ctrl-v`+`I` para los `private`, `:g/TODO borrar/d`, borró antes de copiar (no pisó el unnamed), `"add`/`"bdd` + `"a]p`/`"b]p`/`[p` con sangría justa.
 Mejorable: la parte 2 necesitó las ubicaciones exactas (el enunciado no las daba: falla del profe). Repetir un pegado se puede con `.` en vez de `"b]p` de nuevo. Sin repaso.
+
+KATA k07 — buffers y ventanas: split, flash entre ventanas, registros con nombre (cap. 9) — [x] completada (2026-12-12)
+Arranque: ejercicios/k07-ventanas/ | Bien: diff limpio; 4 precios en "p "q "z "f con `"pyf5`, `yaf` + flash entre ventanas y `V`+`p` sobre el TODO (el borrado no pisó lo copiado).
+Mal: cerró la ventana con `Space wd`, pero el buffer Precios.java siguió abierto (faltó borrar el buffer). Mejorable: `v3l` + `hh` a ojo; `via` no cuenta. Sin repaso.

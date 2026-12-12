@@ -35,8 +35,8 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-KATA k07 — Buffers y ventanas (cap. 9) — [ ] pendiente
-Arranque: ejercicios/k07-ventanas/ | Si te trabás: Sesiones #35-#37 de GUIA.md
+KATA k08 — Editar en masa (caps. 13 y 14) — [ ] pendiente
+Arranque: ejercicios/k08-editar-en-masa/ | Si te trabás: Sesiones #46, #48 y #49 de GUIA.md
 
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)
