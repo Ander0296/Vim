@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 15 hasta la 15.4 incluida (GitHub); la traducción #52 sigue en el vault SIN LEER (la lee en casa; faltan sus 2 preguntas: `M` en las dos columnas y `Ctrl-z`). La próxima tanda arranca en la 15.5. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
+- Último punto estudiado: cap. 15 hasta la 15.4 incluida (GitHub); la #52 ya está leída (quedan sus 2 preguntas para el chat: `M` en las dos columnas y `Ctrl-z`). Para git prefiere lazygit (`Space gg`) antes que el picker `Space gs`. La próxima tanda arranca en la 15.5. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
 - Última tanda: Sesión #52 (2026-12-12, en la sesión de Claude vim-s33)
-- PRÓXIMA SESIÓN: `/rename vim-s34`
+- PRÓXIMA SESIÓN: `/rename vim-s35`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
