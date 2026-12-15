@@ -43,6 +43,12 @@ deuda falsa que se relee para siempre y no se salda nunca.
   Rescate: cuando el usuario decida estudiar git, o al armar el cierre de F1
   (git está en la lista Pareto 80%, así que no se da de baja).
 
+- **Kata de tests de Java (cap. 18), decisión del profe 2026-12-15:** el
+  cap. 18 es práctico, pero escribir y correr tests de Java necesita JUnit,
+  que el usuario todavía no vio en HeadFirst-Java. Rescate: cuando sepa
+  JUnit (o al armar el cierre de F1), crear una kata jNN sobre `java-lab/`
+  con `Space tt` / `tr` / `tT` y un breakpoint dentro de un test.
+
 # ============================================================
 # DADAS DE BAJA (decisión tomada, no vuelven)
 # ============================================================

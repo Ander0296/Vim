@@ -246,3 +246,62 @@ SESIÓN #25 — 2026-12-03 — opts como función y plugins de terceros (cap. 5:
 - Plugins nuevos: buscar en rockerBOO/awesome-neovim (contexto).
 - NOTA DEL PROFE: en LazyVim 16, `Space qs` = Restore Session y `Space qS` = Select Session (el libro dice `qs` para elegir). nvim-spider cambia `w`/`e`/`b`: no instalarlo hasta automatizar la gramática.
 - Nivel: segundo nivel, sin kata (el cap. 5 es config, se domina en F3). PRÓXIMO PASO: cap. 6 desde el principio.
+
+SESIÓN #26 — 2026-12-04 — el modelo verbo + movimiento y el verbo d (cap. 6: intro, 6.1, 6.1.1 y 6.2 completa)
+- Movimiento (motion) = lleva el cursor a otro lugar (`w`, `f`, `s`, `hjkl`...). Se le antepone un conteo: `<count><motion>`.
+- Verbo (verb; en la ayuda de Vim, operador/operator) + movimiento = actuar sobre el texto entre el cursor y donde caería el movimiento: `<verb><count><motion>`. Navegar = verbo vacío.
+- Los conteos van antes del verbo, del movimiento o de los dos: `d3w` = `3dw`.
+- `<count>i` / `a` / `I` / `A` repiten lo insertado (`80i*<Esc>`), pero no se combinan con verbos. Semilla: `i`/`a` después de un verbo = objetos de texto (`diw`, `ci(`).
+- `d` = borrar: `dh`, `d3w`, `d^`, `d2fe` (incluye la e), `d2Ta` (no incluye la a), `d` + flash. Después de borrar se sigue en Normal.
+- `d` sola queda esperando el movimiento (operator-pending), como pasó en la k03.
+- Ejercicios de la tanda: ejercicio corto de `d` en el chat (Ejercicio.java).
+- PRÁCTICAS CREADAS: ninguna (la kata va al cerrar el cap. 6). PRÓXIMO PASO: cap. 6 desde la 6.3.
+
+SESIÓN #27 — 2026-12-04 — c, D/C, dd/cc, x, r, J y mayúsculas (cap. 6: 6.3 a 6.7 completas)
+- `c` = `d` + entrar a Insert (`cw`, `ct;`). Trampa: `cw` no se lleva el espacio de después (actúa como `ce`).
+- `D` = `d$`, `C` = `c$`. Hacia el principio no hay atajo: `d^` (conserva la sangría) o `d0` (columna 0).
+- Verbo duplicado = la línea entera: `dd`, `cc` (conserva la sangría), `3dd` = `d3d`.
+- `x` = `dl` (`5x`), `X` borra a la izquierda; `r` + letra reemplaza un carácter sin salir de Normal (`3rx` = 3 en total).
+- `J` une la línea de abajo con un espacio (acepta conteo); `gJ` une sin tocar los espacios.
+- `gU` / `gu` + movimiento: mayúsculas / minúsculas; `gUU` / `guu` = la línea; `~` invierte una letra y avanza (20%).
+- NOTA DEL PROFE: en LazyVim, `s` es flash; en Vim puro `s` = `cl`.
+- Ejercicios de la tanda: ejercicio corto en el chat (Ejercicio.java, 4 pasos). PRÓXIMO PASO: cap. 6 desde la 6.8.
+
+SESIÓN #28 — 2026-12-04 — punto, macros, deshacer (cap. 6: 6.8 a 6.11 — CAPÍTULO 6 CERRADO)
+- `.` repite el último CAMBIO (no movimientos). Fórmula: `*` o `/` + cambio con `c` + `n` `.` `n` `.`
+- Conteo con punto REEMPLAZA el conteo original: tras `3dd`, `2.` borra 2 (no 6).
+- Macro: `qq` (grabar en el registro `q`) … `q` (parar); `@q` reproduce, `@@` repite, `10@q` conteo. `qQ` agrega (mayúscula = append). No usar flash dentro de una macro.
+- Macro sana: empieza en posición conocida (`^`) y termina parada para la siguiente vuelta (`j`).
+- `u` deshace, `Ctrl-r` rehace; el historial tiene ramas y persiste entre sesiones (`undofile`).
+- NOTA DEL PROFE: en LazyVim, `,` `.` `;` en Insert cortan el deshacer (el libro dice que `u` borra el párrafo entero: acá no). Undotree ya viene: `Space su` (picker de snacks).
+- PRÁCTICAS CREADAS: kata k04 (verbos, punto y macros). PRÓXIMO PASO: cap. 7 (objetos de texto).
+
+SESIÓN #29 — 2026-12-04 — oraciones, párrafos y saltos con corchetes (cap. 7: intro y 7.1 a 7.1.5)
+- `{` / `}` = párrafo anterior/siguiente (línea en blanco); en Java, de bloque en bloque. Con verbo: `d}`. `(` / `)` = oraciones (contexto).
+- `[(` `])` `[{` `]}` = saltar AFUERA (a la pareja sin cerrar); `[%` / `]%` = bordes de lo que me encierra. Son movimientos: `d]}`.
+- `]]` / `[[` = siguiente/anterior referencia de la variable (necesita LSP); distinto de `*`, que busca la palabra.
+- `]f` `]c` (+ mayúscula = final) = función / clase por treesitter; `]a` = parámetro; `[m` `]m` = métodos (Vim puro).
+- `]d` diagnóstico, `]e` solo errores, `]w` advertencias, `]s` ortografía, `]t` TODO, `]h` hunk de git (`]H` último). Ninguno de estos acepta verbo.
+- NOTA DEL PROFE: en `nvim -d`, `]c` / `]h` saltan a la siguiente diferencia (sirve para las katas). `[<` no existe en esta config. El "`S` para seek" del libro es `s` (flash); `S` = Flash Treesitter.
+- PRÓXIMO PASO: cap. 7 desde la 7.2.
+
+SESIÓN #30 — 2026-12-07 — objetos de texto (cap. 7: 7.2 a 7.2.5)
+- Gramática: `<verbo><i/a><objeto>`. Tras un verbo estás en modo operador pendiente: `i` = inside (solo contenido), `a` = around (+ espacio, comillas o paréntesis).
+- Regla: `c` con `i` (`ciw`, `ci"`, `ci(`), `d` con `a` (`daw`, `da(`, `dap`). El objeto no depende de dónde esté el cursor dentro.
+- Textuales: `w` `W` `s` `p`. Comillas `"` `'` `` ` `` (atajo `q`); paréntesis `(` `[` `{` `<` (atajo `b`); `g` = archivo entero (`yig`).
+- Conteo antes de `i`/`a`: `d2a{` = segundo nivel de llaves.
+- Código (treesitter): `f` función, `c` clase, `o` bloque/bucle/if, `t` tag, `i` indentación. En la config además `a` argumento, `u` llamada, `e` CamelCase. Git: `ih` (no hay `ah`).
+- `n` / `l` = siguiente / anterior objeto (mini.ai): `cin{`.
+- Figura 28 (menú de `da`) no pegada: cubierta igual, se ve con `da` + esperar.
+- PRÓXIMO PASO: cap. 7 desde lo que sigue a la 7.2.5.
+
+SESIÓN #31 — 2026-12-07 — S, remoto y parejas que rodean (cap. 7: 7.3 a 7.5, CAPÍTULO CERRADO)
+- `S` tras un verbo (flash treesitter) = etiquetas en pareja en cada objeto que rodea al cursor; elegís uno (`cS`, `dS`, `yS`). Sin `i`/`a`.
+- `r` remoto: `drAth2w` = verbo, buscar, etiqueta, movimiento desde allá, y el cursor vuelve solo. `R` = lo mismo con parejas de `S`. (20%)
+- mini.surround: `gsa` + objeto + carácter (agregar), `gsd` + carácter (borrar), `gsr` + viejo + nuevo (reemplazar), `gsh` resaltar. `(` con espacios, `)` sin. Conteo antes del verbo: `2gsd{`.
+- NOTA DEL PROFE: mini.surround viene apagado (extra `coding.mini-surround`); activado el 2026-12-07 con `:LazyExtras` + `x`. Letras extra: `f` llamada, `q` comillas, `b` paréntesis/corchete/llave, `t` etiqueta, `?` a pedido.
+- NOTA DEL PROFE: `%` fuera de una pareja busca hacia adelante en la línea (no "la que te encierra"); `gsf`/`gsF` son de mini.surround, no de mini.pairs.
+- 7.4.7: cambiar `gs` por `;` (opcional, gusto del autor): una lista en `opts` se reemplaza entera.
+- Kata k05 creada (objetos de texto en Java).
+- PRÓXIMO PASO: cap. 8 (portapapeles, registros, modo visual).
+

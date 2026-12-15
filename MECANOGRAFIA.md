@@ -190,3 +190,6 @@ dO pasa por encima, di entra al método y do sale de él.
 
 s56 — depuración remota:
 En remoto no lanzo el programa: me conecto por un puerto, como el 5005.
+
+s57 — tests en Java:
+En Java, Space tt corre la clase de tests y Space tr el test cercano.
