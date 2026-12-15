@@ -38,6 +38,9 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 KATA k08 — Editar en masa (caps. 13 y 14) — [ ] pendiente
 Arranque: ejercicios/k08-editar-en-masa/ | Si te trabás: Sesiones #46, #48 y #49 de GUIA.md
 
+KATA JAVA j02 — Depurar la tienda (cap. 17) — [ ] pendiente
+Arranque: ejercicios/j02-depurar-tienda/ | Si te trabás: Sesión #55 de GUIA.md
+
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)
 # ============================================================

@@ -183,3 +183,10 @@ En el diff, dp manda lo mío al otro lado y do lo trae.
 
 s54 — IA en LazyVim:
 El autor corre Claude Code en otra terminal; dentro de nvim no usa IA.
+
+s55 — depurar con DAP:
+Con Space db pongo la barrera y con Space dc corro hasta ella.
+dO pasa por encima, di entra al método y do sale de él.
+
+s56 — depuración remota:
+En remoto no lanzo el programa: me conecto por un puerto, como el 5005.

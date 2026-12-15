@@ -8,13 +8,13 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 15 hasta la 15.9.1; el usuario DIFIRIÓ git (repaso + resto del cap. 15 en PENDIENTES.md), por ahora solo lazygit (`Space gg`). Cap. 16 (IA, contexto) cerrado. La próxima tanda arranca en el cap. 17 (debug), desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #54 (2026-12-15, en la sesión de Claude vim-s35)
-- PRÓXIMA SESIÓN: `/rename vim-s36`
+- Último punto estudiado: cap. 15 hasta la 15.9.1; el usuario DIFIRIÓ git (repaso + resto del cap. 15 en PENDIENTES.md), por ahora solo lazygit (`Space gg`). Cap. 16 (IA, contexto) cerrado. Cap. 17 (debug) CERRADO. La próxima tanda arranca en el cap. 18 (Neotest), desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
+- Última tanda: Sesión #56 (2026-12-15, en la sesión de Claude vim-s36)
+- PRÓXIMA SESIÓN: `/rename vim-s37`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k08 — esta línea lista SOLO lo
+- Prácticas pendientes: k08, j02 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
   repasos viven en EJERCICIOS.md (fuente de verdad)
 - Último triage (`/pendientes`): nunca todavía
@@ -170,6 +170,12 @@ Prácticas: ver EJERCICIOS.md.
 | LLM (large language model) | modelo de lenguaje grande | El "cerebro" detrás de Claude, GPT, Gemini |
 | agentic | agéntico | La IA decide y ejecuta acciones (leer, correr, editar), no solo responde |
 | wrapper | envoltorio | Algo que solo abre otra herramienta adentro, sin cambiarla |
+| breakpoint | punto de interrupción | Línea donde el programa se congela antes de ejecutarla |
+| step over / into / out | pasar por encima / entrar / salir | Avanzar una línea, meterse en el método llamado, o volver a quien llamó |
+| call stack | pila de llamadas | Los métodos abiertos uno encima del otro; arriba, donde estás |
+| watch expression | expresión vigilada | Expresión que el depurador recalcula en cada pausa |
+| launch / attach | lanzar / conectarse | Arrancar el programa desde el depurador, o enchufarse a uno que ya corre |
+| remote debugging | depuración remota | Depurar un programa que corre en otro lado (servidor, contenedor) por un puerto |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -475,6 +481,26 @@ SESIÓN #54 — 2026-12-15 — IA en LazyVim (cap. 16 completo). CAPÍTULO 16 CE
 - NOTA DEL PROFE: "como se describió más arriba" (extra `ai.copilot`) es un resto de la 1.ª edición; no falta nada.
 - Figuras 87 a 89 no copiadas: cubierto igual. Sin kata (capítulo de contexto), sin tarjetas Anki.
 - PRÓXIMO PASO: cap. 17 (debuggers) desde el principio.
+
+SESIÓN #55 — 2026-12-15 — Depuración con DAP (cap. 17: intro, 17.1 y 17.2 incluida)
+- DAP (Debug Adapter Protocol, protocolo de adaptadores de depuración) es al depurador lo que el LSP es al compilador: un idioma común; cada lenguaje trae su adaptador. En LazyVim: extra `dap.core` + el `lang.*`.
+- Breakpoint `Space db`; condicional `Space dB`; arrancar/continuar `Space dc`; con argumentos `Space da`; repetir la última configuración `Space dl`.
+- Paso a paso: `Space dO` pasa por encima (over), `Space di` entra al método (into), `Space do` sale a quien llamó (out).
+- La interfaz (`Space du` la muestra/esconde): locals, breakpoints, call stack, watches (`i` para agregar una expresión), consola. En locals, `e` edita una variable en vivo. El valor aparece también al lado del código (virtual text).
+- NOTA DEL PROFE: verificado en `dap/core.lua`, todo coincide. Extras: `Space dt` terminar, `Space dC` correr hasta el cursor, `Space de` evaluar. En Java el adaptador se engancha cuando jdtls terminó de cargar; `Space dc` ofrece las clases con `main`.
+- Figuras 90-96 (capturas de la interfaz) no copiadas: cubierto igual, se ven en vivo.
+- Ejercicios de la tanda: ejercicio corto en el chat sobre `java-lab/` (breakpoint en `Main`, entrar a `buscar`, watch).
+- PRÓXIMO PASO: cap. 17 desde la sección que sigue a la 17.2.
+- NOTA DEL PROFE (misma sesión de Claude, config): en `~/.config/nvim/lua/plugins/dap.lua` la interfaz no se cierra al terminar; `Space dc` guarda todo antes; `switchbuf = "usetab,split"`; sin la opción "Remote"; el cursor va a la consola al arrancar (`Scanner`), `Space dT` vuelve a ella; la consola queda viva al terminar (copiar con `ggyG`). `jdtls.lua` sin Lombok. `Space dl` solo repite si ya depuraste en esta apertura de nvim.
+
+SESIÓN #56 — 2026-12-15 — Depuración remota y resumen (cap. 17.3 a 17.5: CAPÍTULO 17 CERRADO)
+- Lanzar (launch) vs. conectarse (attach): en remoto el programa ya corre en un servidor o contenedor y el depurador se conecta por un puerto.
+- Ejemplo con Go + Podman + delve, `substitutePath` traduce la ruta local a la del contenedor (`/app`). CONTEXTO.
+- En Java es la opción "Debug (Attach) - Remote" (puerto 5005) que se sacó de la config; se vuelve a poner si algún día se depura Java en un servidor.
+- Chrome: `chrome-debug-adapter` desde Mason, sin config extra (JavaScript). CONTEXTO.
+- Resumen del autor: los depuradores son simples cuando andan, pero la config pelea. NOTA DEL PROFE: las teclas y conceptos sí son transferibles.
+- PRÁCTICAS CREADAS: kata j02 (depurar la tienda, cap. 17).
+- PRÓXIMO PASO: cap. 18 (Neotest) desde el principio; en Java necesita JUnit, que se explica desde cero.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
