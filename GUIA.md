@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 15 hasta la 15.4 incluida (GitHub); la #52 ya está leída (quedan sus 2 preguntas para el chat: `M` en las dos columnas y `Ctrl-z`). Para git prefiere lazygit (`Space gg`) antes que el picker `Space gs`. La próxima tanda arranca en la 15.5. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #52 (2026-12-12, en la sesión de Claude vim-s33)
-- PRÓXIMA SESIÓN: `/rename vim-s35`
+- Último punto estudiado: cap. 15 hasta la 15.9.1; el usuario DIFIRIÓ git (repaso + resto del cap. 15 en PENDIENTES.md), por ahora solo lazygit (`Space gg`). Cap. 16 (IA, contexto) cerrado. La próxima tanda arranca en el cap. 17 (debug), desde el principio. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
+- Última tanda: Sesión #54 (2026-12-15, en la sesión de Claude vim-s35)
+- PRÓXIMA SESIÓN: `/rename vim-s36`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -162,6 +162,14 @@ Prácticas: ver EJERCICIOS.md.
 | untracked | sin seguimiento | Archivo nuevo que git todavía no conoce |
 | foreground (`fg`) | primer plano | Traer de vuelta un programa suspendido con `Ctrl-z` |
 | pull request (PR) | pedido de integración | Pedir que revisen e integren los cambios de una rama |
+| hunk | pedazo | Bloque de líneas cambiadas seguidas; la unidad del stage parcial |
+| unstage | sacar de stage | El cambio sigue en el archivo, pero ya no entra en el próximo commit |
+| blame | culpar | Qué commit (y quién) cambió por última vez una línea |
+| diff mode | modo diff | Dos versiones lado a lado, con las diferencias resaltadas |
+| diff put / diff obtain | poner / obtener del diff | `dp` manda lo mío al otro lado; `do` trae lo del otro lado acá |
+| LLM (large language model) | modelo de lenguaje grande | El "cerebro" detrás de Claude, GPT, Gemini |
+| agentic | agéntico | La IA decide y ejecuta acciones (leer, correr, editar), no solo responde |
+| wrapper | envoltorio | Algo que solo abre otra herramienta adentro, sin cambiarla |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -446,6 +454,27 @@ SESIÓN #52 — 2026-12-12 — terminal y estado de git (cap. 15: intro a 15.4)
 - Contexto: GitHub (`Space gi`/`gp`); `gh` instalado, sin sesión iniciada.
 - Figuras 75 a 78 no copiadas: cubierto igual.
 - PRÓXIMO PASO: cap. 15, desde la 15.5.
+
+SESIÓN #53 — 2026-12-15 — stage por pedazos y modo diff (cap. 15: 15.5 a 15.9.1)
+- 80%: menú `Space gh` (hunks). `ghs` hace stage del pedazo (en visual, solo de las líneas elegidas), `ghS` del archivo; `ghr`/`ghR` descartan el pedazo o el archivo (destructivo, `u` lo salva). Mayúscula = más grande.
+- NOTA DEL PROFE: `ghu` deshace el ÚLTIMO pedazo que pasaste a stage en esta sesión de nvim (es una pila) y está obsoleto; lo moderno es `ghs` otra vez sobre un pedazo que ya está en stage.
+- Info: `ghb` muestra el commit completo de la línea (popup; `Space gb` es el picker con toda su historia), `ghB` hace blame del archivo entero, `ghp` previsualiza el pedazo inline.
+- Modo diff: `nvim -d a b`; `ghd` compara el archivo contra el index (lo que falta pasar a stage), `ghD` contra el último commit. `:diffoff` lo apaga, `zo` abre los pliegues.
+- En diff: la izquierda es el index y se edita la derecha. `]c`/`[c` saltan entre cambios (fuera del diff, `]c` va a la próxima clase); `dp` pone, `do` obtiene; `:diffget`/`:diffput` admiten rangos.
+- NOTA DEL PROFE: el libro usa `[c` para ir hacia ABAJO; es `]c`. En tu config, `]h` dentro del diff llama a `]c`.
+- Contexto: lazygit (`Space gg`, tu preferido), git-spice, diffview.nvim y el listado 53 (copiar `gh` a `Space h`, opcional).
+- Figuras 79 a 82 no copiadas: cubierto igual. Ejercicio de diff y preguntas: no se hicieron.
+- DECISIÓN DEL USUARIO: git queda para más adelante (repaso de 15.1-15.9.1 + resto del cap. 15 diferidos, ver PENDIENTES.md). PRÓXIMO PASO: cap. 16 desde el principio.
+
+SESIÓN #54 — 2026-12-15 — IA en LazyVim (cap. 16 completo). CAPÍTULO 16 CERRADO — todo CONTEXTO
+- El autor no usa IA dentro de LazyVim: corre Claude Code en una terminal aparte y no usa autocompletado con IA (tipea rápido).
+- Sidekick (extra `ai.sidekick`): abre una CLI de IA en una terminal de nvim (`Space aa`, manda archivo/selección/cursor con `Space af`/`av`/`at`) + NES de Copilot (`Tab` salta y acepta).
+- Copilot Chat: chat en un buffer de nvim; `#` contexto, `>` pegajoso, `$` modelo, `/` prompts, `@` herramientas (pide permiso). Choca con Sidekick.
+- Avante no anda; Code Companion es bueno pero sin extra; codeium, supermaven y tabnine, viejos.
+- NOTA DEL PROFE: `ai.claudecode` (websocket con la CLI, menú `Space a`: `ac`, `ab`, `as`, `aa`/`ad`) existe, pero NO está activado en esta config; ningún extra de IA lo está.
+- NOTA DEL PROFE: "como se describió más arriba" (extra `ai.copilot`) es un resto de la 1.ª edición; no falta nada.
+- Figuras 87 a 89 no copiadas: cubierto igual. Sin kata (capítulo de contexto), sin tarjetas Anki.
+- PRÓXIMO PASO: cap. 17 (debuggers) desde el principio.
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)

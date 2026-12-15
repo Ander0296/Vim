@@ -176,3 +176,10 @@ Con sysout y Ctrl-y sale System.out.println(); sin escribirlo a mano.
 s52 — terminal y git:
 Con Space gs veo qué cambié; con Tab preparo el archivo para el commit.
 Si nvim desaparece fue Ctrl-z; escribo fg y vuelve como estaba.
+
+s53 — stage por pedazos y diff:
+Con Space ghs preparo solo este pedazo; con Space ghr lo descarto.
+En el diff, dp manda lo mío al otro lado y do lo trae.
+
+s54 — IA en LazyVim:
+El autor corre Claude Code en otra terminal; dentro de nvim no usa IA.

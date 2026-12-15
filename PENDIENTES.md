@@ -34,7 +34,14 @@ deuda falsa que se relee para siempre y no se salda nunca.
 # DIFERIDO A PROPÓSITO
 # ============================================================
 
-(vacío)
+- **Cap. 15 (git desde nvim), decisión del usuario 2026-12-15:** "por ahora no
+  quiero aprender git, lo veré más adelante". Queda pendiente: REPASAR lo
+  leído (15.1-15.9.1: `Space gs`, menú `Space gh` de stage/reset por pedazos,
+  blame, modo diff con `dp`/`do`/`]c`) y LEER el resto del capítulo (lo que
+  sigue a la 15.9.1, sin tanda todavía). Por ahora usa solo lazygit
+  (`Space gg`). Sin kata ni examen de git hasta entonces.
+  Rescate: cuando el usuario decida estudiar git, o al armar el cierre de F1
+  (git está en la lista Pareto 80%, así que no se da de baja).
 
 # ============================================================
 # DADAS DE BAJA (decisión tomada, no vuelven)
