@@ -43,11 +43,15 @@ deuda falsa que se relee para siempre y no se salda nunca.
   Rescate: cuando el usuario decida estudiar git, o al armar el cierre de F1
   (git está en la lista Pareto 80%, así que no se da de baja).
 
-- **Kata de tests de Java (cap. 18), decisión del profe 2026-12-15:** el
-  cap. 18 es práctico, pero escribir y correr tests de Java necesita JUnit,
-  que el usuario todavía no vio en HeadFirst-Java. Rescate: cuando sepa
-  JUnit (o al armar el cierre de F1), crear una kata jNN sobre `java-lab/`
-  con `Space tt` / `tr` / `tT` y un breakpoint dentro de un test.
+- **Cap. 18 completo (tests), decisión del usuario 2026-12-16:** "como no
+  sé de testing, este capítulo lo vemos más adelante". Queda pendiente:
+  LEER la Sesión #57 (18 intro-18.5, Neotest; la traducción no se leyó y se
+  borró de `Tanda actual.md`: recuperarla del historial de Obsidian Sync o
+  volver a pegar esas secciones), LEER el resto del capítulo (lo que sigue
+  a la 18.5) y hacer la kata jNN sobre `java-lab/` con `Space tt` / `tr` /
+  `tT` y un breakpoint dentro de un test. Sin examen de tests hasta entonces.
+  Rescate: cuando el usuario sepa JUnit (HeadFirst-Java), o al armar el
+  cierre de F1 (debug y test de Java están en la lista Pareto 80%).
 
 # ============================================================
 # DADAS DE BAJA (decisión tomada, no vuelven)

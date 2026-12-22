@@ -193,3 +193,12 @@ En remoto no lanzo el programa: me conecto por un puerto, como el 5005.
 
 s57 — tests en Java:
 En Java, Space tt corre la clase de tests y Space tr el test cercano.
+
+s58 — config de plugins:
+El setup({ a = 1 }) del README se porta a opts = { a = 1 }.
+
+s59 — opciones del editor:
+Con vim.opt.wrap = false en options.lua, el ajuste queda fijo al reiniciar.
+
+s60 — la ayuda de nvim:
+En la ayuda, Ctrl-] sigue el enlace y Ctrl-o me devuelve adonde estaba.

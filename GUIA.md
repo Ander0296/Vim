@@ -8,9 +8,9 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: cap. 15 hasta la 15.9.1; el usuario DIFIRIÓ git (repaso + resto del cap. 15 en PENDIENTES.md), por ahora solo lazygit (`Space gg`). Cap. 16 (IA, contexto) cerrado. Caps. 17 (debug) cerrado; cap. 18 (tests) hasta la 18.5: en Java NO es Neotest, es `Space tt`/`tr`/`tT` de jdtls. PENDIENTE: el usuario todavía NO leyó la traducción de la Sesión #57 (sigue en Tanda actual.md) ni respondió sus 2 preguntas; después, la próxima tanda arranca en lo que sigue a la 18.5. java-lab/ armado (tienda, sin Maven); jdtls + dap listos. Falta crear la kata j01 (caps. 10-12).
-- Última tanda: Sesión #57 (2026-12-15, en la sesión de Claude vim-s37)
-- PRÓXIMA SESIÓN: `/rename vim-s38`
+- Último punto estudiado: LIBRO TERMINADO (cap. 20, 2026-12-22), salvo lo DIFERIDO por el usuario en PENDIENTES.md: git (cap. 15, solo usa lazygit `Space gg`) y tests (cap. 18, no sabe testing). F1 sigue ABIERTA: faltan k08, j02, crear j01 (caps. 10-12), lo diferido y la prueba de victoria de RUTA.md. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
+- Última tanda: Sesión #60 (2026-12-22, en la sesión de Claude vim-s39)
+- PRÓXIMA SESIÓN: `/rename vim-s40`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
@@ -176,6 +176,9 @@ Prácticas: ver EJERCICIOS.md.
 | watch expression | expresión vigilada | Expresión que el depurador recalcula en cada pausa |
 | launch / attach | lanzar / conectarse | Arrancar el programa desde el depurador, o enchufarse a uno que ya corre |
 | remote debugging | depuración remota | Depurar un programa que corre en otro lado (servidor, contenedor) por un puerto |
+| highlight group | grupo de resaltado | Nombre con un color asignado; el tema es la lista de esos colores |
+| autocommand (autocmd) | autocomando | "Cuando pase X, hacé Y": acción atada a un evento del editor |
+| in place | en el lugar | Modificar la misma tabla recibida, sin crear otra |
 
 ============================================================
 (ACÁ VAN LAS SESIONES — Claude agrega la SESIÓN #01 en la primera
@@ -185,65 +188,7 @@ archivo supere ~500 líneas, Claude mueve las sesiones viejas a
 GUIA-ARCHIVO.md — ver la regla en CLAUDE.md.)
 ============================================================
 
-(Sesiones #01-#31, caps. 1-7: movidas a GUIA-ARCHIVO.md.)
-
-SESIÓN #32 — 2026-12-07 — pegar, copiar y modo visual (cap. 8: intro a 8.3.2)
-- Borrar = cortar: `clipboard = "unnamedplus"` (LazyVim) une el registro sin nombre con `+` (portapapeles del sistema). Verificado, con `wl-copy` en Wayland; por SSH no aplica.
-- `p` / `P` pegan después / antes. El texto guardado es POR CARACTERES (`dw`, `diw`) o POR LÍNEAS (`dd`, `yy`, `V`): por líneas pega en línea nueva abajo / arriba. `ddp` intercambia líneas, `xp` letras.
-- `Ctrl-r +` (o `Ctrl-r "`) pega sin salir de Insert. `y` = copiar, mismo verbo que `d`: `yiw`, `yi(`, `yy`, `Y` (= `y$` en Neovim). LazyVim resalta lo copiado.
-- `yR<search><label>p`: copiar de otro lugar sin mover el cursor (20%).
-- Visual: `v` caracteres, `V` líneas, `Ctrl-v` bloque. Verbo actúa al instante; `gv` vuelve a la última selección; `o` va al otro extremo.
-- Regla: verbo primero si hay objeto/movimiento que lo diga (el `.` repite mejor); visual si no lo hay o para mirar antes (`vi(`).
-- Bloque: `I`/`A` + texto + `Escape` escribe en todas las líneas; `Ctrl-v$` llega al final de cada línea (20%).
-- Figura 32 (captura del bloque) no copiada: cubierta igual. PRÓXIMO PASO: cap. 8 desde lo que sigue a la 8.3.2.
-
-SESIÓN #33 — 2026-12-07 — registros (cap. 8: 8.4 a 8.4.4)
-- Registro = cajón con nombre. Gramática: `"` + registro + verbo + movimiento (`"ayiw`, `"ap`). Minúscula reemplaza, mayúscula agrega (`"Ay`). `a`-`z` no los toca nadie más.
-- Ver registros: `"` y esperar (which-key), `Ctrl-r` en Insert, o `Space s"` (picker; Enter pega).
-- `"_` agujero negro: `"_dd` borra sin pisar lo copiado. `"0` = lo último copiado con `y` (los borrados no lo tocan): `yiw` → `dd` → `"0p`. Los dos son 80%.
-- `+` = portapapeles del sistema (unido al sin nombre por `unnamedplus`). NOTA DEL PROFE: en Linux `*` es la selección primaria (clic del medio), no idéntica a `+`. `Space fc` abre un picker de la config, no `options.lua` directo.
-- `:let @b = @+` copia un registro a otro. `".` último texto insertado; `"%` nombre del archivo (`:let @+ = @%`). (20%)
-- `"1`-`"9` pila de borrados. NOTA DEL PROFE: los borrados de menos de una línea van a `"-`, no a la pila (salvo `%`, `/`...). (20%)
-- PRÓXIMO PASO: cap. 8 desde lo que sigue a la 8.4.4.
-
-SESIÓN #34 — 2026-12-08 — grabaciones en registros y yanky (cap. 8: 8.5 a 8.7, CAPÍTULO 8 CERRADO)
-- Una grabación vive en un registro con nombre: `qa`...`q` graba en `a`, `@a` reproduce, `qA` agrega. `qa` pisa lo copiado con `"ay` (mismo cajón).
-- `@@` repite el último registro REPRODUCIDO; `Q` repite el último GRABADO.
-- Editar una grabación: pegarla (`"ap`), corregirla como texto, volver a copiarla al registro (`"ayiw` / `0"ay$`), `@a`.
-- Yanky (extra): `Space p` = picker del historial (100 entradas, incluye copias); `p` + `[y`/`]y` cicla lo pegado; `]p`/`[p` pegan en línea nueva con la sangría de la actual; `>p`/`<p` agregan/quitan sangría.
-- NOTA DEL PROFE: yanky NO está activado en la config (decide el usuario si lo activa). Sin él, `]p`/`[p` son de Vim puro: ajustan sangría pero no fuerzan línea nueva.
-- Ejercicio corto e33 (`"0p`, `"_dd`) cerrado: `"ay` no llena `"0`; los registros persisten entre sesiones (shada).
-- PRÁCTICAS CREADAS: kata k06 (registros y visual).
-- PRÓXIMO PASO: cap. 9 intro (buffers, ventanas, plegado).
-
-SESIÓN #35 — 2026-12-08 — buffers (cap. 9: intro a 9.2.3)
-- Términos de Vim: archivo (disco) ≠ buffer (abierto en memoria) ≠ ventana (marco que muestra un buffer) ≠ pestaña (mesa entera de ventanas). Servidor/cliente: contexto. Buffers son GLOBALES: cualquier ventana muestra cualquiera.
-- NOTA DEL PROFE: bufferline está APAGADO en la config (como el autor): no hay barra arriba; `Space bl/br/bp/bP` no existen. `H`/`L`, `[b`/`]b` son del núcleo (`<cmd>bprevious/bnext`), y por ser `<cmd>` probablemente ignoran el conteo (el libro da a entender lo contrario).
-- `` Space` `` (= `Space bb` = `:e #`): ir y volver al archivo alternativo. 80%.
-- `Space ,` = picker de buffers abiertos (solo los abiertos, no todo el proyecto); `Ctrl-x` cierra el de abajo del cursor. Interfaz principal. 80%.
-- Cerrar: `Space bd` (buffer, deja la ventana), `Space bD` (buffer + ventana), `Space bo` (todos menos este). Cerrar un buffer NO borra el archivo.
-- Borrador: `Space .` abre notas por cwd que se guardan solas; `Space S` lista los de otros cwd. (20%)
-- Figuras 33-36 (barra de bufferline y borrador) no pegadas: cubiertas igual (la barra no existe en la config).
-- PRÓXIMO PASO: cap. 9 desde la 9.3 (ventanas).
-
-SESIÓN #36 — 2026-12-09 — Ventanas (cap. 9, 9.3 a 9.3.7)
-- Ventana (window) = marco dentro de nvim (panel/split), no la del sistema. `Space w` es espejo de `Ctrl-w`: todo es Vim nativo. 80%.
-- Dividir: `Space wv` (al lado) / `Space ws` (abajo), o `Space |` / `Space -`. "Vertical" = la línea que divide. La nueva muestra el mismo buffer.
-- Desde un picker: `Ctrl-v` / `Ctrl-s` abren el resultado en división. En mini.files: `Ctrl-w v` / `Ctrl-w s` (mayúscula cierra mini.files).
-- Moverse: `Ctrl-h/j/k/l` (o `Space wh`...). smart-splits (paneles de terminal) = contexto, no instalado.
-- Cerrar: `Space wd` = `wc` (nunca sale de nvim), `wq` (puede salir), `wo` (solo esta). El buffer queda vivo (`Space ,`; bufferline apagada).
-- Tamaño: `Space w=` empareja; `Space w 10 >` / `+` / `-`; `Ctrl-flechas`; hydra `Space w Space` (Esc sale). 20%.
-- NOTA DEL PROFE: en esta config `Space uz` = zoom y `Space uZ` = zen (al revés que el libro); `Space wm` también es zoom.
-- Figuras 37-39 no pegadas: cubiertas igual. Ejercicios: k04 cerrada. PRÓXIMO PASO: cap. 9 desde la 9.4 (tabs).
-
-SESIÓN #37 — 2026-12-09 — Pestañas, plegado y sesiones (cap. 9, 9.4 a 9.7) — CAPÍTULO 9 CERRADO
-- Pestaña (tab) = disposición de ventanas, NO un archivo; los buffers son de todas. `Space Tab Tab` nueva, `Space Tab ]`/`[`, `Space Tab d`, `gt`/`gT`, `3gt` = ir A la 3. 20%.
-- Sin bufferline: la barra nativa de pestañas aparece arriba solo con 2+ (`showtabline=1`). `Space wT` pasa la ventana a una pestaña.
-- Plegado: `zc` cierra, `zo` abre, `za` alterna, `zR` abre todo, `zO` recursivo. TreeSitter decide; arranca todo abierto (`foldlevel=99`). 20%.
-- Sesiones (persistence.nvim): se guardan al salir (`Space qq`), por carpeta. `s` en el dashboard o `Space qs` restaura; `Space qS` elige carpeta; `Space ql` la última; `Space qd` no guardar. 80% práctico.
-- La sesión guarda qué estaba abierto y dónde, no el contenido.
-- Figuras 40-43 no pegadas: cubiertas igual. Dudas #36: bien (`Space wd` deja el buffer; horizontal = línea que divide).
-- PRÁCTICAS CREADAS: kata k07 (buffers y ventanas). PRÓXIMO PASO: cap. 10 (LSP) y armar `java-lab/`.
+(Sesiones #01-#37, caps. 1-9: movidas a GUIA-ARCHIVO.md.)
 
 SESIÓN #38 — 2026-12-09 — LSP, Mason y diagnóstico (cap. 10: intro, 10.1 a 10.3)
 - LSP = programa aparte que "entiende" el proyecto (para Java: jdtls); nvim le pregunta. TreeSitter = forma del archivo (`daf`, `S`); LSP = significado del proyecto. 80%.
@@ -452,6 +397,39 @@ SESIÓN #57 — 2026-12-15 — Pruebas con Neotest (cap. 18: intro a 18.5)
 - Ejercicios de la tanda: ninguno (falta JUnit para tests de Java).
 - PRÁCTICAS CREADAS: ninguna (kata de tests diferida hasta saber JUnit, ver PENDIENTES.md).
 - PRÓXIMO PASO: lo que sigue a la 18.5 (resumen del cap. 18, si lo hay) y después cap. 19.
+- (2026-12-16: el usuario DIFIRIÓ el cap. 18 completo sin leer esta tanda; ver PENDIENTES.md.)
+
+SESIÓN #58 — 2026-12-16 — Configuración de plugins (cap. 19: intro a 19.4.3)
+- Todo `.lua` de `lua/plugins` devuelve una tabla: un spec (empieza con `"usuario/repo"`) o una lista de specs (empieza con `{`). Tuyos: `nvim-spider.lua` uno, `dap.lua` varios.
+- Cascada: el mismo plugin puede especificarse varias veces y Lazy.nvim combina `opts` y `keys` (así pisás los valores por defecto de LazyVim en `flash.lua`/`blink.lua`).
+- Spec: `dir`/`url` si no está en GitHub; `branch`/`tag`/`commit`/`version` para fijar versión. Todo en lazy.folke.io/spec.
+- Ciclo de vida: `build` al instalar/actualizar, `init` al arrancar (caro, evitarlo), `config` al cargar el plugin. Base: carga diferida (lazy loading) y `lazy = false`.
+- `config` por defecto llama a `require("x").setup(opts)`: un `setup({...})` de README se porta a `opts = {...}`.
+- Solo corre UNA `config` (la última): reemplaza entera la de LazyVim. Caso real: el `config` de nvim-dap-ui en `dap.lua` repite setup + listener de apertura y omite los de cierre.
+- Ejercicios de la tanda: ninguno (segundo nivel, sin kata). Dudas: ninguna.
+- (2026-12-22: lectura cerrada; el usuario la toma como CONTEXTO, sin preguntas ni profundizar.)
+- PRÓXIMO PASO: lo que sigue a la 19.4.3 (19.4.4 o 19.5).
+
+SESIÓN #59 — 2026-12-22 — Opciones, temas, carga diferida y autocomandos (cap. 19: 19.5 a 19.12, CAPÍTULO CERRADO)
+- `opts` como función (`function(_, opts)`): recibe la tabla ya armada y la modifica en el lugar; sirve para insertar en el medio o borrar claves.
+- Opciones del editor: `:set x=v` dura la sesión; `vim.opt.x = v` en `options.lua` queda fijo. `vim.g` son variables globales (las leen los plugins); `vim.opt_local`, solo el buffer/ventana.
+- Tema: `Space ub` fondo claro/oscuro, `Space uC` picker (temporal); fijo con `colorscheme` en las `opts` de `LazyVim/LazyVim`. El suyo: tokyonight-moon transparente.
+- Carga diferida: `keys`, `ft`, `cmd`, `event`. Plugin que no anda: probar primero `lazy = false`.
+- Por tipo de archivo: `nvim_create_autocmd` en `autocmds.lua`, o más simple `after/ftplugin/java.lua` (ya lo usa). Por proyecto: `.lazy.lua` en su raíz, va último y gana.
+- NOTA DEL PROFE: el `pattern = "\*.svx"` del libro da error en nvim 0.12 (`invalid escape sequence`); es `"*.svx"`, un patrón de archivo y no una regex.
+- Ejercicios de la tanda: ninguno (contexto/segundo nivel, sin kata). Dudas: ninguna.
+- (2026-12-22: lectura cerrada como CONTEXTO, sin preguntas.)
+- PRÓXIMO PASO: cap. 20 desde el principio (cierre del libro) y después el cierre de F1.
+
+SESIÓN #60 — 2026-12-22 — Adónde ir ahora (cap. 20 completo, FIN DEL LIBRO; contexto)
+- Ayuda interna: `:help tema`; `Ctrl-]` (o `K`) sigue el enlace, `Ctrl-o` vuelve, `gO` índice; `Space sh` busca en la ayuda y `Space sk` en los atajos.
+- lazyvim.org: cada plugin tiene la pestaña Options (los `opts` por defecto) y Full Spec (todo el spec). Se usa en F3.
+- Reproducción mínima (minimal repro): `nvim -u repro.lua`; para descartar la config propia, `nvim --clean`.
+- Plugins nuevos: primero `:LazyExtras`, después Awesome Neovim o neovimcraft. Dotfiles ajenos: no copiar lo que no se pueda explicar.
+- GUIs (Neovide, Vimr, Goneovim): no hacen falta, usa kitty.
+- Ejercicios de la tanda: ninguno (contexto, sin kata). Dudas: ninguna.
+- (2026-12-22: lectura cerrada; comprensión bien: `Space sk` para un atajo olvidado.)
+- PRÓXIMO PASO: cierre de F1: `/examen`, k08, j02, crear j01 y saldar lo diferido (git, tests).
 
 # ============================================================
 # FORMATO DE CADA SESIÓN (referencia para Claude — copiar y llenar)
