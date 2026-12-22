@@ -25,6 +25,7 @@ te muestra el resultado: usala para tachar cada punto.
 ## En varios archivos (grug-far, `Space sr`)
 
 - [ ] Commit ANTES: grug-far toca muchos archivos de golpe y `u` deshace solo el archivo donde estás.
+- [ ] CARPETA: grug-far busca desde la carpeta de trabajo de nvim, no en el archivo que ves. ¿Dice `no matches` y el texto está a la vista? → mirá `:pwd` y escribí la carpeta correcta en `Paths:`.
 - [ ] Files Filter: LazyVim lo pre-llena con la extensión del archivo actual (`*.java`). ¿Querés buscar en todos? → borralo.
 - [ ] Regex de ripgrep: `(...)` y `$1`, NO `\(...\)` y `\1`.
 - [ ] `Esc` a Normal, revisá la vista previa: lo que no querés cambiar, `dd` sobre esa línea.

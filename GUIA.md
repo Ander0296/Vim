@@ -8,15 +8,15 @@ Prácticas: ver EJERCICIOS.md.
 
 ## INICIO RÁPIDO
 
-- Último punto estudiado: LIBRO TERMINADO (cap. 20, 2026-12-22), salvo lo DIFERIDO por el usuario en PENDIENTES.md: git (cap. 15, solo usa lazygit `Space gg`) y tests (cap. 18, no sabe testing). F1 sigue ABIERTA: faltan k08, j02, crear j01 (caps. 10-12), lo diferido y la prueba de victoria de RUTA.md. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
+- Último punto estudiado: LIBRO TERMINADO (cap. 20, 2026-12-22), salvo lo DIFERIDO por el usuario en PENDIENTES.md: git (cap. 15, solo usa lazygit `Space gg`) y tests (cap. 18, no sabe testing). F1 sigue ABIERTA: faltan j02, crear j01 (caps. 10-12), lo diferido y la prueba de victoria de RUTA.md. java-lab/ armado (tienda, sin Maven); jdtls + dap listos.
 - Última tanda: Sesión #60 (2026-12-22, en la sesión de Claude vim-s39)
-- PRÓXIMA SESIÓN: `/rename vim-s40`
+- PRÓXIMA SESIÓN: `/rename vim-s41`
   (el nombre de la sesión de Claude sale SIEMPRE de esta línea, no se
   calcula: es un contador distinto al de las tandas, porque una sesión
   de Claude puede cubrir 2-3 tandas. Claude la actualiza al cerrar.)
-- Prácticas pendientes: k08, j02 — esta línea lista SOLO lo
+- Prácticas pendientes: j02 — esta línea lista SOLO lo
   pendiente (nombres, sin historial); estados completos, fechas y
-  repasos viven en EJERCICIOS.md (fuente de verdad)
+  repasos viven en EJERCICIOS.md (fuente de verdad). Pedido del usuario sin hacer: revisar los atajos con `Space sk`
 - Último triage (`/pendientes`): nunca todavía
 - Último examen (`/examen`): 2026-12-02 (cap. 2: Insert, Visual, Command — los 3 sólidos, 1.ª vez)
 - Entorno verificado (2026-11-30): NVIM 0.12.6 · LazyVim 16.0.1 · OpenJDK 27 · Maven 3.10 · ttyper 1.6

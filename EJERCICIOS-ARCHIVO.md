@@ -27,3 +27,7 @@ Mejorable: la parte 2 necesitó las ubicaciones exactas (el enunciado no las dab
 KATA k07 — buffers y ventanas: split, flash entre ventanas, registros con nombre (cap. 9) — [x] completada (2026-12-12)
 Arranque: ejercicios/k07-ventanas/ | Bien: diff limpio; 4 precios en "p "q "z "f con `"pyf5`, `yaf` + flash entre ventanas y `V`+`p` sobre el TODO (el borrado no pisó lo copiado).
 Mal: cerró la ventana con `Space wd`, pero el buffer Precios.java siguió abierto (faltó borrar el buffer). Mejorable: `v3l` + `hh` a ojo; `via` no cuenta. Sin repaso.
+
+KATA k08 — editar en masa: :g, g Ctrl-a, :s con rango, gc (caps. 13 y 14) — [x] completada (2026-12-22)
+Arranque: ejercicios/k08-editar-en-masa/ | Bien: 4/4, diff limpio; `:g/DEBUG /d`, `V`+`g Ctrl-a`, `vif` + `:s/.../g` (el rango salió del objeto de texto), `V4jgc`.
+Mal: `unid.` sin escapar (va `unid\.`; anduvo porque no había otra palabra con `unid`; el checklist ya lo cubría). 1.er intento con grug-far en otra carpeta. Sin repaso.
