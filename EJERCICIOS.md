@@ -35,8 +35,10 @@ Arranque: ejercicios/repasos/... (desde cero, sin mirar el original)
 # PRÁCTICAS ABIERTAS
 # ============================================================
 
-KATA JAVA j02 — Depurar la tienda (cap. 17) — [ ] pendiente
+KATA JAVA j02 — Depurar la tienda (cap. 17) — [~] en curso (SIN entregar)
 Arranque: ejercicios/j02-depurar-tienda/ | Si te trabás: Sesión #55 de GUIA.md
+Parte 1 hecha con guía (2026-12-23): Mouse, `hayStock()` → `false`. Confundió `Space do` (salir) con `Space dO` (por encima).
+Sigue: Parte 2 (los pasos se dan en el chat, una parte por vez); `respuestas.md` todavía vacío.
 
 # ============================================================
 # REPASOS PROGRAMADOS (solo de lo que salió MAL: UNO a ~3 días)
